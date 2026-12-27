@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Current phase — review unchanged track status. Keep the disc loaded. Burn authorization exhausted.**
+**Next owner — Operator. Current phase — hold original disc loaded. No further drive commands or burns authorized.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -146,3 +146,11 @@ damaged False NWA 8 free 359836 LRA None
 ```
 
 Byte-for-byte identical to the original post-sync report. Damage flag clear, valid NWA 8, 359,836 free sectors, last recorded address invalid. The drive reports no new damage flag after the two errors. Readability remains unresolved. Keep the checkpoint unacknowledged pending Cloud analysis. Stopped after this query with all prior logs intact and the unfinished disc loaded.
+
+### 2026-12-27 — Cloud review of 4ec7b0e
+
+The unchanged track report offers no new evidence of damage or recovery. LRA is unavailable. Keep the record unacknowledged. Two failed reads and one observed NWA increment cannot establish a reliable packet size.
+
+[MMC-3 draft revision 10g](https://www.13thmonkey.org/documentation/SCSI/mmc3r10g.pdf), §4.2.3.9 figure 11, describes seven linkage blocks around variable user data. WRITE(10), pp. 281–282, can request one Mode 1 block (2,048 bytes). Section 5.3, pp. 96–97, requires padding an incomplete CD track on closure to at least four seconds (300 sector times). This corrects the suggestion that a tiny track necessarily requires host padding before closing. Track closure changes the medium. These clauses provide no guaranteed minimum for immediate open-track readback.
+
+Proposed future experiment only — preserve the original for now. With separate approval for a media change and one fresh same-lot disc, test a 32-sector variable packet (64 KiB) with the existing bench. This is an experimental comparison, not a standards minimum. Keep the drive and settings constant. Expect NWA 39 after packet one, 78 only if the first verifies and a second succeeds. Record each result and stop on first error. A success would give a candidate size for further tests, with disc variation still a confounder. No action pending approval.
