@@ -73,3 +73,5 @@ python3 experiment.py
 ```
 
 See [test results](RESULTS.md), [format notes](FORMAT.md) and [the Memorex CD-R comparison](results/experiment.jsonl).
+
+See the [full-disc simulation](LIFETIME.md) for the N = 50 mixed workload, measured rollover and recovery results, and traffic-rate sensitivity.

@@ -1,0 +1,243 @@
+{
+  "packet": {
+    "profile": [
+      [
+        8,
+        12,
+        60
+      ],
+      [
+        15,
+        120,
+        120
+      ],
+      [
+        1,
+        600,
+        360
+      ]
+    ],
+    "policy": {
+      "critical_messages": 50,
+      "max_seconds": 3600,
+      "max_payload_bytes": 32768,
+      "telemetry": [
+        "ION",
+        "SEI",
+        "TEL"
+      ],
+      "immediate": [
+        "CONFIG",
+        "CFG",
+        "SHUTDOWN",
+        "FAULT"
+      ]
+    },
+    "rows": 2381443,
+    "tags": {
+      "RX": 385732,
+      "ION": 408083,
+      "SEI": 408083,
+      "TEL": 408083,
+      "TX": 385731,
+      "ACK": 385731
+    },
+    "triggers": {
+      "age": 3480,
+      "critical": 22253
+    },
+    "sessions_on_disc_one": 1,
+    "checkpoints": 25733,
+    "remaining": 8,
+    "last_checkpoint_seconds": 40075470,
+    "rotation_seconds": 40076970,
+    "rotation_days": 463.85381944444447,
+    "second_disc_first_rows": 100,
+    "source_sha256": "f7b113594be7f034a90f1f0a302cb92f0761555e1ce579b4861bee74634855cd",
+    "recovered_sha256": "f7b113594be7f034a90f1f0a302cb92f0761555e1ce579b4861bee74634855cd",
+    "chain_verified": true,
+    "model_bytes": 713594880,
+    "model": "pkt"
+  },
+  "iso": {
+    "profile": [
+      [
+        8,
+        12,
+        60
+      ],
+      [
+        15,
+        120,
+        120
+      ],
+      [
+        1,
+        600,
+        360
+      ]
+    ],
+    "policy": {
+      "critical_messages": 50,
+      "max_seconds": 3600,
+      "max_payload_bytes": 32768,
+      "telemetry": [
+        "ION",
+        "SEI",
+        "TEL"
+      ],
+      "immediate": [
+        "CONFIG",
+        "CFG",
+        "SHUTDOWN",
+        "FAULT"
+      ]
+    },
+    "rows": 4593,
+    "tags": {
+      "RX": 719,
+      "ION": 812,
+      "SEI": 812,
+      "TEL": 812,
+      "TX": 719,
+      "ACK": 719
+    },
+    "triggers": {
+      "age": 8,
+      "critical": 41
+    },
+    "model": "iso",
+    "sessions_on_disc_one": 49,
+    "checkpoints": 49,
+    "remaining": 2227,
+    "last_checkpoint_seconds": 84360,
+    "rotation_seconds": 84660,
+    "rotation_days": 0.9798611111111111,
+    "second_disc_first_rows": 80,
+    "source_sha256": "05ecc3318e56fbbda8671c42d6fdba3de56a5a2a9334ac5fb099a6c620e225df",
+    "recovered_sha256": "05ecc3318e56fbbda8671c42d6fdba3de56a5a2a9334ac5fb099a6c620e225df",
+    "chain_verified": true,
+    "model_bytes": 3604480
+  },
+  "projections": [
+    {
+      "name": "mixed day",
+      "profile": [
+        [
+          8,
+          12,
+          60
+        ],
+        [
+          15,
+          120,
+          120
+        ],
+        [
+          1,
+          600,
+          360
+        ]
+      ],
+      "days": 463.85381944444447,
+      "rotation_seconds": 40076970,
+      "rows": 2381443,
+      "checkpoints": 25733,
+      "remaining": 8,
+      "triggers": {
+        "age": 3480,
+        "critical": 22253
+      }
+    },
+    {
+      "name": "quiet",
+      "profile": [
+        [
+          24,
+          12,
+          60
+        ]
+      ],
+      "days": 1226.720150462963,
+      "rotation_seconds": 105988621,
+      "rows": 2119701,
+      "checkpoints": 29037,
+      "remaining": 6,
+      "triggers": {
+        "age": 29037
+      }
+    },
+    {
+      "name": "routine",
+      "profile": [
+        [
+          24,
+          120,
+          120
+        ]
+      ],
+      "days": 432.1177083333333,
+      "rotation_seconds": 37334970,
+      "rows": 2488899,
+      "checkpoints": 24889,
+      "remaining": 4,
+      "triggers": {
+        "critical": 24889
+      }
+    },
+    {
+      "name": "busy",
+      "profile": [
+        [
+          24,
+          600,
+          360
+        ]
+      ],
+      "days": 93.069375,
+      "rotation_seconds": 8041194,
+      "rows": 2144240,
+      "checkpoints": 26803,
+      "remaining": 11,
+      "triggers": {
+        "critical": 26803
+      }
+    },
+    {
+      "name": "heavy telemetry",
+      "profile": [
+        [
+          24,
+          120,
+          3600
+        ]
+      ],
+      "days": 41.63153935185185,
+      "rotation_seconds": 3596965,
+      "rows": 3716608,
+      "checkpoints": 14518,
+      "remaining": 18,
+      "triggers": {
+        "bytes": 14518
+      }
+    },
+    {
+      "name": "one message per second",
+      "profile": [
+        [
+          24,
+          3600,
+          120
+        ]
+      ],
+      "days": 18.33216435185185,
+      "rotation_seconds": 1583899,
+      "rows": 1636645,
+      "checkpoints": 31677,
+      "remaining": 3,
+      "triggers": {
+        "critical": 31677
+      }
+    }
+  ]
+}
