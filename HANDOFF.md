@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Read-only CD-R inventory, Disc 8 then Disc 5. One normal swap. No burns.**
+**Next owner — Munin. Disc 8 only. Cancel the Disc 5 survey and swap.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -417,3 +417,62 @@ For each sleeve report CD-R profile (9), erasable flag, disc_state, track number
 - For missing, conflicting or ambiguous evidence report unknown and preserve diagnostics. A blank report cannot predict successful laser calibration.
 
 No extra media, test writes, burns, calibration commands, formatting, closure, reset or retries. Append a two-row comparison here, return ownership to Cloud and push only HANDOFF.md to main. Report the commit ID.
+
+### 2026-12-27 — Disc 8 only, first daily checkpoint
+
+Supersedes the two-disc inventory. Do not touch Disc 5. Preserve the Disc 8 survey and report its readings. Only proceed to recording when the operator directly relays the one-session instruction. No automatic execution from this file.
+
+Prepare this synthetic first-day image from the repository root on Gangleri. It contains 50 messages including ACKs and 24 hourly summaries. Cloud recovered and compared all 74 rows from the image. The trailing zero padding brings the image to 300 sectors for the first track.
+
+```bash
+set -e
+out=$(mktemp -d /tmp/mars-day8.XXXXXXXX)
+echo "$out"
+mkdir "$out/source"
+python3 - "$out" <<'PY'
+import journal as j, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+events = [(i*1728, "ACK" if i%2 else "RX") for i in range(50)]
+events += [(h*3600, "TEL") for h in range(24)]
+rows = []
+for seq, (t, tag) in enumerate(sorted(events), 1):
+    stamp = f"2026-01-01T{t//3600:02}:{t//60%60:02}:{t%60:02}Z"
+    rows.append(j.fields(seq, stamp, f"{tag} SYNTHETIC D8 {seq:03} {stamp}".encode()))
+blob = j.build("8"*32, 1, 1, 1, j.ZERO, b"".join(rows))
+(out/"source"/j.filename(1)).write_bytes(blob)
+(out/"tip").write_text(j.sha(blob)+"\n")
+(out/"expected").write_bytes(b"".join(row[34:114]+b"\n" for row in rows))
+PY
+xorriso -no_rc -as mkisofs -V MARSCDR1 -o "$out/day.iso" "$out/source"
+test "$(stat -c %s "$out/day.iso")" -le 614400
+truncate -s 614400 "$out/day.iso"
+python3 mars.py recover "$out/day.iso" --tip "$(cat "$out/tip")" >"$out/model"
+cmp "$out/expected" "$out/model"
+sha256sum "$out/day.iso" >"$out/image.sha256"
+```
+
+Confirm that the batch digest is `307c8edb291183ceb8372b4a9a3cd5f94b11521c0ae14fe83f54eab8b2d875a0`. Keep the same working directory and out variable. Verify operator identification of Disc 8, idle GU90N A1C3 at /dev/sr0, stable power and no competing software. Require the current Disc 8 survey to show blank nonerasable CD-R, valid NWA 0, undamaged track and 359,844 free sectors. Use existing results if continuously loaded. If missing, use the read-only survey above on Disc 8 only. Stop if a prior daily attempt may have started, media changed or anything disagrees.
+
+For one directly authorized attempt, record one conventional TAO session, leaving the disc appendable. Do not repeat any step on error.
+
+```bash
+set -e
+sha256sum -c "$out/image.sha256"
+mkdir "$out/attempt"
+rc=0
+xorriso -no_rc -as cdrecord -v dev=/dev/sr0 speed=10 -tao -multi -data "$out/day.iso" >"$out/attempt/burn.log" 2>&1 || rc=$?
+echo "$rc" >"$out/attempt/status"
+cat "$out/attempt/burn.log"
+test "$rc" -eq 0
+```
+
+Only on successful session completion, inspect the TOC with `xorriso -no_rc -indev /dev/sr0 -toc -end`. Require one readable session starting at LBA 0 and appendable media. Verify in place without ejecting.
+
+```bash
+set -e
+python3 mars.py recover /dev/sr0 --tip "$(cat "$out/tip")" >"$out/recovered" 2>"$out/recovery.log"
+cmp "$out/expected" "$out/recovered"
+```
+
+Stop on any error. No second session, packet trial, retry, reset, disc finalization or ejection. Preserve logs on Munin. Report preflight, status, sense, TOC, free space, recovery count and comparison or skipped steps. Return ownership to Cloud. A second append and reload recovery remain separate tests.
