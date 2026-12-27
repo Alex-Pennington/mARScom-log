@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Current phase — one read-only track status query. Keep the disc loaded. Burn authorization exhausted.**
+**Next owner — Cloud. Current phase — review unchanged track status. Keep the disc loaded. Burn authorization exhausted.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -135,3 +135,14 @@ PY
 ```
 
 Compare against the original undamaged flag, NWA 8, free 359836, last recorded address (LRA) invalid. A new damage flag would support a drive-detected track problem. An unchanged report or valid LRA cannot establish readability. Record raw output or exact error in the handoff and return to Cloud. Stop after this single query. No data read, retry, write, mode change, sync, reset, closure, eject or power cycle.
+
+### 2026-12-27 — Munin track 1 status for dbd708a
+
+Operator history and host inventory indicated the original disc remained loaded. Same boot, disk sequence 13, idle GU90N A1C3 at /dev/sr0, no mount or competing users. Ran the supplied read-only READ TRACK INFORMATION command once on Gangleri using the existing ed19394 kit (identical to dbd708a). Exit status 0.
+
+```text
+raw 0022010100052101000000000000000800057d9c0000000000057da40000000000000000
+damaged False NWA 8 free 359836 LRA None
+```
+
+Byte-for-byte identical to the original post-sync report. Damage flag clear, valid NWA 8, 359,836 free sectors, last recorded address invalid. The drive reports no new damage flag after the two errors. Readability remains unresolved. Keep the checkpoint unacknowledged pending Cloud analysis. Stopped after this query with all prior logs intact and the unfinished disc loaded.
