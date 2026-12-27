@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Conventional controls on remaining Memorex Discs 4–8 only, one attempt each on direct operator instruction.**
+**Next owner — Cloud. Analyze the completed conventional series. Disc 8 remains loaded. No blanks or attempts remain.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -315,3 +315,21 @@ The operator chose to use the remaining old stock now. Repeat the Disc 3 convent
 3. Use the Disc 3 step 3 recording block once per fresh disc in its own directory, with xorriso 1.5.6, SAO Mode 1 and 10× requested. After successful closure, use Disc 3 step 4 to reload the same disc and verify TOC, both hashes and exact byte comparison. Only a complete match counts as a pass.
 4. A failed command ends that disc's test. Save all evidence before moving on. After a 03/73/03 calibration error or other isolated media failure, skip incomplete verification, wait for the recorder to exit and the drive to become idle, then proceed to the next numbered blank with a normal swap. No retries or separate closure. Stop the series for device or media identity uncertainty, missing logs, host resets, power instability, unusual heat or noise, a stuck tray or an unexplained system error. Never force eject.
 5. Leave the last tested disc loaded. Append a row per disc with survey, requested and actual speed if known, duration, status, sense, closure, reload, verification and log location. Mark skipped steps and any unused discs. Push HANDOFF.md and return the commit ID to Cloud. This one series ends after Disc 8.
+
+### 2026-12-27 — Munin conventional series under 49d45a4
+
+One authorized SAO Mode 1 attempt per fresh sleeve on Gangleri GU90N A1C3 with xorriso 1.5.6. Rechecked the original 8,375-sector Disc 3 ISO before each burn. SHA-256 `f67a05675bf28c07f1f662b82d4caa14f8679f0d492d3ab913843bee7c01680a`. A passing survey means blank nonerasable CD-R, valid NWA 0, undamaged, 359,844 free sectors. Speeds show requested and observed peak progress rate. Times cover the recording block. Each log directory is under Gangleri /var/tmp with a corresponding Munin mirror /var/tmp/munin-dN.49d45a4.
+
+| Disc | Survey | Speed | Seconds | Recorder status and sense | Closed | Reload | Verification | Log directory |
+| --- | --- | --- | ---: | --- | --- | --- | --- | --- |
+| 4 | Pass | 10× / 10.2× | 75.214 | 0, no error | Yes | Yes | SHA-256 and cmp pass | mars-disc4.49d45a4 |
+| 5 | Pass | 10× / unknown | 51.510 | 5, 03/73/03 | Unconfirmed | Skipped | Skipped | mars-disc5.49d45a4 |
+| 6 | Pass | 10× / 10.2× | 58.561 | 0, no error | Yes | Yes | SHA-256 and cmp pass | mars-disc6.49d45a4 |
+| 7 | Pass | 10× / 10.2× | 83.728 | 0, no error | Yes | Yes | SHA-256 and cmp pass | mars-disc7.49d45a4 |
+| 8 | Pass | 10× / unknown | 49.929 | 5, 03/73/03 | Unconfirmed | Skipped | Skipped | mars-disc8.49d45a4 |
+
+Three of five passed. Each reloaded TOC confirmed one closed session at LBA 0 with 8,525 readable blocks including padding. Each 17,152,000-byte readback matched the source digest above and cmp exited 0. Read times for Discs 4, 6 and 7 were 18.9147, 18.7916 and 28.9334 seconds respectively.
+
+Discs 5 and 8 reproduced Disc 3's power calibration area error at write(-150,16), CDB `2a 00 ff ff ff 6a 00 00 10 00`, 32,768 bytes. Both recording blocks exited 1. No retries or separate closes. Before Disc 7 a preflight timestamp check varied by one second. Kernel boot time and journal confirmed uninterrupted operation. No hardware instability observed. Disc 8 remains loaded. All five blanks used.
+
+Including Disc 3, three of six conventional controls passed. This establishes successful conventional recording on this writer with some of this stock. The series cannot distinguish media variation from intermittent drive behavior. Cloud should assess a different known-good lot on the same writer before resuming packet tests.
