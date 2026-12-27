@@ -125,3 +125,32 @@ class Characterization(unittest.TestCase):
                 self.cli("burn", "--device", "/dev/sr0", "--burn-blank-gu90n-cdr")
             sg.return_value.io.assert_not_called()
         self.assertEqual(json.loads(self.log.read_text().splitlines()[-1])["event"], "stopped")
+
+    def test_gangleri_sweep_and_recovery(self):
+        sizes = ["--sizes", "64", "32", "16", "8", "4", "2", "1"]
+        caps = {"max_hw_sectors_kb": 128, "max_sectors_kb": 128}
+        with patch("mmc.SGDevice", return_value=self.dev), patch.object(self.dev, "close", create=True), \
+                patch("characterize.limits", return_value=caps), patch("sys.stdout"), \
+                patch("characterize.time.sleep"):
+            self.cli("burn", "--device", "/dev/sr0", "--burn-blank-gu90n-cdr", *sizes)
+            self.assertEqual(list(self.dev.store), [0, 71, 110, 133, 148, 159, 168])
+            self.assertEqual(self.dev.nwa, 176)
+            self.assertEqual(self.dev.trace.count(0x28), 35)
+            self.assertEqual(self.dev.trace.count(0x2a), 7)
+            self.assertEqual(max(map(len, self.dev.store.values())), 128 * 1024)
+            self.dev.trace.clear()
+            self.dev.writable = False
+            self.log = self.log.with_name("verify.jsonl")
+            self.cli("verify", "--device", "/dev/sr0", *sizes)
+            self.assertEqual(self.dev.trace, [0x28] * 7)
+
+    def test_no_fallback_or_oversize(self):
+        for i, (hw, soft, sizes, needed) in enumerate([
+                (128, 128, [], 600), (127, 128, ["--sizes", "64"], 128),
+                (128, 127, ["--sizes", "64"], 128)]):
+            self.log = self.log.with_name(f"guard{i}.jsonl")
+            caps = {"max_hw_sectors_kb": hw, "max_sectors_kb": soft}
+            with patch("mmc.SGDevice") as sg, patch("characterize.limits", return_value=caps), \
+                    patch("sys.stdout"), self.assertRaisesRegex(ValueError, f"{needed} KiB"):
+                self.cli("burn", "--device", "/dev/sr0", "--burn-blank-gu90n-cdr", *sizes)
+            sg.return_value.io.assert_not_called()

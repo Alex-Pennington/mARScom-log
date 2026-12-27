@@ -41,9 +41,9 @@ def geometry(sizes):
 
 
 def check_plan(sizes):
-    require(sizes and sizes[0] == 300 and all(w in SIZES for w in sizes)
+    require(sizes and sizes[0] in (300, 64) and all(w in SIZES for w in sizes)
             and all(a > b for a, b in zip(sizes, sizes[1:])),
-            "Start at 300 and descend strictly through supported sizes")
+            "Start at 300 or 64 and descend strictly through supported sizes")
 
 
 def traced(dev, event):
@@ -124,7 +124,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("mode", choices=("simulate", "burn", "verify"))
     parser.add_argument("--log", type=Path, required=True)
-    parser.add_argument("--sizes", type=int, nargs="+", default=SIZES)
+    parser.add_argument("--sizes", type=int, nargs="+", default=SIZES,
+                        help="Descending widths starting at 300 (default) or 64 sectors")
     parser.add_argument("--device")
     parser.add_argument("--burn-blank-gu90n-cdr", action="store_true")
     parser.add_argument("--delay", type=int, default=5, help="Seconds before second physical read")
@@ -152,8 +153,10 @@ def main():
             else:
                 with closing(mmc.SGDevice(args.device, burn)) as dev:
                     caps = limits(args.device)
-                    event("queue", **caps)
-                    require(min(caps.values()) >= 600, "Queue below 600 KiB. Stop without splitting")
+                    required = max(args.sizes) * SECTOR // 1024
+                    event("queue", required_kib=required, **caps)
+                    require(min(caps.values()) >= required,
+                            f"Queue below {required} KiB. Stop without splitting")
                     run(dev, args.sizes, event, args.delay, verify_only=not burn)
             event("complete", mode=args.mode, packets=len(args.sizes),
                   payload=sum(args.sizes), projected_nwa=sum(args.sizes)+LINK*len(args.sizes))

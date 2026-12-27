@@ -11,7 +11,7 @@ python3 -m unittest discover -v
 out=$(mktemp -d) && python3 characterize.py simulate --log "$out/sweep.jsonl"
 ```
 
-The simulation uses the same command builder, write parameters and verification logic as the hardware path. It models 359,844 free sectors, seven linkage sectors per packet, perfect storage and no wall-clock wait. Repeated reads simulate the delayed check. It cannot model optical errors, power loss, controller limits or persistence. To test a shorter sequence, add e.g. `--sizes 300 64 1`. All sequences begin at 300 and descend through a subset of the table.
+The simulation uses the same command builder, write parameters and verification logic as the hardware path. It models 359,844 free sectors, seven linkage sectors per packet, perfect storage and no wall-clock wait. Repeated reads simulate the delayed check. It cannot model optical errors, power loss, controller limits or persistence. To test a shorter sequence, add e.g. `--sizes 300 64 1`. Sequences begin at 300 by default or explicitly at 64 and descend through a subset of the table.
 
 | Payload sectors | KiB | Start LBA | Expected next address |
 |---:|---:|---:|---:|
@@ -39,7 +39,19 @@ cat /sys/class/block/sr0/device/model /sys/class/block/sr0/device/rev
 grep . /sys/class/block/sr0/queue/{max_hw_sectors_kb,max_sectors_kb}
 ```
 
-The hardware path conservatively requires both reported values to be at least 600 KiB. Lower values stop the run before mode selection. Report missing or low limits without changing settings or splitting the write. Passing this check cannot guarantee SG_IO or firmware acceptance.
+The hardware path conservatively requires both reported values to be at least the largest transfer in the selected plan (600 KiB by default, 128 KiB for a 64-sector start). Lower values stop the run before mode selection. Report missing or low limits without changing settings or splitting the write. Passing this check cannot guarantee SG_IO or firmware acceptance.
+
+## Gangleri 128 KiB experiment
+
+Gangleri reported 128 KiB for both queue limits. The default plan still stops on this host. The following separate simulation starts with one 64-sector request on a blank modeled disc. It never splits a 300-sector transfer.
+
+```sh
+out=$(mktemp -d) && python3 characterize.py simulate --sizes 64 32 16 8 4 2 1 --log "$out/small.jsonl"
+```
+
+Expected next addresses are 71, 110, 133, 148, 159, 168 and 176. Expect 127 payload sectors, 49 linkage sectors, 359,668 free sectors and 35 comparisons. The experiment tests smaller packets on a short open track. The entire plan stays below 300 sector times. It cannot establish the effect of a longer recorded prefix.
+
+For any separately authorized hardware experiment with this geometry, supply the same explicit sizes to burn and verify. A standalone 64-sector baseline uses only `--sizes 64`. There is no automatic fallback when a request exceeds the queue.
 
 ## Future hardware procedure requiring separate approval
 
