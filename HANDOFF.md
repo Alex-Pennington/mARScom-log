@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Analyze Disc 8 daily checkpoint calibration failure. Leave Disc 8 loaded. Disc 5 canceled.**
+**Next owner — Munin. Disc 5 only, one daily checkpoint attempt after operator relay and fresh preflight. See the final section.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -484,3 +484,49 @@ Stop on any error. No second session, packet trial, retry, reset, disc finalizat
 - One xorriso 1.5.6 TAO -multi invocation at requested 10×, actual speed unknown. 14:32:40.314–14:34:15.323 UTC, 95.010 seconds. Recorder exit 5, block exit 1. Initial write(0,16) failed with 03/73/03 power calibration area error. Within that invocation libburn announced 300 sectors of minimum-track padding, logged the same LBA 0 calibration failure again and 18 invalid-address errors (05/21/02) at LBAs 16 through 288 in steps of 16.
 - Stopped at recorder exit. No relaunch, second session, disc finalization request or ejection. Session completion unconfirmed. Post-write TOC and recovery skipped. Appendability, remaining space and NWA unknown. Zero records verified on disc. Keep the checkpoint unacknowledged.
 - Munin archive `/var/tmp/munin-day8.UOFItdtq/` contains copies of Gangleri `/var/tmp/mars-status-d8.TmsJbgkt/` and `/tmp/mars-day8.YRUJJkM8/` including full recorder log, image and source. Cloud should review libburn padding after calibration failure before planning any further tests. Blank status did not predict calibration success.
+
+### Disc 5 only — repeat the Disc 8 daily checkpoint
+
+This supersedes the Disc 5 cancellation. Act only on the operator's direct relay for this test. Disc 5 previously failed SAO calibration. Its current state is unknown. Do not run any earlier burn block.
+
+1. On Gangleri confirm stable mains power and an idle, unmounted GU90N A1C3 at /dev/sr0 with no competing access. Coordinate a normal swap with the operator if needed. Set Disc 8 aside. Wait for physical confirmation of Disc 5. Stop for uncertain identity, a previous Disc 5 daily attempt or any subsequent media change.
+2. From the repository root use a fresh Disc 5 work directory. Copy only day.iso and expected from the preserved Disc 8 run on Gangleri or its Munin archive above. Keep the D8 synthetic labels for identical input. Set src to the directory containing those files. Run each block in Bash and check its result before continuing.
+
+```bash
+set -e
+out=$(mktemp -d /var/tmp/mars-day5.XXXXXXXX)
+echo "$out"
+cp "${src:?}/day.iso" "$src/expected" "$out/"
+tip=307c8edb291183ceb8372b4a9a3cd5f94b11521c0ae14fe83f54eab8b2d875a0
+printf '%s  %s\n' 701556555c1e09ddba7221ce87059aa97a5896323dc2a088e7e9f73ca0612e85 "$out/day.iso" >"$out/image.sha256"
+sha256sum -c "$out/image.sha256"
+python3 mars.py recover "$out/day.iso" --tip "$tip" >"$out/model"
+cmp "$out/expected" "$out/model"
+test "$(wc -l <"$out/model")" -eq 74
+python3 mars-packet/bench.py survey /dev/sr0 >"$out/survey.log" 2>&1
+xorriso -no_rc -indev /dev/sr0 -toc -end >"$out/pre-toc.log" 2>&1
+cat "$out/survey.log" "$out/pre-toc.log"
+```
+
+3. Inspect both logs. Require error-free blank nonerasable CD-R profile 9, state 0, zero sessions, undamaged track 1, valid NWA 0 and 359,844 free sectors. Stop on any disagreement. Reconfirm exclusive access. One recorder invocation is authorized. As seen on Disc 8, libburn may issue further padding writes internally after calibration fails. Preserve the first error and the entire log. Never relaunch or manually pad.
+
+```bash
+set -e
+sha256sum -c "$out/image.sha256"
+mkdir "$out/attempt"
+rc=0
+xorriso -no_rc -as cdrecord -v dev=/dev/sr0 speed=10 -tao -multi -data "$out/day.iso" >"$out/attempt/burn.log" 2>&1 || rc=$?
+echo "$rc" >"$out/attempt/status"
+cat "$out/attempt/burn.log"
+test "$rc" -eq 0
+```
+
+4. Only after clean recorder exit and confirmed session completion, save the output of `xorriso -no_rc -indev /dev/sr0 -toc -end`. Require one readable session at LBA 0 and appendable status. Then verify in place.
+
+```bash
+set -e
+python3 mars.py recover /dev/sr0 --tip "$tip" >"$out/recovered" 2>"$out/recovery.log"
+cmp "$out/expected" "$out/recovered"
+```
+
+Stop on any failure or uncertainty and leave the checkpoint unacknowledged. Leave Disc 5 loaded. No retries, reset, finalization, second session or other media tests. Archive logs on Munin. Report preflight, image hash, speed, elapsed time, exit status, first sense and LBA, padding behavior, post-write TOC, remaining space, recovery count, comparison and skipped steps. Return ownership to Cloud, commit and push only HANDOFF.md to main and report the commit ID.
