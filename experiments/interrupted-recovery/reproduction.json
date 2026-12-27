@@ -1,0 +1,1341 @@
+{
+ "general": {
+  "10/lba.json": {
+   "profile": "general",
+   "case": "10",
+   "method": "lba",
+   "image": "65641b50d99afc6c7f8c7eb709f0aa5c6e9cbb50874a1cfdc33fbc4cf7856c60",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "10/normal.json": {
+   "profile": "general",
+   "case": "10",
+   "method": "normal",
+   "image": "65641b50d99afc6c7f8c7eb709f0aa5c6e9cbb50874a1cfdc33fbc4cf7856c60",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "10/result.json": {
+   "case": "10",
+   "limit": 52429,
+   "bytes": 3670016,
+   "original": 3670016,
+   "sha": "65641b50d99afc6c7f8c7eb709f0aa5c6e9cbb50874a1cfdc33fbc4cf7856c60",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.082833492Z (image, zstd)\n"
+  },
+  "50/lba.json": {
+   "profile": "general",
+   "case": "50",
+   "method": "lba",
+   "image": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "50/normal.json": {
+   "profile": "general",
+   "case": "50",
+   "method": "normal",
+   "image": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "50/result.json": {
+   "case": "50",
+   "limit": 262144,
+   "bytes": 3670016,
+   "original": 3670016,
+   "sha": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.082799783Z (image, zstd)\n"
+  },
+  "90/lba.json": {
+   "profile": "general",
+   "case": "90",
+   "method": "lba",
+   "image": "11db3b7a75b160a76de0cadc6f1fe8dcb09cf61cdeaee35df2ce9b7724f9b8d2",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "90/normal.json": {
+   "profile": "general",
+   "case": "90",
+   "method": "normal",
+   "image": "11db3b7a75b160a76de0cadc6f1fe8dcb09cf61cdeaee35df2ce9b7724f9b8d2",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "90/result.json": {
+   "case": "90",
+   "limit": 471859,
+   "bytes": 3866624,
+   "original": 3670016,
+   "sha": "11db3b7a75b160a76de0cadc6f1fe8dcb09cf61cdeaee35df2ce9b7724f9b8d2",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.264460682Z (image, zstd)\n"
+  },
+  "clean/result.json": {
+   "case": "clean",
+   "limit": 0,
+   "bytes": 3866624,
+   "original": 3670016,
+   "sha": "35725e918d0c18f37366d70c7f871aba4adf1f1fa48af73cc8b54c76df16a187",
+   "status": 0,
+   "output": "Starting general backup 20261227T215514.699519774Z (image, zstd)\nRecorded and verified 20261227T215514.699519774Z on lab/general/clean/case.iso\n"
+  },
+  "corrupt/lba.json": {
+   "profile": "general",
+   "case": "corrupt",
+   "method": "lba",
+   "image": "82e1dd8f5f3e125d348481a7709286289b7b70995247b2e5bf055da8ab175374",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 1
+  },
+  "corrupt/mutation.json": {
+   "before": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "after": "82e1dd8f5f3e125d348481a7709286289b7b70995247b2e5bf055da8ab175374",
+   "offset": 3332369,
+   "extent": 1618,
+   "size": 37410
+  },
+  "corrupt/normal.json": {
+   "profile": "general",
+   "case": "corrupt",
+   "method": "normal",
+   "image": "82e1dd8f5f3e125d348481a7709286289b7b70995247b2e5bf055da8ab175374",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 1
+  },
+  "descriptor/lba.json": {
+   "profile": "general",
+   "case": "descriptor",
+   "method": "lba",
+   "image": "360b3ebba595dba291cb31240aa07df14d8fa6d9ae2b84cc0e795281316076a0",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "descriptor/mutation.json": {
+   "before": "3c09e5c4d543b2f9244928a8d7d577a4b186caa65b205d19f841f93d69459ea7",
+   "after": "360b3ebba595dba291cb31240aa07df14d8fa6d9ae2b84cc0e795281316076a0",
+   "offset": 32768,
+   "size": 2048,
+   "source": "header2"
+  },
+  "descriptor/normal.json": {
+   "profile": "general",
+   "case": "descriptor",
+   "method": "normal",
+   "image": "360b3ebba595dba291cb31240aa07df14d8fa6d9ae2b84cc0e795281316076a0",
+   "lba": 1568,
+   "liststatus": 5,
+   "ids": 0,
+   "listed": false,
+   "status": 5
+  },
+  "followup/result.json": {
+   "profile": "general",
+   "unacknowledged": {
+    "id": "20261227T215515.713689677Z",
+    "writer": 137,
+    "status": 0,
+    "sha": "974847c13c966c55f825ff59574d4a8af8d38b9748e8499278f1648cec908d74",
+    "expected": "974847c13c966c55f825ff59574d4a8af8d38b9748e8499278f1648cec908d74"
+   },
+   "next": {
+    "10": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    },
+    "50": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    },
+    "90": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    },
+    "payload": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    },
+    "meta": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    },
+    "header1": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    },
+    "header2": {
+     "backup": 0,
+     "sessions": 27,
+     "week25": {
+      "status": 0,
+      "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1"
+     }
+    }
+   }
+  },
+  "header1/lba.json": {
+   "profile": "general",
+   "case": "header1",
+   "method": "lba",
+   "image": "50032bf23e8931ef609bc8d29bf79a7a2b27bf475f290cf4bfc04c0aff0af484",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "header1/normal.json": {
+   "profile": "general",
+   "case": "header1",
+   "method": "normal",
+   "image": "50032bf23e8931ef609bc8d29bf79a7a2b27bf475f290cf4bfc04c0aff0af484",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "header1/result.json": {
+   "case": "header1",
+   "limit": 491520,
+   "bytes": 3866624,
+   "original": 3670016,
+   "sha": "50032bf23e8931ef609bc8d29bf79a7a2b27bf475f290cf4bfc04c0aff0af484",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.551391316Z (image, zstd)\n"
+  },
+  "header2/lba.json": {
+   "profile": "general",
+   "case": "header2",
+   "method": "lba",
+   "image": "3c09e5c4d543b2f9244928a8d7d577a4b186caa65b205d19f841f93d69459ea7",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "header2/normal.json": {
+   "profile": "general",
+   "case": "header2",
+   "method": "normal",
+   "image": "3c09e5c4d543b2f9244928a8d7d577a4b186caa65b205d19f841f93d69459ea7",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 26,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "header2/result.json": {
+   "case": "header2",
+   "limit": 524288,
+   "bytes": 3866624,
+   "original": 3670016,
+   "sha": "3c09e5c4d543b2f9244928a8d7d577a4b186caa65b205d19f841f93d69459ea7",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.713689677Z (image, zstd)\n"
+  },
+  "manifest.json": {
+   "profile": "general",
+   "ids": [
+    "20261227T215507.480875019Z",
+    "20261227T215507.826192599Z",
+    "20261227T215508.077664613Z",
+    "20261227T215508.457116037Z",
+    "20261227T215508.704047026Z",
+    "20261227T215509.059742070Z",
+    "20261227T215509.378054465Z",
+    "20261227T215509.633199507Z",
+    "20261227T215509.887676861Z",
+    "20261227T215510.166170610Z",
+    "20261227T215510.421615947Z",
+    "20261227T215510.672839128Z",
+    "20261227T215510.939539052Z",
+    "20261227T215511.213469868Z",
+    "20261227T215511.480514856Z",
+    "20261227T215511.750007325Z",
+    "20261227T215512.051155442Z",
+    "20261227T215512.325989323Z",
+    "20261227T215512.604534252Z",
+    "20261227T215512.879020338Z",
+    "20261227T215513.141477588Z",
+    "20261227T215513.432255877Z",
+    "20261227T215513.725767512Z",
+    "20261227T215513.997610314Z",
+    "20261227T215514.249618651Z"
+   ],
+   "lbas": [
+    32,
+    64,
+    96,
+    128,
+    192,
+    256,
+    320,
+    384,
+    448,
+    512,
+    576,
+    640,
+    704,
+    768,
+    832,
+    896,
+    960,
+    1024,
+    1088,
+    1152,
+    1216,
+    1280,
+    1376,
+    1472,
+    1568
+   ],
+   "size": 1392640,
+   "rows": 12950,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "master": "e7dfd090ce5046c1932f81eb2a960c50848ab870e16468f81ae92b50a85212b7"
+  },
+  "meta/lba.json": {
+   "profile": "general",
+   "case": "meta",
+   "method": "lba",
+   "image": "4a1c14cdadced1388421f644071809097ae745eba4c5151e798a732e5bac2383",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "meta/normal.json": {
+   "profile": "general",
+   "case": "meta",
+   "method": "normal",
+   "image": "4a1c14cdadced1388421f644071809097ae745eba4c5151e798a732e5bac2383",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "meta/result.json": {
+   "case": "meta",
+   "limit": -1,
+   "bytes": 3866624,
+   "original": 3670016,
+   "sha": "4a1c14cdadced1388421f644071809097ae745eba4c5151e798a732e5bac2383",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.266275597Z (image, zstd)\n"
+  },
+  "outside/lba.json": {
+   "profile": "general",
+   "case": "outside",
+   "method": "lba",
+   "image": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "lba": 99999999,
+   "liststatus": 0,
+   "listed": false,
+   "ids": 0,
+   "selected": true,
+   "extract": 5,
+   "status": 5
+  },
+  "outside/normal.json": {
+   "profile": "general",
+   "case": "outside",
+   "method": "normal",
+   "image": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "lba": 99999999,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "payload/lba.json": {
+   "profile": "general",
+   "case": "payload",
+   "method": "lba",
+   "image": "bd7dada42414bd28224cc586a391efe98d3e86efef94a3c9b65adb19c4e6194a",
+   "lba": 1568,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "payload/normal.json": {
+   "profile": "general",
+   "case": "payload",
+   "method": "normal",
+   "image": "bd7dada42414bd28224cc586a391efe98d3e86efef94a3c9b65adb19c4e6194a",
+   "lba": 1568,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "payload/result.json": {
+   "case": "payload",
+   "limit": 131072,
+   "bytes": 3670016,
+   "original": 3670016,
+   "sha": "bd7dada42414bd28224cc586a391efe98d3e86efef94a3c9b65adb19c4e6194a",
+   "status": 137,
+   "output": "Starting general backup 20261227T215515.542862911Z (image, zstd)\n"
+  },
+  "wrong/lba.json": {
+   "profile": "general",
+   "case": "wrong",
+   "method": "lba",
+   "image": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "lba": 1472,
+   "liststatus": 0,
+   "listed": false,
+   "ids": 24,
+   "selected": true,
+   "extract": 5,
+   "status": 5
+  },
+  "wrong/normal.json": {
+   "profile": "general",
+   "case": "wrong",
+   "method": "normal",
+   "image": "1a6d4502aa22a3d4b19eff058a5feda47a930928de68279beb6233df53b8a136",
+   "lba": 1472,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "cfc38a7aa740f92636e5a9fc4a46817b3e17cd0d1d551f1dcadc4540340244e1",
+   "size": 1392640,
+   "sqlite": [
+    "ok",
+    "12950",
+    "0"
+   ],
+   "passed": true
+  },
+  "10/trace": [
+   "io 15588 1 3407872 32768 32768 32768",
+   "io 15588 1 3440640 32768 32768 65536",
+   "exit 9 total 65536"
+  ],
+  "50/trace": [
+   "io 15587 1 3571712 32768 32768 196608",
+   "io 15587 1 3604480 32768 32768 229376",
+   "io 15587 1 3637248 32768 32768 262144",
+   "exit 9 total 262144"
+  ],
+  "90/trace": [
+   "io 15687 1 3833856 32768 32768 458752",
+   "io 15687 74 3866624 0 0 458752",
+   "io 15683 1 0 32768 32768 491520",
+   "exit 9 total 491520"
+  ],
+  "clean/trace": [
+   "io 15433 1 0 32768 32768 491520",
+   "io 15433 1 32768 32768 32768 524288",
+   "io 15433 74 65536 0 0 524288",
+   "exit 0 total 524288"
+  ],
+  "header1/trace": [
+   "io 15807 1 3833856 32768 32768 458752",
+   "io 15807 74 3866624 0 0 458752",
+   "io 15799 1 0 32768 32768 491520",
+   "exit 9 total 491520"
+  ],
+  "header2/trace": [
+   "io 15863 74 3866624 0 0 458752",
+   "io 15861 1 0 32768 32768 491520",
+   "io 15861 1 32768 32768 32768 524288",
+   "exit 9 total 524288"
+  ],
+  "meta/trace": [
+   "io 15689 1 3833856 32768 32768 458752",
+   "io 15689 74 3866624 0 0 458752",
+   "kill-before-metadata 0 458752",
+   "exit 9 total 458752"
+  ],
+  "payload/trace": [
+   "io 15802 1 3440640 32768 32768 65536",
+   "io 15802 1 3473408 32768 32768 98304",
+   "io 15802 1 3506176 32768 32768 131072",
+   "exit 9 total 131072"
+  ],
+  "descriptor/normal-restore.log": [
+   "xorriso : FAILURE : -assert_volid: Cannot determine Volume Id at LBA 0.",
+   "xorriso : aborting : -abort_on 'SORRY' encountered 'FAILURE'",
+   "exit=5"
+  ]
+ },
+ "aggregate": {
+  "10/lba.json": {
+   "profile": "aggregate",
+   "case": "10",
+   "method": "lba",
+   "image": "fa9db5e8c252fc191333001081c5232545c1b1a987868152c76658764eb15609",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "10/normal.json": {
+   "profile": "aggregate",
+   "case": "10",
+   "method": "normal",
+   "image": "fa9db5e8c252fc191333001081c5232545c1b1a987868152c76658764eb15609",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "10/result.json": {
+   "case": "10",
+   "limit": 498074,
+   "bytes": 114950144,
+   "original": 114753536,
+   "sha": "fa9db5e8c252fc191333001081c5232545c1b1a987868152c76658764eb15609",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215645.920833544Z (image, zstd)\n"
+  },
+  "50/lba.json": {
+   "profile": "aggregate",
+   "case": "50",
+   "method": "lba",
+   "image": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "50/normal.json": {
+   "profile": "aggregate",
+   "case": "50",
+   "method": "normal",
+   "image": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "50/result.json": {
+   "case": "50",
+   "limit": 2490368,
+   "bytes": 116916224,
+   "original": 114753536,
+   "sha": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215645.922286492Z (image, zstd)\n"
+  },
+  "90/lba.json": {
+   "profile": "aggregate",
+   "case": "90",
+   "method": "lba",
+   "image": "392216f548a375ecdb833d59ece04609d36f317a325c8338771a89b590ca1c17",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "90/normal.json": {
+   "profile": "aggregate",
+   "case": "90",
+   "method": "normal",
+   "image": "392216f548a375ecdb833d59ece04609d36f317a325c8338771a89b590ca1c17",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "90/result.json": {
+   "case": "90",
+   "limit": 4482662,
+   "bytes": 118915072,
+   "original": 114753536,
+   "sha": "392216f548a375ecdb833d59ece04609d36f317a325c8338771a89b590ca1c17",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215648.461522332Z (image, zstd)\n"
+  },
+  "clean/result.json": {
+   "case": "clean",
+   "limit": 0,
+   "bytes": 119341056,
+   "original": 114753536,
+   "sha": "6a130a3b27c69b7b5df52475af52fa63782bd7380abe8842614f8ac8ebe1c2fb",
+   "status": 0,
+   "output": "Starting aggregate backup 20261227T215641.020921559Z (image, zstd)\nRecorded and verified 20261227T215641.020921559Z on lab/aggregate/clean/case.iso\n"
+  },
+  "corrupt/lba.json": {
+   "profile": "aggregate",
+   "case": "corrupt",
+   "method": "lba",
+   "image": "28fea819d5ab9c4e6b3429a01072e5aca50db82ae580ed4faaf3f1f5e4a09216",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 1
+  },
+  "corrupt/mutation.json": {
+   "before": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "after": "28fea819d5ab9c4e6b3429a01072e5aca50db82ae580ed4faaf3f1f5e4a09216",
+   "offset": 112170636,
+   "extent": 53682,
+   "size": 4459800
+  },
+  "corrupt/normal.json": {
+   "profile": "aggregate",
+   "case": "corrupt",
+   "method": "normal",
+   "image": "28fea819d5ab9c4e6b3429a01072e5aca50db82ae580ed4faaf3f1f5e4a09216",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 1
+  },
+  "descriptor/lba.json": {
+   "profile": "aggregate",
+   "case": "descriptor",
+   "method": "lba",
+   "image": "4928289c88a4d70922b00d50f1a94ac3feed94de4fc737f0af693d3cec4ac0fc",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "descriptor/mutation.json": {
+   "before": "7f4388cf870190b936cb421ea06bf36447fd98cef01f1783f43b539b46d2be6a",
+   "after": "4928289c88a4d70922b00d50f1a94ac3feed94de4fc737f0af693d3cec4ac0fc",
+   "offset": 32768,
+   "size": 2048,
+   "source": "header2"
+  },
+  "descriptor/normal.json": {
+   "profile": "aggregate",
+   "case": "descriptor",
+   "method": "normal",
+   "image": "4928289c88a4d70922b00d50f1a94ac3feed94de4fc737f0af693d3cec4ac0fc",
+   "lba": 53632,
+   "liststatus": 5,
+   "ids": 0,
+   "listed": false,
+   "status": 5
+  },
+  "followup/result.json": {
+   "profile": "aggregate",
+   "unacknowledged": {
+    "id": "20261227T215653.997198030Z",
+    "writer": 137,
+    "status": 0,
+    "sha": "c799b4e7ede9b0ad56d73efffac60dc83f41f8e44c2195fa568eeee1aa93cf70",
+    "expected": "c799b4e7ede9b0ad56d73efffac60dc83f41f8e44c2195fa568eeee1aa93cf70"
+   },
+   "next": {
+    "10": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    },
+    "50": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    },
+    "90": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    },
+    "payload": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    },
+    "meta": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    },
+    "header1": {
+     "backup": 0,
+     "sessions": 26,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    },
+    "header2": {
+     "backup": 0,
+     "sessions": 27,
+     "week25": {
+      "status": 0,
+      "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab"
+     }
+    }
+   }
+  },
+  "header1/lba.json": {
+   "profile": "aggregate",
+   "case": "header1",
+   "method": "lba",
+   "image": "2771c7e3a73aca050fb5028b4cd8be24199c1ef338fc193a32cc663bd33795b1",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "header1/normal.json": {
+   "profile": "aggregate",
+   "case": "header1",
+   "method": "normal",
+   "image": "2771c7e3a73aca050fb5028b4cd8be24199c1ef338fc193a32cc663bd33795b1",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "header1/result.json": {
+   "case": "header1",
+   "limit": 4947968,
+   "bytes": 119341056,
+   "original": 114753536,
+   "sha": "2771c7e3a73aca050fb5028b4cd8be24199c1ef338fc193a32cc663bd33795b1",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215652.550491694Z (image, zstd)\n"
+  },
+  "header2/lba.json": {
+   "profile": "aggregate",
+   "case": "header2",
+   "method": "lba",
+   "image": "7f4388cf870190b936cb421ea06bf36447fd98cef01f1783f43b539b46d2be6a",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "header2/normal.json": {
+   "profile": "aggregate",
+   "case": "header2",
+   "method": "normal",
+   "image": "7f4388cf870190b936cb421ea06bf36447fd98cef01f1783f43b539b46d2be6a",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 26,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "header2/result.json": {
+   "case": "header2",
+   "limit": 4980736,
+   "bytes": 119341056,
+   "original": 114753536,
+   "sha": "7f4388cf870190b936cb421ea06bf36447fd98cef01f1783f43b539b46d2be6a",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215653.997198030Z (image, zstd)\n"
+  },
+  "manifest.json": {
+   "profile": "aggregate",
+   "ids": [
+    "20261227T215508.901822267Z",
+    "20261227T215512.383780616Z",
+    "20261227T215515.942424324Z",
+    "20261227T215519.909139092Z",
+    "20261227T215523.879896225Z",
+    "20261227T215527.440762951Z",
+    "20261227T215531.220176789Z",
+    "20261227T215534.734671060Z",
+    "20261227T215538.410645787Z",
+    "20261227T215541.801508557Z",
+    "20261227T215545.328627393Z",
+    "20261227T215548.910892986Z",
+    "20261227T215552.322961914Z",
+    "20261227T215555.777521234Z",
+    "20261227T215559.771418719Z",
+    "20261227T215603.314611298Z",
+    "20261227T215607.371218823Z",
+    "20261227T215611.105245162Z",
+    "20261227T215614.440513702Z",
+    "20261227T215617.860004728Z",
+    "20261227T215621.222298097Z",
+    "20261227T215624.459869471Z",
+    "20261227T215627.725570875Z",
+    "20261227T215631.154117883Z",
+    "20261227T215634.542444580Z"
+   ],
+   "lbas": [
+    32,
+    2240,
+    4448,
+    6656,
+    8864,
+    11072,
+    13312,
+    15552,
+    17792,
+    20032,
+    22272,
+    24512,
+    26752,
+    28992,
+    31232,
+    33472,
+    35712,
+    37952,
+    40192,
+    42432,
+    44672,
+    46912,
+    49152,
+    51392,
+    53632
+   ],
+   "size": 325758976,
+   "rows": 846784,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "master": "9f85c546054fb6f4f52001eb85569319db4d00a7148980cda020b0056a02a748"
+  },
+  "meta/lba.json": {
+   "profile": "aggregate",
+   "case": "meta",
+   "method": "lba",
+   "image": "788980ba46b2003f1f6fd323bac56b2d7f4b4bff7d7d89c0ff24240ecb7edfc5",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "meta/normal.json": {
+   "profile": "aggregate",
+   "case": "meta",
+   "method": "normal",
+   "image": "788980ba46b2003f1f6fd323bac56b2d7f4b4bff7d7d89c0ff24240ecb7edfc5",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "meta/result.json": {
+   "case": "meta",
+   "limit": -1,
+   "bytes": 119341056,
+   "original": 114753536,
+   "sha": "788980ba46b2003f1f6fd323bac56b2d7f4b4bff7d7d89c0ff24240ecb7edfc5",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215648.528430095Z (image, zstd)\n"
+  },
+  "outside/lba.json": {
+   "profile": "aggregate",
+   "case": "outside",
+   "method": "lba",
+   "image": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "lba": 99999999,
+   "liststatus": 0,
+   "listed": false,
+   "ids": 0,
+   "selected": true,
+   "extract": 5,
+   "status": 5
+  },
+  "outside/normal.json": {
+   "profile": "aggregate",
+   "case": "outside",
+   "method": "normal",
+   "image": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "lba": 99999999,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "payload/lba.json": {
+   "profile": "aggregate",
+   "case": "payload",
+   "method": "lba",
+   "image": "5c4f44482cec94b7858909ccedd3397144b65b6e87902e3ae9dfe73821941180",
+   "lba": 53632,
+   "liststatus": 0,
+   "listed": true,
+   "ids": 25,
+   "selected": true,
+   "extract": 0,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "payload/normal.json": {
+   "profile": "aggregate",
+   "case": "payload",
+   "method": "normal",
+   "image": "5c4f44482cec94b7858909ccedd3397144b65b6e87902e3ae9dfe73821941180",
+   "lba": 53632,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "payload/result.json": {
+   "case": "payload",
+   "limit": 2326528,
+   "bytes": 116752384,
+   "original": 114753536,
+   "sha": "5c4f44482cec94b7858909ccedd3397144b65b6e87902e3ae9dfe73821941180",
+   "status": 137,
+   "output": "Starting aggregate backup 20261227T215651.360136974Z (image, zstd)\n"
+  },
+  "wrong/lba.json": {
+   "profile": "aggregate",
+   "case": "wrong",
+   "method": "lba",
+   "image": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "lba": 51392,
+   "liststatus": 0,
+   "listed": false,
+   "ids": 24,
+   "selected": true,
+   "extract": 5,
+   "status": 5
+  },
+  "wrong/normal.json": {
+   "profile": "aggregate",
+   "case": "wrong",
+   "method": "normal",
+   "image": "a9be1c2d927a97841c3c316c2274f28a9e4b8ff0e25da6b4eaeaf29a79186f27",
+   "lba": 51392,
+   "liststatus": 0,
+   "ids": 25,
+   "listed": true,
+   "status": 0,
+   "sha": "ae3964c85d7aa0808b6e4b8e79ebc78d5b622ef87be2a92d79d605ca23f88fab",
+   "size": 325758976,
+   "sqlite": [
+    "ok",
+    "846784",
+    "0"
+   ],
+   "passed": true
+  },
+  "10/trace": [
+   "io 26939 1 114851840 32768 32768 458752",
+   "io 26939 1 114884608 32768 32768 491520",
+   "io 26939 1 114917376 32768 32768 524288",
+   "exit 9 total 524288"
+  ],
+  "50/trace": [
+   "io 26924 1 116817920 32768 32768 2424832",
+   "io 26924 1 116850688 32768 32768 2457600",
+   "io 26924 1 116883456 32768 32768 2490368",
+   "exit 9 total 2490368"
+  ],
+  "90/trace": [
+   "io 27020 1 118816768 32768 32768 4423680",
+   "io 27020 1 118849536 32768 32768 4456448",
+   "io 27020 1 118882304 32768 32768 4489216",
+   "exit 9 total 4489216"
+  ],
+  "clean/trace": [
+   "io 26806 1 0 32768 32768 4947968",
+   "io 26806 1 32768 32768 32768 4980736",
+   "io 26806 74 65536 0 0 4980736",
+   "exit 0 total 4980736"
+  ],
+  "header1/trace": [
+   "io 27151 1 119308288 32768 32768 4915200",
+   "io 27151 74 119341056 0 0 4915200",
+   "io 27149 1 0 32768 32768 4947968",
+   "exit 9 total 4947968"
+  ],
+  "header2/trace": [
+   "io 27179 74 119341056 0 0 4915200",
+   "io 27177 1 0 32768 32768 4947968",
+   "io 27177 1 32768 32768 32768 4980736",
+   "exit 9 total 4980736"
+  ],
+  "meta/trace": [
+   "io 27035 1 119308288 32768 32768 4915200",
+   "io 27035 74 119341056 0 0 4915200",
+   "kill-before-metadata 0 4915200",
+   "exit 9 total 4915200"
+  ],
+  "payload/trace": [
+   "io 27103 1 116654080 32768 32768 2260992",
+   "io 27103 1 116686848 32768 32768 2293760",
+   "io 27103 1 116719616 32768 32768 2326528",
+   "exit 9 total 2326528"
+  ],
+  "descriptor/normal-restore.log": [
+   "xorriso : FAILURE : -assert_volid: Cannot determine Volume Id at LBA 0.",
+   "xorriso : aborting : -abort_on 'SORRY' encountered 'FAILURE'",
+   "exit=5"
+  ]
+ }
+}

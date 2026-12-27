@@ -1,6 +1,6 @@
 from build import *
 def get(p):return json.loads(p.read_text())
-lines=['# Week 25 recovery on Munin','', 'Both recovery paths reproduced both week 25 databases at every interruption tested. The historical LBA worked. Ordinary restore also worked, so these trials do not establish an advantage over normal recovery.','', '## Results','', 'Bytes are cumulative successful write returns for the week 26 ISO target. The two path columns refer to the explicit week 25 ID. Hash and SQLite results cover both paths except where the wrong-address control deliberately blocks extraction.','', '| Profile | Interruption | Bytes | Normal recovery | LBA recovery | SHA-256 | SQLite integrity |','|---|---|---:|---|---|---|---|']
+lines=['# Week 25 recovery on Munin','', 'Both recovery paths reproduced both week 25 databases at every interruption tested. The historical LBA worked. Ordinary restore also worked, so these trials do not establish an advantage over normal recovery. A later control with a damaged main volume descriptor did separate them. See [Follow-up controls](#follow-up-controls).','', '## Results','', 'Bytes are cumulative successful write returns for the week 26 ISO target. The two path columns refer to the explicit week 25 ID. Hash and SQLite results cover both paths except where the wrong-address control deliberately blocks extraction.','', '| Profile | Interruption | Bytes | Normal recovery | LBA recovery | SHA-256 | SQLite integrity |','|---|---|---:|---|---|---|---|']
 detail=[]
 for P in ('general','aggregate'):
  D=L/P

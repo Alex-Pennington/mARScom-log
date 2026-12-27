@@ -1,6 +1,6 @@
 # Interrupted weekly backups on Munin
 
-Read the [report](REPORT.md) and [original plan](../../INTERRUPTED-RECOVERY.md). The [general](general.json) and [aggregate](aggregate.json) evidence files collect the original manifests, per-case results, corruption offsets and writer traces keyed by relative filename. In each trace the final total counts accepted image bytes. The report's review-file paths refer to the complete local archive on Munin. This review branch excludes databases, disk images, binaries and production scripts.
+Read the [report](REPORT.md) and [original plan](../../INTERRUPTED-RECOVERY.md). The [general](general.json) and [aggregate](aggregate.json) evidence files collect the original manifests, per-case results, corruption offsets and writer traces keyed by relative filename. The [second run](reproduction.json) holds results and the last lines of each trace from a separate container, including the [follow-up controls](REPORT.md#follow-up-controls), with its [test output](reproduction-tests.txt). In each trace the final total counts accepted image bytes. The report's review-file paths refer to the complete local archive on Munin. This review branch excludes databases, disk images, binaries and production scripts.
 
 ## Reproducing the file-only experiment
 
@@ -37,6 +37,7 @@ for p in general aggregate; do
     python3 lab/trial.py "$p" "$c"
     python3 lab/header.py "$p" "$c"
   done
+  python3 lab/descriptor.py "$p"
 done
 python3 lab/check_extent.py
 ```

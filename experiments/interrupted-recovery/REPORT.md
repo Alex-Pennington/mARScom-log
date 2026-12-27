@@ -1,6 +1,6 @@
 # Week 25 recovery on Munin
 
-Both recovery paths reproduced both week 25 databases at every interruption tested. The historical LBA worked. Ordinary restore also worked, so these trials do not establish an advantage over normal recovery.
+Both recovery paths reproduced both week 25 databases at every interruption tested. The historical LBA worked. Ordinary restore also worked, so these trials do not establish an advantage over normal recovery. A later control with a damaged main volume descriptor did separate them. See [Follow-up controls](#follow-up-controls).
 
 ## Results
 
@@ -80,6 +80,29 @@ General clean week 26 compressed data starts at LBA 1,716. A separate payload cu
 Aggregate clean week 26 compressed data starts at LBA 55,476. A separate payload cut matched the first 2,220,032 of 4,425,428 compressed bytes (50.17%) through the last completed write. The rest of the compressed file did not match.
 
 After recovery finished, an external cmp audit also matched all 26 interrupted-case restored databases and the four ordinary positive comparisons for the wrong-address controls against the independent snapshots. The recovery processes never had access to those references.
+
+## Follow-up controls
+
+A second run on 27 December 2026 rebuilt the experiment from the handoff in a separate Ubuntu 24.04 container (Linux 6.18, ext4, Python 3.13.18). Script hashes and the xorriso, SQLite and Zstandard versions matched Munin. All 55 tests passed. Every recovery and control outcome matched the results above. Fixture hashes and IDs are specific to each run. Evidence is in [reproduction.json](reproduction.json) and [reproduction-tests.txt](reproduction-tests.txt). The controls below come from this second run, not from Munin, and use lab/descriptor.py.
+
+| Control | General | Aggregate |
+|---|---|---|
+| Zeroed main volume descriptor, normal recovery | Failed, exit 5 | Failed, exit 5 |
+| Zeroed main volume descriptor, LBA recovery | Pass, exact match | Pass, exact match |
+| Week 26 restored after its writer was killed before the final fsync | Pass, exact match | Pass, exact match |
+| Next scheduled backup on each of seven interrupted images | Verified, week 25 intact | Verified, week 25 intact |
+
+**The recorded LBA has a demonstrated benefit when the main descriptor is unreadable.** The control zeroes the 2,048 bytes at LBA 16 on a separate copy of the before-final-fsync image. Normal recovery stops because it cannot read the volume ID at LBA 0. The recorded address reads week 25's own session instead. This is synthetic damage to a regular file. No interruption tested here produced it, and it does not show how a physical disc or drive would behave.
+
+**A listed session is not an acknowledged backup.** After both header writes the killed week 26 session was listed and restored exactly, although the script exited 137 and never reported verification. Only the "Recorded and verified" result acknowledges a backup.
+
+The next scheduled backup succeeded on every interrupted image. The unpublished week 26 session was replaced in six cases, leaving 26 sessions. After both header writes it was kept, leaving 27.
+
+## Deviations from the plan
+
+- The manifest omits the archive ID, week number, UTC time, and compressed size and SHA-256. Compressed bytes were checked against the checksum file stored in the image.
+- No digest of ordered records was computed. The full database SHA-256, exact row count and a check of every row against the fixture were used instead.
+- The final cmp audit, original test output, per-week logs and evidence checksum list remain only on Munin. They cannot be checked from this branch. The second run covers the same comparisons by SHA-256.
 
 ## Review files
 

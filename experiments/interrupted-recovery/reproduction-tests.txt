@@ -1,0 +1,61 @@
+test_01_single_full_line (test_cdr.TestCDR.test_01_single_full_line) ... ok
+test_02_thousand (test_cdr.TestCDR.test_02_thousand) ... ok
+test_03_historical_sessions (test_cdr.TestCDR.test_03_historical_sessions) ... ok
+test_04_interrupted_commit (test_cdr.TestCDR.test_04_interrupted_commit) ... ok
+test_05_final_damage (test_cdr.TestCDR.test_05_final_damage) ... ok
+test_06_intermediate_damage (test_cdr.TestCDR.test_06_intermediate_damage) ... ok
+test_07_gap (test_cdr.TestCDR.test_07_gap) ... ok
+test_08_budget (test_cdr.TestCDR.test_08_budget) ... ok
+test_09_rotation (test_cdr.TestCDR.test_09_rotation) ... ok
+test_10_replay (test_cdr.TestCDR.test_10_replay) ... ok
+test_11_telemetry_and_printer (test_cdr.TestCDR.test_11_telemetry_and_printer) ... ok
+test_12_host_loss (test_cdr.TestCDR.test_12_host_loss) ... ok
+test_13_malformed_input (test_cdr.TestCDR.test_13_malformed_input) ... ok
+test_14_wrong_media (test_cdr.TestCDR.test_14_wrong_media) ... ok
+test_15_probe (test_cdr.TestCDR.test_15_probe) ... ok
+test_16_truncated_iso (test_cdr.TestCDR.test_16_truncated_iso) ... ok
+test_17_batch_boundaries (test_cdr.TestCDR.test_17_batch_boundaries) ... ok
+test_18_resume (test_cdr.TestCDR.test_18_resume) ... ok
+test_19_directory_loss (test_cdr.TestCDR.test_19_directory_loss) ... ok
+test_20_persistent_queue_after_kill (test_cdr.TestCDR.test_20_persistent_queue_after_kill) ... ok
+test_21_background_recorder (test_cdr.TestCDR.test_21_background_recorder) ... ok
+test_22_mock_drive_guards (test_cdr.TestCDR.test_22_mock_drive_guards) ... ok
+test_bad_config (test_checkpoint.Adaptive.test_bad_config) ... ok
+test_boundary_and_telemetry (test_checkpoint.Adaptive.test_boundary_and_telemetry) ... ok
+test_cloud_only (test_checkpoint.Adaptive.test_cloud_only) ... ok
+test_custom_and_forced (test_checkpoint.Adaptive.test_custom_and_forced) ... ok
+test_damage_blocks_later_writes (test_checkpoint.Adaptive.test_damage_blocks_later_writes) ... ok
+test_failure_and_receipt_interruption (test_checkpoint.Adaptive.test_failure_and_receipt_interruption) ... ok
+test_fault_record_only (test_checkpoint.Adaptive.test_fault_record_only) ... ok
+test_over_49_checkpoints (test_checkpoint.Adaptive.test_over_49_checkpoints) ... ok
+test_rollover_and_restore (test_checkpoint.Adaptive.test_rollover_and_restore) ... ok
+test_size_configuration_and_shutdown (test_checkpoint.Adaptive.test_size_configuration_and_shutdown) ... ok
+test_timeout_on_idle (test_checkpoint.Adaptive.test_timeout_on_idle) ... ok
+test_two_media_same_events (test_checkpoint.Adaptive.test_two_media_same_events) ... ok
+test_annual_cutoff (test_full_disc.Lifetime.test_annual_cutoff) ... ok
+test_compare_costs_and_real_writer (test_full_disc.Lifetime.test_compare_costs_and_real_writer) ... Rotated at 41100 seconds. Verifying disc one.
+ok
+test_daily_counts (test_full_disc.Lifetime.test_daily_counts) ... ok
+test_flush_before_next_year (test_full_disc.Lifetime.test_flush_before_next_year) ... ok
+test_timer_and_size (test_full_disc.Lifetime.test_timer_and_size) ... ok
+test_aggregate (test_optical_backup.OpticalBackup.test_aggregate) ... ok
+test_foreign_media (test_optical_backup.OpticalBackup.test_foreign_media) ... ok
+test_multisession_wal (test_optical_backup.OpticalBackup.test_multisession_wal) ... ok
+test_readback_failure_does_not_report_success (test_optical_backup.OpticalBackup.test_readback_failure_does_not_report_success) ... ok
+test_rejected_appends_leave_image_unchanged (test_optical_backup.OpticalBackup.test_rejected_appends_leave_image_unchanged) ... ok
+test_scheduled_lock_and_settings (test_optical_backup.OpticalBackup.test_scheduled_lock_and_settings) ... ok
+test_scheduled_mixed_compression (test_optical_backup.OpticalBackup.test_scheduled_mixed_compression) ... ok
+test_scheduled_rotation (test_optical_backup.OpticalBackup.test_scheduled_rotation) ... ok
+test_weekly_rotation (test_optical_backup.OpticalBackup.test_weekly_rotation) ... ok
+test_archive_and_manifest_damage (test_sqlite_backup.SQLiteBackup.test_archive_and_manifest_damage) ... ok
+test_checksum_collision (test_sqlite_backup.SQLiteBackup.test_checksum_collision) ... ok
+test_existing_targets_and_sidecars (test_sqlite_backup.SQLiteBackup.test_existing_targets_and_sidecars) ... ok
+test_invalid_index_even_with_matching_checksums (test_sqlite_backup.SQLiteBackup.test_invalid_index_even_with_matching_checksums) ... ok
+test_invalid_inputs_leave_no_output (test_sqlite_backup.SQLiteBackup.test_invalid_inputs_leave_no_output) ... ok
+test_live_wal_and_independent_recovery (test_sqlite_backup.SQLiteBackup.test_live_wal_and_independent_recovery) ... ok
+test_restore_refuses_live_wal (test_sqlite_backup.SQLiteBackup.test_restore_refuses_live_wal) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 57.038s
+
+OK
