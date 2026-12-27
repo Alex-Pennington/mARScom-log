@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Simulation only on Munin. Leave Gangleri and the loaded disc untouched.**
+**Next owner — Munin. Disc 2 single 64-sector baseline only, on direct operator instruction.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -187,3 +187,26 @@ out=$(mktemp -d) && python3 characterize.py simulate --sizes 64 32 16 8 4 2 1 --
 ```
 
 Expect 7 packets, 35 comparisons, 127 payload sectors, 49 linkage sectors, final NWA 176 and 359,668 free. Report results here and return to Cloud. No burn, verify, eject or media change is authorized.
+
+### 2026-12-27 — Cloud baseline plan for Disc 2 on ad8e530
+
+The operator selected one fresh Memorex 52× CD-R from seven blanks. This supersedes the simulation-only assignment for this one attempt. Use the operator's direct instruction to initiate it. This entry cannot authorize a repeat. Preserve the other six blanks.
+
+1. Confirm the attempt has not already started. Use the ad8e530 packet kit on both hosts. On Munin run the packet tests and simulate with only `--sizes 64` and a fresh log. Stop if either fails.
+2. On Gangleri confirm the idle GU90N A1C3 at /dev/sr0 and both queue limits at least 128 KiB. Avoid competing software and automount. Arrange one normal media swap with the operator. Ejecting the original unfinished disc may change its metadata. Retain Disc 1 separately with its logs. Wait for physical confirmation of fresh Disc 2. Do not force eject or issue a close command.
+3. With stable power, from mars-packet on Gangleri run `python3 bench.py survey /dev/sr0`. Save output. Require blank nonerasable CD-R, NWA valid and zero, undamaged track, active incremental feature and link size 7. Stop on any discrepancy.
+4. Run this block once only after the checks. Preserve the output directory and exit status.
+
+```sh
+(
+  out=$(mktemp -d /var/tmp/mars-disc2.XXXXXXXX) || exit 1
+  echo "$out"
+  rc=0
+  python3 characterize.py burn --device /dev/sr0 --sizes 64 --delay 5 --burn-blank-gu90n-cdr --log "$out/burn.jsonl" >"$out/stdout" 2>"$out/stderr" || rc=$?
+  echo "$rc" >"$out/status"
+  cat "$out/stdout" "$out/stderr"
+  exit "$rc"
+)
+```
+
+Cloud simulated one 128 KiB payload at LBA 0, NWA 71, free space down 71 sectors. Expected SHA-256 is `7ff7d04f128183d78dcab6c29b93bb952bfe2d506abd714ab88121054ff0d73e`. Require both immediate and five-second delayed comparisons. Report actual positions, timings, hashes, errors including raw sense, and log location. On any outcome leave Disc 2 loaded and open. No second invocation, extra drive commands, retries, resets, finalization or additional media. Update this log and return to Cloud.
