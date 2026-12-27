@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Operator. Current phase — awaiting a decision on one expendable CD-R.**
+**Next owner — Cloud. Current phase — analyze deferred error during first readback. Preserve the loaded disc.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -64,3 +64,13 @@ Update the next owner and phase above. Append a dated entry below with the role,
 - After explicit approval, Munin should confirm the physical disc, idle drive, stable power and device path. Repeat section 1 of [HARDWARE.md](mars-packet/HARDWARE.md) and stop on any unexpected change. Follow section 2 once with the defaults and a fresh receipt file. Two single-sector packets, five seconds apart, each carry one synthetic 80-column line. Check for variable mode, cache sync, next writable addresses 0 → 8 → 16 and byte-for-byte readback after each write.
 - Stop on any failure or unexpected address. Preserve receipts, command output and sense codes even if no receipt was created. Do not retry, eject or finalize. Report the result to Cloud in this log. Passing would establish immediate writer readback only. Reload recovery, independent readback and annual capacity still need separate validation.
 - Munin reader discovery can resume after a physical connection check. Its absence does not block the writer-only trial.
+
+### 2026-12-27 — Munin, single authorized Section 2 trial on 4e347dc
+
+- Operator authorized one attempt on one expendable Memorex 52× CD-R and confirmed stable mains power. Gangleri reported AC operation. No mounts or competing users were found on the drive. Sleep and shutdown were inhibited and the bench acquired exclusive access to /dev/sr0. The default trial used a fresh trial.jsonl and passive Python command tracing.
+- Repeat Section 1 survey confirmed GU90N A1C3, profile 9, blank state 0, non-erasable, incremental feature current, link sizes [7]. Track 1 was undamaged, NWA valid at 0 with 359,844 sectors free. Page 05h initially showed write type 1, track mode 4, block type 8, FP and test clear, packet size 0.
+- MODE SELECT(10) succeeded. MODE SENSE confirmed write type 0, track mode 5, FP and test clear, block type 8 (Mode 1, 2,048 bytes), packet size 0, link byte 7. NWA remained 0. Two individual 80-column synthetic records were planned, one sector each with a five-second pause between verified packets.
+- Packet 1 WRITE(10) at LBA 0 (2a000000000000000100) returned GOOD in 14,212 ms. Blocking SYNCHRONIZE CACHE (35000000000000000000) returned GOOD in 3,535 ms. READ TRACK INFORMATION (52010000000100002400) took 5 ms and reported variable packet track 1, undamaged, valid NWA 8, 359,836 free. Raw response `0022010100052101000000000000000800057d9c0000000000057da40000000000000000`. Observed 0 → 8 only. All commands through this point returned zero status, host, driver and residual with no sense bytes.
+- Immediate one-sector READ(10) at LBA 0 (28000000000000000100) failed after 2,474 ms. CHECK CONDITION 0x02, host 0, driver 0x08, residual 0. Raw sense `710003000000000a00000000110500000000` indicates deferred error (71h), MEDIUM ERROR (03h), ASC/ASCQ 11h/05h (L-EC uncorrectable error). No valid failing LBA in sense. No byte comparison was possible. The deferred status leaves the earlier recording outcome uncertain.
+- Bench exited 1 immediately. Zero verified records, zero receipts. No second write, NWA 16 untested. No retry, further drive query, close, finalization or eject. Leave this disc loaded. Gangleri retains trial.log and empty trial.jsonl in `/var/tmp/mars-4e347dc.vT2PZteS/`. Munin retains survey and trial logs in the worktree Git directory.
+- Cloud should analyze deferred recording failure versus unfinished-track read behavior and design a read-only recovery check. The eight-sector advance establishes address consumption only. Data integrity and persistence remain unknown. The single attempt authorization is exhausted.
