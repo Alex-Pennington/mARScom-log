@@ -77,3 +77,16 @@ See [test results](RESULTS.md), [format notes](FORMAT.md) and [the Memorex CD-R 
 See the [full-disc simulation](LIFETIME.md) for the N = 50 mixed workload, measured rollover and recovery results, and traffic-rate sensitivity.
 
 See the [annual threshold sweep](ANNUAL.md) for the smallest N that fits the reference year on one modeled packet disc.
+
+## GU90N packet testing kit
+
+The [standalone v0.2 kit](mars-packet/README.md) includes a Linux read-only survey, bench tests and a fixed-stride packet simulator. It is separate from the adaptive checkpoint worker. Keep the two simulators' .pkt files separate.
+
+From the repository root, identify the drive and substitute its device path below. Insert a spare blank Memorex CD-R before surveying.
+
+```sh
+lsblk -d -o NAME,TYPE,VENDOR,MODEL,REV
+python3 mars-packet/bench.py survey /dev/sr0
+```
+
+The survey performs no writes. Review the output before proceeding to the [hardware test procedure](mars-packet/HARDWARE.md). The optional trial permanently consumes a blank CD-R.

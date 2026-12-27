@@ -1,0 +1,23 @@
+test_01_rows_and_geometry (__main__.PacketTest.test_01_rows_and_geometry) ... ok
+test_02_packing (__main__.PacketTest.test_02_packing) ... ok
+test_03_append_and_receipt (__main__.PacketTest.test_03_append_and_receipt) ... ok
+test_04_torn_tail (__main__.PacketTest.test_04_torn_tail) ... ok
+test_05_damaged_middle (__main__.PacketTest.test_05_damaged_middle) ... ok
+test_06_missing_packet (__main__.PacketTest.test_06_missing_packet) ... ok
+test_07_invalid_lines (__main__.PacketTest.test_07_invalid_lines) ... ok
+test_08_budget (__main__.PacketTest.test_08_budget) ... ok
+test_09_survey_read_only (__main__.PacketTest.test_09_survey_read_only) ... ok
+test_10_two_packet_order_and_fresh_reader (__main__.PacketTest.test_10_two_packet_order_and_fresh_reader) ... ok
+test_11_wrong_or_used_disc (__main__.PacketTest.test_11_wrong_or_used_disc) ... ok
+test_12_mode_ignored (__main__.PacketTest.test_12_mode_ignored) ... ok
+test_13_unusable_nwa (__main__.PacketTest.test_13_unusable_nwa) ... ok
+test_14_sync_failure (__main__.PacketTest.test_14_sync_failure) ... ok
+test_15_wrong_step_or_mode_or_read (__main__.PacketTest.test_15_wrong_step_or_mode_or_read) ... ok
+test_16_ro_guard (__main__.PacketTest.test_16_ro_guard) ... ok
+test_17_receipt_reuse (__main__.PacketTest.test_17_receipt_reuse) ... ok
+test_18_capture_mirror (__main__.PacketTest.test_18_capture_mirror) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.924s
+
+OK
