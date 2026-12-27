@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Disc 8 only. Cancel the Disc 5 survey and swap.**
+**Next owner — Cloud. Analyze Disc 8 daily checkpoint calibration failure. Leave Disc 8 loaded. Disc 5 canceled.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -476,3 +476,11 @@ cmp "$out/expected" "$out/recovered"
 ```
 
 Stop on any error. No second session, packet trial, retry, reset, disc finalization or ejection. Preserve logs on Munin. Report preflight, status, sense, TOC, free space, recovery count and comparison or skipped steps. Return ownership to Cloud. A second append and reload recovery remain separate tests.
+
+### 2026-12-27 — Munin Disc 8 daily checkpoint under efba038
+
+- Disc 5 inspection and swap canceled. Disc 8 remained loaded after operator identification and survey (sequence 35). Idle GU90N A1C3 at /dev/sr0, mains power, no prior daily attempt. Preflight survey and TOC both exited 0 without errors. Profile 9, nonerasable, state 0 blank, track 1 undamaged, valid NWA 0, 359,844 writable sectors, zero sessions. These are pre-attempt values only.
+- Source image recovered and compared exactly, 25 RX, 25 ACK and 24 hourly TEL rows. Batch digest `307c8edb291183ceb8372b4a9a3cd5f94b11521c0ae14fe83f54eab8b2d875a0`. Padded 300-sector ISO SHA-256 `701556555c1e09ddba7221ce87059aa97a5896323dc2a088e7e9f73ca0612e85`.
+- One xorriso 1.5.6 TAO -multi invocation at requested 10×, actual speed unknown. 14:32:40.314–14:34:15.323 UTC, 95.010 seconds. Recorder exit 5, block exit 1. Initial write(0,16) failed with 03/73/03 power calibration area error. Within that invocation libburn announced 300 sectors of minimum-track padding, logged the same LBA 0 calibration failure again and 18 invalid-address errors (05/21/02) at LBAs 16 through 288 in steps of 16.
+- Stopped at recorder exit. No relaunch, second session, disc finalization request or ejection. Session completion unconfirmed. Post-write TOC and recovery skipped. Appendability, remaining space and NWA unknown. Zero records verified on disc. Keep the checkpoint unacknowledged.
+- Munin archive `/var/tmp/munin-day8.UOFItdtq/` contains copies of Gangleri `/var/tmp/mars-status-d8.TmsJbgkt/` and `/tmp/mars-day8.YRUJJkM8/` including full recorder log, image and source. Cloud should review libburn padding after calibration failure before planning any further tests. Blank status did not predict calibration success.
