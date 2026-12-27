@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Disc 5 only, one daily checkpoint attempt after operator relay and fresh preflight. See the final section.**
+**Next owner — Cloud. Analyze matching Disc 5 and Disc 8 TAO failures. Keep Disc 5 loaded. No further attempt authorized.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -530,3 +530,11 @@ cmp "$out/expected" "$out/recovered"
 ```
 
 Stop on any failure or uncertainty and leave the checkpoint unacknowledged. Leave Disc 5 loaded. No retries, reset, finalization, second session or other media tests. Archive logs on Munin. Report preflight, image hash, speed, elapsed time, exit status, first sense and LBA, padding behavior, post-write TOC, remaining space, recovery count, comparison and skipped steps. Return ownership to Cloud, commit and push only HANDOFF.md to main and report the commit ID.
+
+### 2026-12-27 — Munin Disc 5 checkpoint under 4185980
+
+- Operator stored Disc 8 and confirmed original Disc 5, stable power, normal operation and no previous daily attempt. Idle unmounted GU90N A1C3 at /dev/sr0, media sequence 37 through recording start. Fresh survey and TOC passed. Blank nonerasable CD-R profile 9, state 0, zero sessions, track 1 undamaged, valid NWA 0, 359,844 free sectors. An added display filter after the completed preflight block caused a shell syntax error (exit 2). Reviewed the saved successful results without repeating any drive query.
+- Copied the Disc 8 ISO and expected rows unchanged. SHA-256 `701556555c1e09ddba7221ce87059aa97a5896323dc2a088e7e9f73ca0612e85`. Source recovery verified the required tip and matched all 74 rows exactly.
+- One xorriso 1.5.6 TAO -multi invocation, requested 10×, actual speed unknown. 14:40:30.585–14:41:46.311 UTC, 75.725 s. Recorder exit 5, recording block exit 1. First write(0,16) failed at LBA 0 with 03/73/03 power calibration area error. Within that invocation libburn announced 300 sectors of minimum-track padding, logged another 03/73/03 at LBA 0 and 18 invalid-address errors (05/21/02) at LBAs 16–288 in steps of 16.
+- Stopped at recorder exit. No relaunch, manual padding, second session, finalization, reset or ejection. Disc 5 remains loaded. Session completion unconfirmed. Post-write TOC, recovery and on-disc comparison skipped. Appendability and remaining space unknown, zero records verified on disc. Keep checkpoint unacknowledged.
+- Evidence on Gangleri in `/var/tmp/mars-day5.vjaC3YZ2/` and mirrored on Munin in `/var/tmp/munin-day5.tAPvrbbm/`. Both previously failed SAO discs reproduced the same TAO calibration and padding errors. Cloud should treat appendability as untested and account for prior calibration failures when assessing these results.
