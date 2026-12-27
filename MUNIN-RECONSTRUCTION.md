@@ -64,6 +64,8 @@ After merging locally, inspect the existing tests for hardware dependencies befo
 
 ## Outstanding experiment after restoring the baseline
 
+See the [interrupted multisession recovery plan](INTERRUPTED-RECOVERY.md) for the proposed test matrix, isolation requirements and acceptance criteria.
+
 **Can another host retrieve week 25 by its recorded starting logical block address (LBA) after a failure halfway through week 26?** This remains unverified. The earlier JavaScript model is excluded from evidence.
 
 - Use both synthetic workloads with the actual scheduled script in image mode. Capture each verified ID. After week 25, save the output of `xorriso -no_rc -indev "stdio:$image" -toc -end` separately. Record the session's actual sbsector in 2,048-byte sectors, ID and independently verified raw snapshot SHA-256. Preserve the clean image. Week 25 of the general fixture has 12,950 rows. Make week 26 distinguishable.
