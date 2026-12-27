@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Operator. Choose a control with a different media lot or writer. Leave Disc 3 loaded. No further attempts authorized.**
+**Next owner — Munin. Conventional controls on remaining Memorex Discs 4–8 only, one attempt each on direct operator instruction.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -305,3 +305,13 @@ libburn : FATAL : CDB= WRITE(10) : 2a 00 ff ff ff 6a 00 00 10 00  : dxfer_len= 3
 Conventional SAO reproduced Disc 2's 03/73/03 with a 32 KiB pregap request at LBA −150, well below the 128 KiB queue ceiling. The failure can occur without the packet kit. Neither open-track readability nor minimum packet size was tested by this control. Disc 1's read error remains unresolved.
 
 Pause packet trials. Prefer a fresh CD-R from a different known-good lot on the same GU90N. Reuse the saved Disc 3 ISO after verifying its SHA-256, xorriso version, SAO settings and 10× request where supported. Alternatively use a known-working writer with one of the five remaining Memorex blanks on the same host. Change one factor at a time and record any unavoidable differences. Require successful closure and post-reload byte comparison before returning to packet tests. Preserve Disc 3 and logs. No new physical action authorized.
+
+### 2026-12-27 — Cloud plan for the five remaining Memorex blanks
+
+The operator chose to use the remaining old stock now. Repeat the Disc 3 conventional control on the same GU90N A1C3. This measures repeatability with this drive and stock. It cannot isolate media aging from drive behavior. No packet tests or reuse of Discs 1–3.
+
+1. Check prior records and local attempt directories before starting or resuming. Keep one ledger of Disc 4 through Disc 8. Count any started burn as that disc's only attempt, even if interrupted. Use the original Disc 3 ISO from Gangleri or its Munin mirror. Require 17,152,000 bytes, 8,375 sectors and SHA-256 `f67a05675bf28c07f1f662b82d4caa14f8679f0d492d3ab913843bee7c01680a`. Preserve original logs. For each disc create a separate new working directory with a copy of disc3.iso, original.sha256 and sectors. Confirm the digest before each attempt.
+2. Coordinate normal ejection and physical swaps with the operator, starting by storing Disc 3. Identify each blank by sleeve number. Wait for confirmation of each insertion. Never automate tray changes or run an unattended burn loop. Repeat the Disc 3 device, idle, stable power and blank survey checks for each new disc.
+3. Use the Disc 3 step 3 recording block once per fresh disc in its own directory, with xorriso 1.5.6, SAO Mode 1 and 10× requested. After successful closure, use Disc 3 step 4 to reload the same disc and verify TOC, both hashes and exact byte comparison. Only a complete match counts as a pass.
+4. A failed command ends that disc's test. Save all evidence before moving on. After a 03/73/03 calibration error or other isolated media failure, skip incomplete verification, wait for the recorder to exit and the drive to become idle, then proceed to the next numbered blank with a normal swap. No retries or separate closure. Stop the series for device or media identity uncertainty, missing logs, host resets, power instability, unusual heat or noise, a stuck tray or an unexplained system error. Never force eject.
+5. Leave the last tested disc loaded. Append a row per disc with survey, requested and actual speed if known, duration, status, sense, closure, reload, verification and log location. Mark skipped steps and any unused discs. Push HANDOFF.md and return the commit ID to Cloud. This one series ends after Disc 8.
