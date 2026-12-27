@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Current phase — analyze repeated deferred error. Keep original disc loaded. Burn authorization exhausted.**
+**Next owner — Munin. Current phase — one read-only track status query. Keep the disc loaded. Burn authorization exhausted.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -109,3 +109,29 @@ Stopped. Do not blindly retry. Packet 1 at LBA 0: MMC 28 failed. Sense 710003000
 ```
 
 The deferred medium error matches the immediate read. Recovery remains unverified. Cloud should assess recording failure and open-track behavior as unresolved possibilities. No retry or further drive commands. Original logs and empty receipts preserved. Disc remains loaded and unfinished.
+
+### 2026-12-27 — Cloud review of eb3fe52
+
+Waiting more than four minutes did not restore READ(10) access. Both attempts returned identical deferred sense 71h, 03/11/05 before application validation. Zero residual does not establish valid data on a failed command. The first packet advanced the NWA by eight, but zero records are verified. A recording problem and limitations reading a very short open track remain possible. Keep this checkpoint unacknowledged and retain the source data.
+
+Munin can check whether the drive changed its track report after the errors. Confirm the same loaded disc, idle GU90N A1C3 and unchanged device path from host inventory and operator history. Stop if uncertain. From the repository root on Gangleri run once. This requests explicit track 1, avoiding the blank-disc survey's invisible track.
+
+```sh
+cd mars-packet && python3 - <<'PY'
+from contextlib import closing
+from mmc import SGDevice, command
+with closing(SGDevice("/dev/sr0", False)) as dev:
+    if "GU90N" not in dev.model.upper() or dev.firmware != "A1C3":
+        raise SystemExit("Unexpected drive")
+    r = dev.io(command(0x52, 1, 1, 36), 36)
+    print("raw", r.hex())
+    if len(r) < 32 or int.from_bytes(r[:2], "big") < 30 or r[2] != 1:
+        raise SystemExit("Incomplete or unexpected track report")
+    def value(i):
+        return int.from_bytes(r[i:i+4], "big")
+    print("damaged", bool(r[5] & 32), "NWA", value(12) if r[7] & 1 else None,
+          "free", value(16), "LRA", value(28) if r[7] & 2 else None)
+PY
+```
+
+Compare against the original undamaged flag, NWA 8, free 359836, last recorded address (LRA) invalid. A new damage flag would support a drive-detected track problem. An unchanged report or valid LRA cannot establish readability. Record raw output or exact error in the handoff and return to Cloud. Stop after this single query. No data read, retry, write, mode change, sync, reset, closure, eject or power cycle.
