@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Review the 128 KiB host limit before planning hardware tests. Preserve the loaded disc.**
+**Next owner — Munin. Simulation only on Munin. Leave Gangleri and the loaded disc untouched.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -172,3 +172,18 @@ Cloud passed 28 packet-kit tests and 39 logger tests. The emulator completed 10 
 - Reviewed CHARACTERIZE.md and characterize.py. All 28 packet-kit tests passed on Munin with Python 3.12.3. Full simulation passed all 10 packet sizes from 300 down to 1 sector. The log confirms 65 successful comparisons (10 immediate, 10 repeat, 45 after append), 811 payload sectors, 70 linkage sectors, final NWA 881 and 358,963 free sectors. Saved locally as sweep-f62308f.jsonl in the worktree Git directory.
 - Gangleri sysfs identified sr0 as GU90N A1C3. Both `max_hw_sectors_kb` and `max_sectors_kb` were 128. A single 600 KiB transfer exceeds both limits. The queue ceiling corresponds to 64 sectors of 2,048 bytes. The 300, 256 and 128 sector requests all exceed it. Firmware acceptance remains untested.
 - The utility requires a 300-sector start and both limits at least 600 KiB, so even a shortened plan fails the hardware check. Cloud should evaluate a separate smaller-packet experiment or a compatible host for the original baseline. No splitting or settings changes. Only the four specified sysfs attributes were read on Gangleri. No optical commands or media changes. Original disc and logs preserved.
+
+### 2026-12-27 — Cloud review of facf33c
+
+Both 128 KiB queue limits rule out the 600 KiB baseline on this path. Preserve the original default for a compatible host. The separate 64-sector experiment starts at the queue ceiling and uses one request per packet. Firmware acceptance remains unknown. The 176-sector total leaves the short-track question open. No kernel changes, splitting or automatic fallback.
+
+Cloud passed 30 packet tests, including simulated hardware commands at the exact queue limit, read-only recovery, and refusal if either limit is too low. The original sweep still ended at 881.
+
+Munin should pull main and run only these checks in mars-packet on Munin. No connection to Gangleri is needed.
+
+```sh
+python3 -m unittest discover -v
+out=$(mktemp -d) && python3 characterize.py simulate --sizes 64 32 16 8 4 2 1 --log "$out/small.jsonl"
+```
+
+Expect 7 packets, 35 comparisons, 127 payload sectors, 49 linkage sectors, final NWA 176 and 359,668 free. Report results here and return to Cloud. No burn, verify, eject or media change is authorized.
