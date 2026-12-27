@@ -1,8 +1,10 @@
 # mARScom • CD-R packet experiment 0.2
 
+See [descending packet characterization](CHARACTERIZE.md) for the 300-to-1-sector experiment and simulation instructions.
+
 **One newline can trigger one packet attempt.** CD-R variable-length packet mode permits repeated writes in one track. That removes the per-row cost of opening a new ISO session. The previous figure of 49 was a capacity estimate for a particular multisession strategy, not a CD-R format limit.
 
-This is a separate Linux laboratory prototype. The existing mARScom CD-R v0.1 software and its disc format are unchanged. No real optical drive was present in the cloud. No physical disc has been written or qualified. The GU90N must accept the selected packet mode, persist small writes across idle periods and expose the unfinished track after the loss of the recording host. Until those tests pass, retain both paper and the live queue.
+This is a separate Linux laboratory prototype. The existing mARScom CD-R v0.1 software and its disc format are unchanged. No real optical drive was present in the cloud. The original GU90N hardware trial consumed eight addresses and failed both reads. See the [handoff](../HANDOFF.md). The GU90N must accept the selected packet mode, persist small writes across idle periods and expose the unfinished track after the loss of the recording host. Until those tests pass, retain both paper and the live queue.
 
 ## Cloud results
 

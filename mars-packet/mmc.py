@@ -142,6 +142,8 @@ def parameters(page):
 
 
 class Drive:
+    widths = WIDTHS
+
     def __init__(self, transport):
         self.dev = transport
         self.io = transport.io
@@ -228,7 +230,7 @@ class Drive:
             and not self.pending
             and self.written < 64
             and pos == self.expected
-            and width in WIDTHS
+            and width in self.widths
             and len(data) == width * SECTOR,
             "Trial write refused",
         )
@@ -244,5 +246,5 @@ class Drive:
         self.pending = False
 
     def read(self, pos, width):
-        require(width in WIDTHS and 0 <= pos < 360000, "Invalid read request")
+        require(width in self.widths and 0 <= pos < 360000, "Invalid read request")
         return self.io(command(0x28, address=pos, size=width), width * SECTOR)
