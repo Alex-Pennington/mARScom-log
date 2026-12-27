@@ -71,3 +71,13 @@ For a serial bench check, start with no sender, send three one-second frames, un
 Before enabling printing, scope both driver enables, /STROBE and /INIT during normal printing, a PC frozen with outputs asserted, reset and power loss. Require zero overlap and no unintended pulses. Test active jobs, missing ACK, paper out, recovery during transfer and reboot after a partial message. Verify the paper record and normal PC printing after handback.
 
 Remaining decisions include the actual board and electrical interfaces, heartbeat contract, failure and maintenance policy, Last Will text and encoding, time source if needed, rearming rules and printer-specific handshake limits.
+
+### Cloud build and simulation
+
+Run from the repository root on Linux with Bash, host GCC/G++ and UBSan, Arduino AVR GCC 7.3.0 on PATH, Arduino AVR Boards 1.8.8 extracted locally, and libsimavr-dev 1.6 installed.
+
+```sh
+AVR_CORE=/absolute/path/to/avr firmware/tests/check.sh /tmp/lastwill-build
+```
+
+The script compiles this self-contained sketch directly with the Mega variant and Arduino core. It compares the application HEX bytes with the linked ELF, then runs the ELF on a 16 MHz simulated ATmega2560. The harness injects bytes at the USART1 peripheral and samples PB7 (D13). This bypasses the physical serial link. The HEX excludes the bootloader. No printer interface is exercised.
