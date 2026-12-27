@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Operator. Pause packet testing. Leave Disc 2 loaded. No further drive commands or media changes authorized.**
+**Next owner — Munin. Disc 3 conventional control only on direct operator instruction. Packet trials remain paused.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -229,3 +229,60 @@ Stopped. Do not retry automatically. MMC 2A failed. Sense 710003000000000a000000
 [T10](https://www.t10.org/lists/asc-num.htm) assigns 73h/03h to POWER CALIBRATION AREA ERROR. The drive reported a calibration problem during WRITE(10). This differs from Disc 1's 11h/05h at readback. The deferred report cannot pinpoint a failed data sector. The intended digest describes the source only. No successful transfer, NWA change or readback was established for Disc 2. Treat it as used for inventory purposes. Six blanks remain.
 
 Pause the descending sweep. Proposed control, pending separate operator approval for a swap and one burn, is a conventional finalized Mode 1 data CD on the same GU90N with one fresh same-lot blank using a standard Linux recording tool. Use a known multi-megabyte image, preserve its SHA-256 and exact sector count, record requested and actual speed where available, then compare exactly the image extent after reload. A pass would establish a conventional baseline for that combination only. If calibration fails again, stop and isolate media lot or writer one variable at a time before further packet trials. No control run or retry is authorized by this entry.
+
+### 2026-12-27 — Cloud Disc 3 control following 3b01137
+
+The operator selected one fresh Memorex CD-R for one conventional finalized Mode 1 data track. Use the direct operator instruction once. Check prior activity before starting. No repeat after a failure or interrupted session. Reserve the other five blanks. Cloud tested image creation and exact comparison using xorriso 1.5.6 with a file target only. Physical calibration, closure and reload remain untested.
+
+1. On Gangleri check stable power, idle GU90N A1C3 at /dev/sr0, no automount or competing software and available xorriso, Python 3 and GNU coreutils. Prepare the image before changing discs. Use Bash, stop on any failure, retain the working directory between steps and keep logs off the CD. Record the image digest and measured size. ISO timestamps may vary.
+
+```bash
+set -e
+out=$(mktemp -d /var/tmp/mars-disc3.XXXXXXXX)
+echo "$out"
+cd "$out"
+mkdir source
+python3 -c 'import hashlib,pathlib; pathlib.Path("source/control.bin").write_bytes(hashlib.shake_256(b"mARScom Disc 3 control v1").digest(16*1024*1024))'
+xorriso -no_rc -as mkisofs -V MARSCOM_D3 -o disc3.iso source >build.log 2>&1
+sha256sum disc3.iso > original.sha256
+bytes=$(stat -c %s disc3.iso)
+test "$bytes" -gt 16777216
+test $((bytes % 2048)) -eq 0
+echo $((bytes / 2048)) > sectors
+cat original.sha256 sectors
+```
+
+2. Coordinate one normal eject of Disc 2 with the operator. Preserve it separately. Wait for physical confirmation that fresh Memorex Disc 3 is loaded. Confirm the same idle writer again. Run the kit's read-only bench.py survey on /dev/sr0 using its absolute script path and save output. Require profile 9, blank nonerasable CD-R, valid NWA 0, undamaged track and adequate space. Stop on discrepancy. No forced eject, mode changes by the packet kit or kernel changes.
+
+3. From the prepared directory request 10× (previously advertised), one SAO data track and normal finalization. Do not use -multi or packet commands. Run the recorder exactly once. Keep the session connected through completion. Save the exit status and full output.
+
+```bash
+set -e
+sha256sum -c original.sha256
+mkdir attempt
+rc=0
+xorriso -no_rc -as cdrecord -v dev=/dev/sr0 speed=10 -sao -data disc3.iso >attempt/burn.log 2>&1 || rc=$?
+echo "$rc" >attempt/status
+cat attempt/burn.log
+test "$rc" -eq 0
+```
+
+4. Stop on any recording, calibration or closure error. Leave failed media loaded. Only after confirmed successful recording and closure, coordinate one normal eject and reload of the same Disc 3. Confirm drive and medium identity, no mount and no competing access. Check the TOC for a closed disc with a single data track starting at LBA 0. Stop if unexpected. Read exactly the original image extent.
+
+```bash
+set -e
+xorriso -no_rc -indev /dev/sr0 -toc >attempt/toc.log 2>&1
+cat attempt/toc.log
+```
+
+After checking the TOC, run once.
+
+```bash
+set -e
+sha256sum -c original.sha256
+dd if=/dev/sr0 of=attempt/readback.iso bs=2048 count="$(cat sectors)" iflag=fullblock oflag=excl 2>attempt/read.log
+sha256sum disc3.iso attempt/readback.iso
+cmp disc3.iso attempt/readback.iso
+```
+
+5. Report command status, tool version, actual speed if available, timing, sense/errors, closure, reload, sector count, both hashes, byte comparison and log location. Mark unperformed steps explicitly. Leave Disc 3 loaded. No retry, separate close command, packet trial or additional media. Append results here, return ownership to Cloud and report the commit ID.
