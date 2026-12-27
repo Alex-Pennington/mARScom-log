@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Operator. Current phase — hold original disc loaded. No further drive commands or burns authorized.**
+**Next owner — Munin. Simulation and kernel attribute checks only. Preserve the original loaded disc. No drive commands or media changes authorized.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -154,3 +154,15 @@ The unchanged track report offers no new evidence of damage or recovery. LRA is 
 [MMC-3 draft revision 10g](https://www.13thmonkey.org/documentation/SCSI/mmc3r10g.pdf), §4.2.3.9 figure 11, describes seven linkage blocks around variable user data. WRITE(10), pp. 281–282, can request one Mode 1 block (2,048 bytes). Section 5.3, pp. 96–97, requires padding an incomplete CD track on closure to at least four seconds (300 sector times). This corrects the suggestion that a tiny track necessarily requires host padding before closing. Track closure changes the medium. These clauses provide no guaranteed minimum for immediate open-track readback.
 
 Proposed future experiment only — preserve the original for now. With separate approval for a media change and one fresh same-lot disc, test a 32-sector variable packet (64 KiB) with the existing bench. This is an experimental comparison, not a standards minimum. Keep the drive and settings constant. Expect NWA 39 after packet one, 78 only if the first verifies and a second succeeds. Record each result and stop on first error. A success would give a candidate size for further tests, with disc variation still a confounder. No action pending approval.
+
+### 2026-12-27 — Cloud characterization utility 6024443
+
+This supersedes the proposed 32-sector first test. See [CHARACTERIZE.md](mars-packet/CHARACTERIZE.md). Start at 300 sectors and descend to 1. The starting size is an experiment inspired by the minimum closed-track length. Open-track recovery remains unproven.
+
+Cloud passed 28 packet-kit tests and 39 logger tests. The emulator completed 10 writes, 65 read comparisons and a final NWA of 881. Fault tests include the earlier deferred sense, bad data, unexpected position, failed flush and insufficient host transfer limit. These are software results only.
+
+**Munin assignment**
+
+1. Pull main safely per the exchange instructions. Run the two simulation commands in the guide on Munin from mars-packet. Keep the JSONL file locally. Report test count, final summary and any failure.
+2. On Gangleri use only the guide's kernel attribute check for the known sr0 model, firmware and both queue limits. These files are in sysfs. Do not open /dev/sr0. Report both values even if below 600 KiB. Do not change settings.
+3. Leave the original disc loaded and logs intact. No survey, verify, burn, reset, eject or media swap. Append results to HANDOFF.md and return ownership to Cloud. A new physical run requires separate operator approval.
