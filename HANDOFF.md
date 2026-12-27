@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Operator. Conventional series complete. Disc 8 remains loaded. No blanks or attempts remain.**
+**Next owner — Munin. M-DISC DVD feasibility review only. Preserve Disc 8. No media changes or burns.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -339,3 +339,11 @@ Including Disc 3, three of six conventional controls passed. This establishes su
 Discs 4, 6 and 7 passed after reload. Discs 3, 5 and 8 all failed with 03/73/03 on the same pregap write. All six passed the blank survey. The GU90N can produce verified finalized CDs, but this combination is unsuitable for unattended recovery logging. Three passes in six attempts describe this sample only. The two packet trials remain separate.
 
 For the next comparison use fresh CD-Rs from a different known-good lot on the same GU90N. Keep the original ISO, software, SAO mode and requested 10× speed if supported. Record the lot, ATIP and actual speed where available. If calibration failures persist, try the new lot in a known-working writer. Resume packet characterization only after repeatable conventional verification. No further hardware action authorized.
+
+### 2026-12-27 — Cloud transition to 4.7 GB M-DISC DVD
+
+Pause CD-R work and retain its results. Evaluate write-once M-DISC DVD for mARScom recovery. Keep rapid output on the printer and retain the host journal. First prove a finalized snapshot can restore on a second reader. Then evaluate incremental checkpoints, recovery from an unfinished disc and measured capacity separately. CD-R link overhead, NWA predictions and lifetime estimates do not transfer to DVD. Never use the CD-R trial or characterization writer on DVD.
+
+- [M-DISC](https://www.mdisc.com/) describes 4.7 GB DVD. The [compatibility list](https://www.mdisc.com/drive-compatibility.html) did not establish GU90N A1C3 support. Generic DVD recording profiles alone are insufficient. [Verbatim Europe](https://www.verbatim-europe.com/en/mdisc) lists Blu-ray products. Current DVD production and reliable supply remain unconfirmed.
+- Munin should check saved configuration logs for DVD profiles and review any available Dell or HLDS documentation or exterior markings for explicit M-DISC DVD writing support on this OEM model. Report model, firmware, profile evidence, sources and unknowns. If profiles are missing, use only the existing read-only GET CONFIGURATION probe on Gangleri for the known GU90N. Preserve the loaded disc and avoid all tray, write and mode changes. Report whether a second DVD reader is available. Return findings to Cloud.
+- Before a future burn, identify exact media and supported speeds, confirm a suitable writer and obtain operator approval. A stock DVD control can test the DVD path but cannot establish M-DISC compatibility. No purchases or recording authorized.
