@@ -1,0 +1,57 @@
+# Panasonic KX-P1695 print and scan kit
+
+Use nine sheets of standard 9.5 × 11-inch tractor paper to compare **24, 36 and 72 modules per inch** for a general mARScom station. Start at 24, try 36 next and treat 72 as experimental. [Cloud results](CLOUD.md) cover generated images only. See the [capacity assessment](../KX-P1695-ECC200.md) for planning assumptions.
+
+The tools generate files, read images and write recovered synthetic records. They have no printer or network transport, appliance access, production data input or service installation step.
+
+## Generate the jobs
+
+From this directory on Linux with Python 3.12, use a virtual environment. Choose new output paths. The commands below use the parent of the checkout.
+
+```sh
+python3 -m venv ../../kx-venv
+. ../../kx-venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python generate.py ../../screen
+python generate.py --full ../../month
+```
+
+Each destination contains a manifest with byte counts and SHA-256 digests and a directory for each density. Each directory contains one binary **job.prn** and one 300 dpi PNG per page. The PNGs come from replaying the binary stream. Use them to check layout and practice recovery. Printing a PNG through a page-layout application bypasses the mode under test.
+
+| Job | General station content per density | Sheets at 24 / 36 / 72 modules per inch |
+|---|---|---|
+| screen | Same first 3 days, 21,216 bytes, with deterministic filler to exercise every symbol | 3 / 3 / 3 |
+| month | Entire 30 days, 212,160 bytes, with only final-page padding | 18 / 7 / 2 in the tested build |
+
+The nine-sheet screening job compares equal traffic on equal sheet counts. A dense sheet can contain mostly or entirely filler. The decoder verifies every filler byte. The separate month run measures packing efficiency and tests the complete workload. Each day has 50 fixed 80-byte message or acknowledgement records and 24 hourly 128-byte telemetry summaries, including LF. A seeded generator varies stations, message references, times and measurements. Synthetic repetition favors compression.
+
+## Physical procedure for the operator
+
+1. Record printer serial number, emulation, ribbon condition, paper, scanner and software versions. Start with all pins working. Use a fresh ribbon first. Reserve the printer for the test.
+2. Select **Epson FX-1050** emulation, 8-bit data, automatic LF on CR **off**, no skip over perforation and a raw, binary-transparent connection. Align the left margin to the printable paper inside the tractor strips. Set top of form about 0.2 inch below the perforation. The raster occupies 8 × 10.56 inches including four black registration squares, title and SHA-256. The code grid is within 8 × 10 inches. Check clearances before printing.
+3. When approved, send only the selected job.prn unchanged to the verified printer. For a known raw CUPS queue the command is `lp -d QUEUE_NAME -o raw ../../screen/24/job.prn`. Do not use a text filter or driver scaling. Some CUPS versions lack raw support. Stop if the first bands print as text, double-feed or clip. Record time from first motion through final form feed. Restore the normal printer settings afterwards.
+4. Keep three consecutive sheets together per density. Check heading, page number, full footer, quiet zones, registration squares and drift across perforations. Each symbol has a zero-based index in its binary header, numbered left-to-right then top-to-bottom. The final two positions hold parity.
+5. Scan all nine upright sheets at **600 dpi grayscale**, then **300 dpi grayscale** and **300 dpi monochrome**. Export one lossless PNG or single-frame TIFF per page. Keep all four marks. Disable auto-cropping and enhancements. Also photograph each sheet straight-on in even light and scan a photocopy. Keep each condition and density in a separate folder. Record scan time separately.
+6. Repeat on copies with one, then two entire data symbols masked per sheet, leaving other quiet zones and corner marks intact. Three masks on a page should cause rejection. Do not damage hardware to simulate a failed pin.
+
+## Recover on a separate computer
+
+Copy the kit and dependencies to the reader. Provide only the scans of **one complete job at one density**. The reader needs no manifest, raw printer file, source traffic or network. Supply a fresh output name each time. Replace the example preview filenames with real scans for the physical trial.
+
+```sh
+python scan.py 36 raw-check.txt ../../screen/36/*.png --no-parity > direct.jsonl
+python scan.py 36 recovered.txt ../../screen/36/*.png > corrected.jsonl
+sha256sum recovered.txt
+```
+
+The first pass requires every symbol, including the two parity symbols, to decode independently. Native ECC200 correction is always active. The second allows two erased positions per sheet. The JSON lines record expected and decoded symbols, missing indices, errors and elapsed decode time. An unreadable page has zero usable symbols. Exit status zero means the reconstructed stream passed verification. Compare its digest with the printed value and the independently retained manifest. Record failures too. Output is opened exclusively only after verification. For multiple attempts use fresh filenames. The scanner expects an upright portrait sheet with a visible square in each corner. Rotate upside-down inputs before decoding.
+
+For each density and normal scan mode require **at least 99% independent symbol recovery**, **100% complete jobs after parity** and **zero incorrect outputs**. Round the required direct count up (36/36, 90/90 and 387/390). Require full recovery with one and two deliberately lost symbols separately. Track rescans, seconds per sheet, original bytes per sheet and print/scan/decode times. Repeat a passing setting with worn ribbons and longer jobs before operational use.
+
+## Wire format and printer references
+
+- Compress the complete sample with zlib level 9. Prefix the compressed bytes with a four-byte big-endian original length and 32-byte original SHA-256. Append deterministic SHAKE-256 filler seeded by that digest. This adds 36 bytes per job before padding.
+- Each sheet holds 12, 30 or 130 ECC200 symbols. Data blocks have 186 bytes. Two extra blocks are Reed-Solomon parity over each byte column using reedsolo's default GF(256) field. A missing sheet cannot be reconstructed.
+- Each 202-byte Base 256 segment contains a 12-byte big-endian header (`K1`, one-byte density and index, first four digest bytes, two-byte page and total), CRC32 of header plus block, then the block. CRC failures become erasures. Neither CRC nor SHA provides authentication. Each 52 × 52 symbol includes two interleaved ECC200 blocks with 102 data and 42 check codewords each. Add one white module on every edge.
+- The 9-pin printer uses its upper eight pins with ESC * mode 7. Each band has 1,152 columns, MSB at the top, and feeds 8/72 inch between bands. The job sets 11-inch forms and unidirectional mode. Every sheet ends with CR and FF. See Panasonic's [graphics commands](https://www.manua.ls/panasonic/kx-p1695/manual?p=109), [line spacing](https://www.manua.ls/panasonic/kx-p1695/manual?p=111), [form length](https://www.manua.ls/panasonic/kx-p1695/manual?p=115) and [direction and carriage return](https://www.manua.ls/panasonic/kx-p1695/manual?p=124).
