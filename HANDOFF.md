@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Analyze the completed conventional series. Disc 8 remains loaded. No blanks or attempts remain.**
+**Next owner — Operator. Conventional series complete. Disc 8 remains loaded. No blanks or attempts remain.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -333,3 +333,9 @@ Three of five passed. Each reloaded TOC confirmed one closed session at LBA 0 wi
 Discs 5 and 8 reproduced Disc 3's power calibration area error at write(-150,16), CDB `2a 00 ff ff ff 6a 00 00 10 00`, 32,768 bytes. Both recording blocks exited 1. No retries or separate closes. Before Disc 7 a preflight timestamp check varied by one second. Kernel boot time and journal confirmed uninterrupted operation. No hardware instability observed. Disc 8 remains loaded. All five blanks used.
 
 Including Disc 3, three of six conventional controls passed. This establishes successful conventional recording on this writer with some of this stock. The series cannot distinguish media variation from intermittent drive behavior. Cloud should assess a different known-good lot on the same writer before resuming packet tests.
+
+### 2026-12-27 — Cloud review of b4bf5cb
+
+Discs 4, 6 and 7 passed after reload. Discs 3, 5 and 8 all failed with 03/73/03 on the same pregap write. All six passed the blank survey. The GU90N can produce verified finalized CDs, but this combination is unsuitable for unattended recovery logging. Three passes in six attempts describe this sample only. The two packet trials remain separate.
+
+For the next comparison use fresh CD-Rs from a different known-good lot on the same GU90N. Keep the original ISO, software, SAO mode and requested 10× speed if supported. Record the lot, ATIP and actual speed where available. If calibration failures persist, try the new lot in a known-working writer. Resume packet characterization only after repeatable conventional verification. No further hardware action authorized.
