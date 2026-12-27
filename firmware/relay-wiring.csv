@@ -1,0 +1,15 @@
+Relay,Pole,Signal,Common,Normally closed,Normally open,Coil sink ULN2803A pin,Nano control
+K1,A,Data 0,Printer 2,PC 2,541 buffered Uno D6,16,D10
+K1,B,Data 1,Printer 3,PC 3,541 buffered Uno D7,16,D10
+K2,A,Data 2,Printer 4,PC 4,541 buffered Uno D8,15,D10
+K2,B,Data 3,Printer 5,PC 5,541 buffered Uno D9,15,D10
+K3,A,Data 4,Printer 6,PC 6,541 buffered Uno D10,14,D10
+K3,B,Data 5,Printer 7,PC 7,541 buffered Uno D11,14,D10
+K4,A,Data 6,Printer 8,PC 8,541 buffered Uno D12,13,D10
+K4,B,Data 7,Printer 9,PC 9,541 buffered Uno D13,13,D10
+K5,A,/AUTOFEED,Printer 14,PC 14,High,12,D10
+K5,B,/SELECTIN,Printer 17,PC 17,Low,12,D10
+K6,A,/STROBE,Printer 1,PC 1,Gated strobe per RELAYS.md,17,D9
+K6,B,/INIT,Printer 16,PC 16,High,17,D9
+K7,A,/ACK,PC 10,Printer 10,PC-compatible inactive high,18,D8
+K7,B,BUSY,PC 11,Printer 11,PC-compatible busy high,18,D8

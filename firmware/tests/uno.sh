@@ -30,3 +30,12 @@ avr-g++ "${flags[@]}" -DLASTWILL_SIM -std=gnu++11 -fno-exceptions -fno-threadsaf
 avr-g++ -mmcu=atmega328p -Os -flto -Wl,--gc-sections "$work"/*.o -o "$work/simulation.elf"
 gcc -DUNO_MODEL -Wall -Wextra -Werror -I"${SIMAVR_INCLUDE:-/usr/include/simavr}" tests/printer.c -lsimavr -o "$work/printer"
 "$work/printer" "$work/simulation.elf" "$out/printed.txt"
+
+# Relay option: real Uno AVR and shared host-side Nano sequencing logic.
+gcc -DUNO_MODEL -Wall -Wextra -Werror -I"${SIMAVR_INCLUDE:-/usr/include/simavr}" tests/relay.c -lsimavr -o "$work/relay"
+"$work/relay" "$work/simulation.elf" "$out/relay.csv"
+avr-g++ "${flags[@]}" -DRELAY_FIXTURE -include Arduino.h -std=gnu++11 -fno-exceptions -fno-threadsafe-statics -x c++ -c RelayGuard/RelayGuard.ino -o "$work/LastWill.ino.o"
+avr-g++ -mmcu=atmega328p -Os -flto -Wl,--gc-sections "$work"/*.o -o "$work/guard.elf"
+avr-size "$work/guard.elf"
+gcc -Wall -Wextra -Werror tests/relay_faults.c -o "$work/faults"
+"$work/faults"

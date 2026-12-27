@@ -1,5 +1,6 @@
 # mARScom-log Last Will watchdog
 
+[Option 2 • Uno and normally closed signal relays](RELAYS.md) — parallel-only bench prototype and simulation.
 [Uno R3 isolated installation and simulation](UNO.md) • The Mega wiring below is a separate reference.
 **Revision B • Passive firmware plus a separate [takeover simulation](SIMULATION.md).** In the normal build, the Arduino can detect loss of the appliance heartbeat and indicate it locally. It never requests printer control. A missing heartbeat can mean a broken serial cable, a planned shutdown or a stalled application. The policy for deciding when to print remains open.
 
