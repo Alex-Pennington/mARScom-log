@@ -1,0 +1,8 @@
+__pycache__/
+.ruff_cache/
+*.db
+*.db-*
+*.commit.lock
+*.pkt
+*.iso
+*.jsonl
