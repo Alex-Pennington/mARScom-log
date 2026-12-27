@@ -2,7 +2,7 @@
 
 **Completed on Munin.** [Results](experiments/interrupted-recovery/REPORT.md) · [Evidence and reproduction](experiments/interrupted-recovery/README.md)
 
- Can a recovery host use an independently recorded starting logical block address (LBA) to recover the exact week 25 SQLite snapshot after the week 26 writer stops halfway through its commit?
+Can a recovery host use an independently recorded starting logical block address (LBA) to recover the exact week 25 SQLite snapshot after the week 26 writer stops halfway through its commit?
 
 ## Entry conditions
 
@@ -63,7 +63,9 @@ Fill one row per profile and case, including controls. In the last two columns r
 
 | Profile | Interruption | Normal recovery | LBA recovery | SHA-256 | SQLite integrity |
 | --- | --- | --- | --- | --- | --- |
-| General | 50% | Pending | Pending | Pending | Pending |
-| Aggregate | 50% | Pending | Pending | Pending | Pending |
+| General | 50% | Pass | Pass | Match | ok |
+| Aggregate | 50% | Pass | Pass | Match | ok |
+
+The [report](experiments/interrupted-recovery/REPORT.md) has every case, the controls and the deviations from this plan.
 
 Keep the last verified descriptor authoritative until a successor is independently verified. Review two-generation descriptor retention separately. File-backed xorriso can rewrite earlier sectors and emulate session history. These results cannot qualify physical media, firmware behavior, reload recovery or power-loss durability.
