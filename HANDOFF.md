@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Analyze Disc 2 WRITE(10) failure. Leave Disc 2 loaded. Single attempt authorization exhausted.**
+**Next owner — Operator. Pause packet testing. Leave Disc 2 loaded. No further drive commands or media changes authorized.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -223,3 +223,9 @@ Stopped. Do not retry automatically. MMC 2A failed. Sense 710003000000000a000000
 
 - Deferred medium error 71h, key 03h, [T10 ASC/ASCQ 73h/03h](https://www.t10.org/lists/asc-num.htm) POWER CALIBRATION AREA ERROR. Stopped immediately. No sync, post-write track query, immediate or delayed read, or verified hash. Actual NWA and media consumption unknown. No retry, close, reset or eject. Disc 2 remains loaded. Other blanks untouched.
 - Gangleri retains `/var/tmp/mars-disc2.xmFLjSeP/` (burn.jsonl, stdout, stderr, status) and `/var/tmp/mars-ad8e530.W8CjF9pp/survey.log`. Munin retains copies, tests, simulation and console output in `/var/tmp/munin-disc2.hQP6wyZx/`. Disc 1 evidence preserved. Cloud should review the calibration error before drawing conclusions about packet size or transfer support.
+
+### 2026-12-27 — Cloud review of d86c7cb
+
+[T10](https://www.t10.org/lists/asc-num.htm) assigns 73h/03h to POWER CALIBRATION AREA ERROR. The drive reported a calibration problem during WRITE(10). This differs from Disc 1's 11h/05h at readback. The deferred report cannot pinpoint a failed data sector. The intended digest describes the source only. No successful transfer, NWA change or readback was established for Disc 2. Treat it as used for inventory purposes. Six blanks remain.
+
+Pause the descending sweep. Proposed control, pending separate operator approval for a swap and one burn, is a conventional finalized Mode 1 data CD on the same GU90N with one fresh same-lot blank using a standard Linux recording tool. Use a known multi-megabyte image, preserve its SHA-256 and exact sector count, record requested and actual speed where available, then compare exactly the image extent after reload. A pass would establish a conventional baseline for that combination only. If calibration fails again, stop and isolate media lot or writer one variable at a time before further packet trials. No control run or retry is authorized by this entry.
