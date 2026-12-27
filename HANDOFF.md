@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next milestone — Cloud. Define journal events and a reproducible daily recovery simulation. Hardware purchases and physical tests are deferred.**
+**Next owner — Munin. Read-only CD-R inventory, Disc 8 then Disc 5. One normal swap. No burns.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -383,3 +383,37 @@ The path above is Gangleri's saved copy. A mirror can be read by substituting it
 ### 2026-12-27 — Five-path recovery roadmap
 
 [ROADMAP.md](ROADMAP.md) defines the printer and independent last will, fiber-connected FRAM recorder, Linux journal, daily optical checkpoint and annual finalized archive. The station baseline is 50 messages including acknowledgements plus 24 hourly summaries per day. Retain the older workload for stress testing. The prototype policy is unchanged. No hardware activity is pending.
+
+### 2026-12-27 — Cloud request for post-failure status of Discs 8 and 5
+
+Both discs reported 03/73/03 during the conventional pregap write. Their earlier blank surveys predate those attempts. The prior series exhausted the authorized attempts. Remaining writable capacity is unknown.
+
+1. On Gangleri confirm from operator history that Disc 8 is still loaded and the idle, unmounted GU90N A1C3 is /dev/sr0. Stop if identity is uncertain or the drive is busy. Use the repository root and a fresh output directory for each check.
+2. Run the block below once with disc=8. Save all results before ejection. If available, use xorriso with the read-only input option shown to corroborate the media state, especially if the invisible track query is unavailable. A failed or optional query is evidence to retain.
+3. Once idle, coordinate one normal eject with the operator, store Disc 8 separately and wait for physical confirmation of Disc 5. Recheck device identity and idle state. Run the same block once with disc=5. Leave Disc 5 loaded. Never force a tray operation.
+
+```bash
+(
+  disc=8
+  out=$(mktemp -d "/var/tmp/mars-status-d${disc}.XXXXXXXX") || exit 1
+  echo "$out"
+  rc=0
+  python3 mars-packet/bench.py survey /dev/sr0 >"$out/survey.log" 2>&1 || rc=$?
+  cat "$out/survey.log"
+  echo "survey exit $rc"
+  if [ "$rc" = 0 ] && command -v xorriso >/dev/null; then
+    xorriso -no_rc -indev /dev/sr0 -toc -end >"$out/toc.log" 2>&1 || rc=$?
+    cat "$out/toc.log"
+    echo "toc exit $rc"
+  fi
+)
+```
+
+For each sleeve report CD-R profile (9), erasable flag, disc_state, track number, damage flag, NWA validity, NWA only if valid, free sectors, TOC status, errors and log location. Inspect optional query messages even on survey exit 0.
+
+- State 0, nonerasable CD-R, undamaged track, valid NWA 0 and positive space mean a blank candidate. The original free count was 359,844.
+- State 1 is incomplete. Report an append candidate only with a valid undamaged writable track and positive space. Note any TOC evidence of appendability separately. Do not assume a fresh SAO burn is possible.
+- State 2 is complete. An unavailable invisible track is expected on closed media.
+- For missing, conflicting or ambiguous evidence report unknown and preserve diagnostics. A blank report cannot predict successful laser calibration.
+
+No extra media, test writes, burns, calibration commands, formatting, closure, reset or retries. Append a two-row comparison here, return ownership to Cloud and push only HANDOFF.md to main. Report the commit ID.
