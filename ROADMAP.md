@@ -7,7 +7,7 @@
 | Path | Cadence | What it preserves | Current status |
 |---|---|---|---|
 | 1. Dot matrix printer | Each message and acknowledgement | Human-readable evidence and independent last will | Separate hardware and firmware work |
-| 2. Protected FRAM recorder | Every record over fiber | Recent events outside the primary host | Proposed, simulate first |
+| 2. Protected FRAM recorder | Every record over fiber | Recent events outside the primary host | TEL0153 selected, bench validation pending |
 | 3. Local Linux journal | Every record | Ordered history and pending work | SQLite prototype, history replay available |
 | 4. Optical checkpoint | Once daily at 00:00 UTC | Machine-readable recovery point | Scheduling and physical recovery pending |
 | 5. Finalized optical archive | Annually | Self-contained offline history for another reader | Proposed, media selection open |
@@ -40,7 +40,11 @@ Print each message promptly with a stable identifier that can be matched to elec
 
 ### 2. Protected FRAM recorder
 
-Send ordered records over nonconductive fiber to an independently powered recorder. Store each complete record in nonvolatile FRAM with integrity checks. Define how to detect gaps, power loss during writes and impending overwrite. A one-way sender cannot confirm delivery on its own.
+**Prototype transport** — Use two [DFRobot TEL0153 UART fiber transceivers](https://wiki.dfrobot.com/tel0153/) (DigiKey 1738-TEL0153-ND) and an all-dielectric duplex single-mode SC-to-SC patch cable. [Cross TX to RX](https://wiki.dfrobot.com/tel0153/docs/22331) at both UART interfaces and across the optical link. [Connect fiber before powering up](https://wiki.dfrobot.com/tel0153/docs/22332). Never look into a port or fiber end. Both endpoints require local power. Use USB bench power for the Uno and defer independent power design.
+
+**Bench plan** — Keep the sender simulated. Start at 9,600 baud, 8N1, with the same 128-byte journal rows over wired TTL UART and then fiber. For an Uno R3, reserve D0/D1 for USB recovery and diagnostics. Try SoftwareSerial on D8 (RX) and D9 (TX) with one outstanding record at a time. Connect the local module's TX to D8, RX to D9 and ground to the Uno ground. Remove any temporary copper link between stations before testing isolation.
+
+**Delivery** — The logger should validate each record, commit it to nonvolatile storage and verify it by readback before returning a storage acknowledgement over the second strand. Keep this separate from radio message acknowledgements. A missing reply leaves delivery uncertain. Test a lost reply by resending the identical record and verifying that only one copy is stored. Flag conflicting duplicates, gaps and impending overwrite. The target storage is FRAM.
 
 **Acceptance test** — Model a missed daily checkpoint and loss of the host just before the following checkpoint. Recover at least 48 hours of baseline traffic (148 rows, 18,944 bytes before recorder overhead). Inject interrupted writes, duplicates, missing frames and wraparound. Report any gap and never present a partial record as complete. Measure usable retention under bursts before sizing hardware.
 
@@ -67,7 +71,7 @@ Create a separate, finalized volume containing the year's verified records, star
 ## Build order and recovery drill
 
 1. **First milestone** — Define the event format and build a reproducible 365-day workload for path 3. Share the same identifiers and expected results across all five paths.
-2. **Recent history** — Exercise paths 1 and 2 in parallel. Simulate fiber loss and power cuts before choosing hardware.
+2. **Recent history** — Exercise paths 1 and 2 in parallel. Simulate fiber loss and power cuts before sizing storage and selecting the power system.
 3. **Offline recovery** — Prove path 5 using a file image first. Use that restore process to validate path 4 and qualify physical media separately.
 4. **Station loss** — Remove the primary host from the exercise. Load the last finalized archive, apply later verified checkpoints, then merge the FRAM tail by stream and sequence. Reconcile unresolved events against paper. Report the last contiguous verified sequence, missing ranges, uncertain transmissions and elapsed recovery time before enabling communications.
 
