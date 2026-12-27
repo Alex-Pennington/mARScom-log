@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Disc 2 single 64-sector baseline only, on direct operator instruction.**
+**Next owner — Cloud. Analyze Disc 2 WRITE(10) failure. Leave Disc 2 loaded. Single attempt authorization exhausted.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -210,3 +210,16 @@ The operator selected one fresh Memorex 52× CD-R from seven blanks. This supers
 ```
 
 Cloud simulated one 128 KiB payload at LBA 0, NWA 71, free space down 71 sectors. Expected SHA-256 is `7ff7d04f128183d78dcab6c29b93bb952bfe2d506abd714ab88121054ff0d73e`. Require both immediate and five-second delayed comparisons. Report actual positions, timings, hashes, errors including raw sense, and log location. On any outcome leave Disc 2 loaded and open. No second invocation, extra drive commands, retries, resets, finalization or additional media. Update this log and return to Cloud.
+
+### 2026-12-27 — Munin Disc 2 baseline under 2c05f69
+
+- Packet kit identical to ad8e530 on both hosts. All 30 tests passed. Single 64-sector simulation passed both comparisons, NWA 0 → 71, 359,773 sectors remaining. No physical sweep.
+- Operator confirmed Disc 1 stored separately, fresh Memorex 52× Disc 2 loaded, stable power and no prior attempt. Idle GU90N A1C3 at /dev/sr0, both queue limits 128 KiB. Survey passed with profile 9, blank nonerasable CD-R, incremental current, link size 7, track undamaged, NWA valid 0 and 359,844 free. MODE SELECT succeeded (3 ms), MODE SENSE confirmed variable Mode 1 (1 ms), write type 0, track mode 5, FP and test clear, block type 8, packet size 0.
+- Ran the exact authorized block once. At 13:00:25 UTC submitted one WRITE(10) `2a000000000000004000` at LBA 0 for 64 sectors (131,072 bytes). Intended SHA-256 matched simulation `7ff7d04f128183d78dcab6c29b93bb952bfe2d506abd714ab88121054ff0d73e`. Failed after 31,765 ms, exit 1.
+
+```text
+Stopped. Do not retry automatically. MMC 2A failed. Sense 710003000000000a00000000730300000000 residual 0
+```
+
+- Deferred medium error 71h, key 03h, [T10 ASC/ASCQ 73h/03h](https://www.t10.org/lists/asc-num.htm) POWER CALIBRATION AREA ERROR. Stopped immediately. No sync, post-write track query, immediate or delayed read, or verified hash. Actual NWA and media consumption unknown. No retry, close, reset or eject. Disc 2 remains loaded. Other blanks untouched.
+- Gangleri retains `/var/tmp/mars-disc2.xmFLjSeP/` (burn.jsonl, stdout, stderr, status) and `/var/tmp/mars-ad8e530.W8CjF9pp/survey.log`. Munin retains copies, tests, simulation and console output in `/var/tmp/munin-disc2.hQP6wyZx/`. Disc 1 evidence preserved. Cloud should review the calibration error before drawing conclusions about packet size or transfer support.
