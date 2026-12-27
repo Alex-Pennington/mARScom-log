@@ -23,6 +23,9 @@ def transform(gray):
     small = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     h, w = small.shape
     _, ink = cv2.threshold(small, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
+    # Join horizontal streaks across a registration square if one pin is missing.
+    gap = max(1, round(w / 570))
+    ink = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((2*gap+1, 1), np.uint8))
     # Use only corners. Dense symbols can contain thousands of small contours.
     centers = []
     for right, bottom in [(0, 0), (1, 0), (1, 1), (0, 1)]:
@@ -47,14 +50,19 @@ def transform(gray):
 
 
 def read_tile(tile):
-    for pure in (False, True):
-        if pure:
+    original = tile
+    for attempt in range(3):
+        if attempt:
             # Average the central 4x4 samples per module in our rectified grid.
-            cells = tile.reshape(58, 6, 58, 6)[:, 1:5, :, 1:5]
-            avg = cells.mean(axis=(1, 3)).astype(np.uint8)
+            cells = original.reshape(58, 6, 58, 6)[:, 1:5, :, 1:5]
+            # Retry with the darker portion of each module if a pin skipped a row.
+            rows = cells.mean(axis=3)
+            if attempt == 2:
+                rows = np.sort(rows, axis=1)[:, :2]
+            avg = rows.mean(axis=1).astype(np.uint8)
             _, binary = cv2.threshold(avg, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
             tile = binary.repeat(4, 0).repeat(4, 1)
-        result = zxingcpp.read_barcode(tile, formats=zxingcpp.DataMatrix, is_pure=pure)
+        result = zxingcpp.read_barcode(tile, formats=zxingcpp.DataMatrix, is_pure=bool(attempt))
         if result and result.valid:
             try:
                 return parse(result.bytes)

@@ -1,0 +1,82 @@
+density,case,page,symbols,decoded,missing,error,seconds,job_verified
+24,gray600,1,12,12,,,0.037,True
+24,gray600,2,12,12,,,0.052,True
+24,gray600,3,12,12,,,0.052,True
+24,gray300,1,12,12,,,0.022,True
+24,gray300,2,12,12,,,0.031,True
+24,gray300,3,12,12,,,0.027,True
+24,mono300,1,12,12,,,0.023,True
+24,mono300,2,12,12,,,0.03,True
+24,mono300,3,12,12,,,0.029,True
+24,copy,1,12,12,,,0.02,True
+24,copy,2,12,12,,,0.032,True
+24,copy,3,12,12,,,0.028,True
+24,perspective,1,12,12,,,0.024,True
+24,perspective,2,12,12,,,0.031,True
+24,perspective,3,12,12,,,0.024,True
+24,erase1,1,12,11,0,,0.036,True
+24,erase1,2,12,11,0,,0.03,True
+24,erase1,3,12,11,0,,0.021,True
+24,erase2,1,12,10,0 1,,0.032,True
+24,erase2,2,12,10,0 1,,0.031,True
+24,erase2,3,12,10,0 1,,0.023,True
+24,erase3,1,12,9,0 1 2,"too many missing symbols: [0, 1, 2]",0.023,False
+24,erase3,2,12,9,0 1 2,"too many missing symbols: [0, 1, 2]",0.027,False
+24,erase3,3,12,9,0 1 2,"too many missing symbols: [0, 1, 2]",0.019,False
+24,pin5out,1,12,12,,,0.044,True
+24,pin5out,2,12,12,,,0.038,True
+24,pin5out,3,12,12,,,0.035,True
+36,gray600,1,30,30,,,0.062,True
+36,gray600,2,30,30,,,0.075,True
+36,gray600,3,30,30,,,0.062,True
+36,gray300,1,30,30,,,0.029,True
+36,gray300,2,30,30,,,0.04,True
+36,gray300,3,30,30,,,0.039,True
+36,mono300,1,30,30,,,0.033,True
+36,mono300,2,30,30,,,0.04,True
+36,mono300,3,30,30,,,0.04,True
+36,copy,1,30,30,,,0.034,True
+36,copy,2,30,30,,,0.042,True
+36,copy,3,30,30,,,0.04,True
+36,perspective,1,30,30,,,0.031,True
+36,perspective,2,30,30,,,0.036,True
+36,perspective,3,30,30,,,0.041,True
+36,erase1,1,30,29,0,,0.033,True
+36,erase1,2,30,29,0,,0.043,True
+36,erase1,3,30,29,0,,0.045,True
+36,erase2,1,30,28,0 1,,0.036,True
+36,erase2,2,30,28,0 1,,0.041,True
+36,erase2,3,30,28,0 1,,0.042,True
+36,erase3,1,30,27,0 1 2,"too many missing symbols: [0, 1, 2]",0.038,False
+36,erase3,2,30,27,0 1 2,"too many missing symbols: [0, 1, 2]",0.039,False
+36,erase3,3,30,27,0 1 2,"too many missing symbols: [0, 1, 2]",0.036,False
+36,pin5out,1,30,30,,,0.071,True
+36,pin5out,2,30,30,,,0.065,True
+36,pin5out,3,30,30,,,0.075,True
+72,gray600,1,130,130,,,0.116,True
+72,gray600,2,130,130,,,0.12,True
+72,gray600,3,130,130,,,0.117,True
+72,gray300,1,130,130,,,0.074,True
+72,gray300,2,130,130,,,0.086,True
+72,gray300,3,130,130,,,0.102,True
+72,mono300,1,130,130,,,0.077,True
+72,mono300,2,130,130,,,0.103,True
+72,mono300,3,130,130,,,0.102,True
+72,copy,1,130,130,,,0.084,True
+72,copy,2,130,130,,,0.107,True
+72,copy,3,130,130,,,0.097,True
+72,perspective,1,130,130,,,0.095,True
+72,perspective,2,130,130,,,0.106,True
+72,perspective,3,130,130,,,0.098,True
+72,erase1,1,130,129,0,,0.11,True
+72,erase1,2,130,129,0,,0.114,True
+72,erase1,3,130,129,0,,0.137,True
+72,erase2,1,130,128,0 1,,0.12,True
+72,erase2,2,130,128,0 1,,0.114,True
+72,erase2,3,130,128,0 1,,0.12,True
+72,erase3,1,130,127,0 1 2,"too many missing symbols: [0, 1, 2]",0.081,False
+72,erase3,2,130,127,0 1 2,"too many missing symbols: [0, 1, 2]",0.095,False
+72,erase3,3,130,127,0 1 2,"too many missing symbols: [0, 1, 2]",0.095,False
+72,pin5out,1,130,0,,no valid symbols,0.281,False
+72,pin5out,2,130,0,,no valid symbols,0.299,False
+72,pin5out,3,130,0,,no valid symbols,0.31,False
