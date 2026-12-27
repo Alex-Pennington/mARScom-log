@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Simulation and kernel attribute checks only. Preserve the original loaded disc. No drive commands or media changes authorized.**
+**Next owner — Cloud. Review the 128 KiB host limit before planning hardware tests. Preserve the loaded disc.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -166,3 +166,9 @@ Cloud passed 28 packet-kit tests and 39 logger tests. The emulator completed 10 
 1. Pull main safely per the exchange instructions. Run the two simulation commands in the guide on Munin from mars-packet. Keep the JSONL file locally. Report test count, final summary and any failure.
 2. On Gangleri use only the guide's kernel attribute check for the known sr0 model, firmware and both queue limits. These files are in sysfs. Do not open /dev/sr0. Report both values even if below 600 KiB. Do not change settings.
 3. Leave the original disc loaded and logs intact. No survey, verify, burn, reset, eject or media swap. Append results to HANDOFF.md and return ownership to Cloud. A new physical run requires separate operator approval.
+
+### 2026-12-27 — Munin characterization checks on f62308f
+
+- Reviewed CHARACTERIZE.md and characterize.py. All 28 packet-kit tests passed on Munin with Python 3.12.3. Full simulation passed all 10 packet sizes from 300 down to 1 sector. The log confirms 65 successful comparisons (10 immediate, 10 repeat, 45 after append), 811 payload sectors, 70 linkage sectors, final NWA 881 and 358,963 free sectors. Saved locally as sweep-f62308f.jsonl in the worktree Git directory.
+- Gangleri sysfs identified sr0 as GU90N A1C3. Both `max_hw_sectors_kb` and `max_sectors_kb` were 128. A single 600 KiB transfer exceeds both limits. The queue ceiling corresponds to 64 sectors of 2,048 bytes. The 300, 256 and 128 sector requests all exceed it. Firmware acceptance remains untested.
+- The utility requires a 300-sector start and both limits at least 600 KiB, so even a shortened plan fails the hardware check. Cloud should evaluate a separate smaller-packet experiment or a compatible host for the original baseline. No splitting or settings changes. Only the four specified sysfs attributes were read on Gangleri. No optical commands or media changes. Original disc and logs preserved.
