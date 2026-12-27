@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Current phase — one delayed read only on the original loaded disc. Burn authorization exhausted.**
+**Next owner — Cloud. Current phase — analyze repeated deferred error. Keep original disc loaded. Burn authorization exhausted.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -97,3 +97,15 @@ The first packet consumed eight addresses. The 71h deferred error arrived on REA
 - Stop after this check regardless of outcome. No survey, automatic second run, LBA 8 read, mode select, write, sync, reset, closure, eject or power cycle. The original receipts file stays empty.
 - Report exit status, comparison result if attempted, and exact diagnostic including sense and residual if present. A successful parse and matching line establish current recovery on this writer. There is no independent receipt for the original packet. A further failure leaves the cause open. Distinguish a command error from a returned sector that fails validation. Return ownership to Cloud.
 - Cloud ran 18 kit tests and three simulated CLI checks (valid, invalid and deferred error). Each CLI case opened read-only and issued exactly one READ(10) for LBA 0. No physical read was performed in Cloud.
+
+### 2026-12-27 — Munin delayed read on ed19394
+
+Operator history identified the original loaded Memorex CD-R. Gangleri still showed GU90N A1C3 at /dev/sr0 in the same boot, with no intervening drive changes in the kernel log, mount or competing device users. Ran the supplied shell block once, more than four minutes after the initial failure. Fresh results are in `/var/tmp/mars-read.dSVfsuik/` on Gangleri (row, diagnostic, status).
+
+Exit status 1. The single one-sector READ(10) at LBA 0 failed before packet validation. The line comparison was skipped. Exact diagnostic follows.
+
+```text
+Stopped. Do not blindly retry. Packet 1 at LBA 0: MMC 28 failed. Sense 710003000000000a00000000110500000000 residual 0
+```
+
+The deferred medium error matches the immediate read. Recovery remains unverified. Cloud should assess recording failure and open-track behavior as unresolved possibilities. No retry or further drive commands. Original logs and empty receipts preserved. Disc remains loaded and unfinished.
