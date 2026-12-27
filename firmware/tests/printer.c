@@ -20,13 +20,41 @@ static void run(unsigned us) {
     }
 }
 static void input(char port, int bit, int value) {
+#ifdef UNO_MODEL
+    static int safe, permit;
+    if (port == 'E') { port = 'D'; bit = 2; }
+    else {
+        assert(port == 'K');
+        port = 'C';
+        if (bit == 1 || bit == 2) {
+            if (bit == 1) safe = value;
+            else permit = value;
+            bit = 1;
+            value = safe && permit;
+        } else if (bit > 2) --bit;
+    }
+#endif
     avr_raise_irq(avr_io_getirq(cpu, AVR_IOCTL_IOPORT_GETIRQ(port), bit), !!value);
 }
-static avr_ioport_state_t read_port(char port) {
+static avr_ioport_state_t physical(char port) {
     avr_ioport_state_t p = {0};
     int rc = avr_ioctl(cpu, AVR_IOCTL_IOPORT_GETSTATE(port), &p);
     assert(rc == 0);
     return p;
+}
+static avr_ioport_state_t read_port(char port) {
+#ifdef UNO_MODEL
+    avr_ioport_state_t d = physical('D'), b = physical('B'), p = {0};
+    if (port == 'C') p.port = (d.port >> 3) & 7;
+    else {
+        assert(port == 'A');
+        p.port = (d.port >> 6) | (b.port << 2);
+        p.ddr = (d.ddr >> 6) | (b.ddr << 2);
+    }
+    return p;
+#else
+    return physical(port);
+#endif
 }
 static void beat(void) {
     for (char *p = "HB\n"; *p; p++) {
@@ -163,11 +191,17 @@ int main(int argc, char **argv) {
     setbuf(stdout,NULL);
     elf_firmware_t image = {0};
     if (argc != 3 || elf_read_firmware(argv[1], &image)) return 1;
+#ifdef UNO_MODEL
+    cpu = avr_make_mcu_by_name("atmega328p");
+    const char uart = '0';
+#else
     cpu = avr_make_mcu_by_name("atmega2560");
+    const char uart = '1';
+#endif
     if (!cpu || avr_init(cpu)) return 1;
     cpu->frequency = 16000000;
     avr_load_firmware(cpu, &image);
-    rx = avr_io_getirq(cpu, AVR_IOCTL_UART_GETIRQ('1'), UART_IRQ_INPUT);
+    rx = avr_io_getirq(cpu, AVR_IOCTL_UART_GETIRQ(uart), UART_IRQ_INPUT);
     assert(rx);
     arm();
     for (int i = 0; i <= MID; ++i) {

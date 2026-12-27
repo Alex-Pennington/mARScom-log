@@ -16,14 +16,42 @@ class Takeover {
   static constexpr uint8_t ackPin = 2;
   static uint8_t *marker() { return reinterpret_cast<uint8_t *>(0); }
 
+#if defined(__AVR_ATmega328P__)
+  // D3..5 controls, D6..13 data. D13 LED is unavailable during simulation.
+  static void control(uint8_t v) { PORTD = (PORTD & ~0x38) | (v << 3); }
+  static void initControl() { control(StrobeHigh); DDRD |= 0x38; }
+  static void data(uint8_t v) {
+    PORTD = (PORTD & 0x3f) | (v << 6);
+    PORTB = v >> 2;
+    DDRD |= 0xc0;
+    DDRB |= 0x3f;
+  }
+  static void floatData() {
+    DDRD &= 0x3f;
+    DDRB &= 0xc0;
+    PORTD &= 0x3f;
+    PORTB = 0;
+  }
+  static uint8_t status() {
+    const uint8_t v = PINC;
+    // External interlock combines SAFE and PERMIT on A1.
+    return (v & 1) | ((v & 2) ? Safe | Permit : 0) | ((v & 0x3c) << 1);
+  }
+#else
+  static void control(uint8_t v) { PORTC = v; }
+  static void initControl() { control(StrobeHigh); DDRC = Req | Drive | StrobeHigh; }
+  static void data(uint8_t v) { PORTA = v; DDRA = 0xff; }
+  static void floatData() { DDRA = 0; PORTA = 0; }
+  static uint8_t status() { return PINK; }
+#endif
+
   void enter(Phase next) {
     since = micros();
     phase = next;
   }
   void release() {
-    PORTC = Req | StrobeHigh;
-    DDRA = 0;
-    PORTA = 0;
+    control(Req | StrobeHigh);
+    floatData();
     enter(Release);
   }
   bool ready(uint8_t s) const {
@@ -32,8 +60,7 @@ class Takeover {
   }
 public:
   void begin() {
-    PORTC = StrobeHigh;
-    DDRC = Req | Drive | StrobeHigh;
+    initControl();
     attachInterrupt(digitalPinToInterrupt(ackPin), acknowledge, FALLING);
     if (eeprom_read_byte(marker()) != 0xff) phase = Locked;
   }
@@ -41,12 +68,12 @@ public:
   void poll(bool missing) {
     static const char line[] = "\r\nmARScom-log LAST WILL - APPLIANCE HEARTBEAT LOST\r\n";
     const uint32_t elapsed = micros() - since;
-    const uint8_t s = PINK;
+    const uint8_t s = status();
     const bool allowed = (s & (Safe | Permit)) == (Safe | Permit);
     if (phase == Locked) return;
     if (phase == Release) {
       if (elapsed >= 100) {
-        PORTC = StrobeHigh;
+        control(StrobeHigh);
         enter(Locked);  // one request per boot, including aborted attempts
       }
       return;
@@ -55,7 +82,7 @@ public:
       if (!missing || !allowed || (s & Grant) || !ready(s)) phase = Idle;
       else if (phase == Idle) enter(Quiet);
       else if (elapsed >= 100000) {
-        PORTC = Req | StrobeHigh;
+        control(Req | StrobeHigh);
         enter(Request);
       }
       return;
@@ -78,18 +105,17 @@ public:
         }
         if (!eeprom_is_ready()) break;
         if (eeprom_read_byte(marker()) != 0) { release(); break; }
-        PORTA = line[index];
-        DDRA = 0xff;
-        PORTC = Req | Drive | StrobeHigh;
+        data(line[index]);
+        control(Req | Drive | StrobeHigh);
         enter(Setup);
         break;
       case Setup:
         if (!ready(s)) { release(); break; }
         if (elapsed >= 20) {
           ackEdge = false;
-          PORTC = Req | Drive;
+          control(Req | Drive);
           delayMicroseconds(10);
-          PORTC = Req | Drive | StrobeHigh;
+          control(Req | Drive | StrobeHigh);
           ++index;
           enter(Ack);
         }
@@ -100,7 +126,7 @@ public:
         else if (elapsed >= 20 && ackEdge && ready(s)) {
           if (!line[index]) release();
           else {
-            PORTA = line[index];
+            data(line[index]);
             enter(Setup);
           }
         }
