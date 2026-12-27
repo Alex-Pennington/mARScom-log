@@ -1,0 +1,129 @@
+"""Recover one complete job from upright scans. No source data or manifest needed."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from time import perf_counter
+
+import cv2
+import numpy as np
+from PIL import Image, ImageOps
+import zxingcpp
+
+from codec import GRIDS, count, parse, recover_page, unpack
+from printer import MARKS, layout
+
+
+def transform(gray):
+    """Locate four isolated square marks on a portrait page, allowing margins."""
+    height, width = gray.shape
+    if height <= width:
+        raise ValueError("expected a portrait scan")
+    scale = min(1, 1800 / width)
+    small = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+    h, w = small.shape
+    _, ink = cv2.threshold(small, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
+    # Use only corners. Dense symbols can contain thousands of small contours.
+    centers = []
+    for right, bottom in [(0, 0), (1, 0), (1, 1), (0, 1)]:
+        x0, y0 = (w - w//4)*right, (h - h//5)*bottom
+        region = ink[y0:y0+h//5, x0:x0+w//4]
+        contours, _ = cv2.findContours(region, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        candidates = []
+        for contour in contours:
+            x, y, a, b = cv2.boundingRect(contour)
+            if not (w*.010 < a < w*.035 and .65 < a/b < 1.55):
+                continue
+            if cv2.contourArea(contour) < .65*a*b:
+                continue
+            m = cv2.moments(contour)
+            u, v = x0 + m["m10"]/m["m00"], y0 + m["m01"]/m["m00"]
+            candidates.append(((u-w*right)**2+(v-h*bottom)**2, (u+.5)*width/w-.5,
+                               (v+.5)*height/h-.5))
+        if not candidates:
+            raise ValueError("missing registration mark")
+        centers.append(min(candidates)[1:])
+    return cv2.getPerspectiveTransform(np.float32(MARKS), np.float32(centers))
+
+
+def read_tile(tile):
+    for pure in (False, True):
+        if pure:
+            # Average the central 4x4 samples per module in our rectified grid.
+            cells = tile.reshape(58, 6, 58, 6)[:, 1:5, :, 1:5]
+            avg = cells.mean(axis=(1, 3)).astype(np.uint8)
+            _, binary = cv2.threshold(avg, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+            tile = binary.repeat(4, 0).repeat(4, 1)
+        result = zxingcpp.read_barcode(tile, formats=zxingcpp.DataMatrix, is_pure=pure)
+        if result and result.valid:
+            try:
+                return parse(result.bytes)
+            except ValueError:
+                continue
+    return None
+
+
+def read_page(gray, density):
+    matrix = transform(gray)
+    key, blocks = None, {}
+    for pos, (x, y, size) in enumerate(layout(density)):
+        unit = size / 324
+        tile_map = matrix @ np.array([[unit, 0, x+unit/2], [0, unit, y+unit/2], [0, 0, 1]])
+        tile = cv2.warpPerspective(gray, tile_map, (324, 324),
+                                   flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+        record = read_tile(np.pad(tile, 12, constant_values=255))
+        if record is None:
+            continue
+        meta, index, block = record
+        if meta[0] != density or (key and key != meta) or index != pos:
+            raise ValueError("mixed page or wrong position, check orientation and density")
+        key = meta
+        blocks[index] = block
+    if not blocks:
+        raise ValueError("no valid symbols")
+    return key, blocks
+
+
+def recover(paths, density, no_parity=False):
+    pages = {}
+    failed = False
+    for path in paths:
+        start = perf_counter()
+        report = dict(file=str(path), expected=count(density), decoded=0)
+        try:
+            with Image.open(path) as source:
+                if getattr(source, "n_frames", 1) != 1:
+                    raise ValueError("export each sheet as a separate image")
+                gray = np.asarray(ImageOps.exif_transpose(source).convert("L"))
+            key, blocks = read_page(gray, density)
+            missing = sorted(set(range(count(density))) - blocks.keys())
+            report.update(page=key[2], decoded=len(blocks), missing=missing)
+            if key in pages:
+                raise ValueError("duplicate page")
+            if no_parity and missing:
+                raise ValueError("missing symbols with parity disabled")
+            pages[key] = recover_page(key, blocks)
+        except (OSError, ValueError) as exc:
+            report["error"] = str(exc)
+            failed = True
+        report["seconds"] = round(perf_counter() - start, 3)
+        print(json.dumps(report), flush=True)
+    if failed:
+        raise ValueError("one or more pages failed")
+    return unpack(pages)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("density", type=int, choices=GRIDS)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("scans", nargs="+", type=Path)
+    parser.add_argument("--no-parity", action="store_true")
+    args = parser.parse_args()
+    try:
+        result = recover(args.scans, args.density, args.no_parity)
+        with args.output.open("xb") as stream:
+            stream.write(result)
+        print(json.dumps(dict(bytes=len(result), sha256=hashlib.sha256(result).hexdigest())))
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f"Recovery failed: {exc}\n")
