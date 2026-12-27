@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. M-DISC DVD feasibility review only. Preserve Disc 8. No media changes or burns.**
+**Next owner — Operator. Cloud reviewed M-DISC DVD support. GU90N A1C3 remains unconfirmed. No hardware actions pending.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -347,3 +347,35 @@ Pause CD-R work and retain its results. Evaluate write-once M-DISC DVD for mARSc
 - [M-DISC](https://www.mdisc.com/) describes 4.7 GB DVD. The [compatibility list](https://www.mdisc.com/drive-compatibility.html) did not establish GU90N A1C3 support. Generic DVD recording profiles alone are insufficient. [Verbatim Europe](https://www.verbatim-europe.com/en/mdisc) lists Blu-ray products. Current DVD production and reliable supply remain unconfirmed.
 - Munin should check saved configuration logs for DVD profiles and review any available Dell or HLDS documentation or exterior markings for explicit M-DISC DVD writing support on this OEM model. Report model, firmware, profile evidence, sources and unknowns. If profiles are missing, use only the existing read-only GET CONFIGURATION probe on Gangleri for the known GU90N. Preserve the loaded disc and avoid all tray, write and mode changes. Report whether a second DVD reader is available. Return findings to Cloud.
 - Before a future burn, identify exact media and supported speeds, confirm a suitable writer and obtain operator approval. A stock DVD control can test the DVD path but cannot establish M-DISC compatibility. No purchases or recording authorized.
+
+### 2026-12-27 — Cloud compatibility review
+
+Cloud took over the research assignment. Gangleri's recorded model and revision are GU90N A1C3. Dell 9M9FK is the operator's part reference. The [Hitachi-LG catalog](https://hitachi-lg.com/en/products/data/) and [M-DISC compatibility table](https://www.mdisc.com/drive-compatibility.html) did not establish M-DISC DVD writing on this exact OEM unit. An omitted model is inconclusive. A documented alternative is the external LG GP60NB50. The table specifies 4.7 GB DVD and [LG USA](https://www.lg.com/us/burners-drives/lg-GP60NB50-external-dvd-drive) explicitly lists M-DISC support. If used as the writer, the GU90N could be tested as an independent reader. Munin's own optical reader was absent at last enumeration.
+
+The repository carries CD-R results only for the physical drive. The raw Disc 2 configuration log is on Gangleri and mirrored on Munin, outside this cloud checkout. The following optional offline check takes that original log as input from the mars-packet directory. It issues no hardware commands. A generic DVD profile cannot certify the M-DISC write strategy.
+
+```sh
+python3 - /var/tmp/mars-disc2.xmFLjSeP/burn.jsonl <<'PY'
+import json, sys
+from marsprobe import parse
+with open(sys.argv[1]) as log:
+    records = (json.loads(line) for line in log)
+    if next(records).get("mode") != "burn":
+        raise SystemExit("Expected a physical trial log")
+    for row in records:
+        if row["event"] == "device":
+            print(row["model"], row["firmware"])
+        if row.get("cdb", "").startswith("46"):
+            response = next(records, {})
+            if response.get("event") != "response":
+                raise SystemExit("Incomplete configuration response")
+            current, profiles, features = parse(bytes.fromhex(response["raw"]))
+            print("Current", hex(current), "profiles", [hex(p) for p in profiles])
+            print("DVD+R write flag", bool(features[0x2b][0] & 1) if features.get(0x2b) else "unknown")
+            break
+    else:
+        raise SystemExit("No configuration response in this log")
+PY
+```
+
+The path above is Gangleri's saved copy. A mirror can be read by substituting its local file path. Profile 0x11 means DVD-R sequential and 0x1b means DVD+R. Neither establishes M-DISC support. Do not rerun the burn to regenerate a log. Qualification still requires explicit writer support, available 4.7 GB media and successful cross-drive recovery. No disc operations or purchases authorized.
