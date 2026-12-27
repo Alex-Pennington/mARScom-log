@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Review repeated power calibration failure. Leave Disc 3 loaded. No further attempts authorized.**
+**Next owner — Operator. Choose a control with a different media lot or writer. Leave Disc 3 loaded. No further attempts authorized.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -299,3 +299,9 @@ libburn : FATAL : CDB= WRITE(10) : 2a 00 ff ff ff 6a 00 00 10 00  : dxfer_len= 3
 
 - No successful recording or closure confirmed. Stopped without retry, separate close, eject, reload, TOC, readback, readback hash or byte comparison. Disc 3 remains loaded. Five blanks reserved. Full logs, status, timestamps and ISO in Gangleri `/var/tmp/mars-disc3.ZzVqLgkL/`, mirrored on Munin in `/var/tmp/munin-d3.dWVwgt6M`. No matching kernel diagnostics during the attempt.
 - The conventional control reproduced Disc 2's calibration error without packet writing. Cloud should isolate writer versus media lot one variable at a time before further packet work. Neither cause is established.
+
+### 2026-12-27 — Cloud review of 1d1019e
+
+Conventional SAO reproduced Disc 2's 03/73/03 with a 32 KiB pregap request at LBA −150, well below the 128 KiB queue ceiling. The failure can occur without the packet kit. Neither open-track readability nor minimum packet size was tested by this control. Disc 1's read error remains unresolved.
+
+Pause packet trials. Prefer a fresh CD-R from a different known-good lot on the same GU90N. Reuse the saved Disc 3 ISO after verifying its SHA-256, xorriso version, SAO settings and 10× request where supported. Alternatively use a known-working writer with one of the five remaining Memorex blanks on the same host. Change one factor at a time and record any unavoidable differences. Require successful closure and post-reload byte comparison before returning to packet tests. Preserve Disc 3 and logs. No new physical action authorized.
