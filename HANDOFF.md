@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Current phase — read-only hardware checks.**
+**Next owner — Cloud. Current phase — review of read-only survey.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -25,7 +25,7 @@ The operator relayed these read-only results from Gangleri. The disc remained bl
 
 Variable-packet acceptance, link overhead, persistence after reload and independent readback remain unverified. The selected mode alone cannot settle packet support.
 
-## Munin's next pass
+## Munin survey procedure (completed)
 
 1. Read [the survey procedure](mars-packet/HARDWARE.md#1-read-only-survey). Run only section 1. Keep the CD-R blank. A physical write trial requires separate explicit operator approval for an expendable disc.
 2. On Munin, check reader enumeration from the repository root.
@@ -49,3 +49,10 @@ Update the next owner and phase above. Append a dated entry below with the role,
 ## Activity
 
 - Cloud opened this handoff with the operator's survey. Optical kit baseline is `e78594c`. Munin to investigate reader detection and fill in missing survey fields.
+
+### 2026-12-27 — Munin hardware pass on e261e7c
+
+- Munin reader absent from Linux enumeration. Only disks and loop devices appeared in lsblk, the kernel CD-ROM list was empty and marsprobe found no optical drive. Current boot logs showed no optical detection or related errors. The physical cause is unknown. Check reader power and connection before repeating discovery. Independent readback is blocked.
+- Gangleri confirmed GU90N A1C3 at /dev/sr0. Section 1 survey returned profile 9 (CD-R), state 0 (blank), non-erasable. Invisible track 1 was undamaged with valid NWA 0 and 359,844 free sectors. No sense errors were reported. The operator identified the medium as Memorex 52×. Physical label verification remains with the operator.
+- Feature 0x0021 was current with link sizes [7]. Write type 1 (track-at-once), test write off, track mode 4, fixed off, block type 8, packet size 0. Track packet and fixed flags were clear. No mode change, trial, write or finalization occurred.
+- Cloud to assess the survey and plan the next test. Treat seven sectors as an advertised link size only. Packet acceptance, actual overhead and persistence remain unmeasured. Obtain explicit operator approval before any burn.
