@@ -1,5 +1,8 @@
 #include <Arduino.h>
 #include "Heartbeat.h"
+#ifdef LASTWILL_SIM
+#include "Takeover.h"
+#endif
 
 Heartbeat appliance;
 
@@ -7,7 +10,9 @@ void setup() {
   // Mega 2560 RX1 on D19. Leave TX1 disconnected.
   Serial1.begin(9600);
   pinMode(LED_BUILTIN, OUTPUT);
-  // No printer outputs or takeover requests in this monitor build.
+#ifdef LASTWILL_SIM
+  printer.begin();
+#endif
 }
 
 void loop() {
@@ -16,6 +21,9 @@ void loop() {
   }
   const uint32_t now = millis();
   appliance.tick(now);
+#ifdef LASTWILL_SIM
+  printer.poll(appliance.missing());
+#endif
   const Heartbeat::State state = appliance.state();
   const bool blink = state == Heartbeat::Qualifying || state == Heartbeat::Lost;
   const uint16_t halfPeriod = state == Heartbeat::Lost ? 125 : 500;

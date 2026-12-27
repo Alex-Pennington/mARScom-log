@@ -29,3 +29,9 @@ cmp "$work/elf.bin" "$work/hex.bin"
 echo "PASS HEX matches ELF application bytes"
 gcc -Wall -Wextra -Werror -I"${SIMAVR_INCLUDE:-/usr/include/simavr}" tests/mega.c -lsimavr -o "$work/mega"
 "$work/mega" "$out/LastWill.elf"
+
+# Keep the active GPIO model out of the deployable HEX.
+avr-g++ "${flags[@]}" -DLASTWILL_SIM -std=gnu++11 -fno-exceptions -fno-threadsafe-statics -x c++ -c LastWill/LastWill.ino -o "$work/LastWill.ino.o"
+avr-g++ -mmcu=atmega2560 -Os -flto -Wl,--gc-sections "$work"/*.o -o "$work/simulation.elf"
+gcc -Wall -Wextra -Werror -I"${SIMAVR_INCLUDE:-/usr/include/simavr}" tests/printer.c -lsimavr -o "$work/printer"
+"$work/printer" "$work/simulation.elf" "$out/printed.txt"

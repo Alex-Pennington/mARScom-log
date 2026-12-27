@@ -1,6 +1,6 @@
 # mARScom-log Last Will watchdog
 
-**Revision A • Monitor only.** The Arduino can detect loss of the appliance heartbeat and indicate it locally. It never requests printer control. A missing heartbeat can mean a broken serial cable, a planned shutdown or a stalled application. The policy for deciding when to print remains open.
+**Revision B • Passive firmware plus a separate [takeover simulation](SIMULATION.md).** In the normal build, the Arduino can detect loss of the appliance heartbeat and indicate it locally. It never requests printer control. A missing heartbeat can mean a broken serial cable, a planned shutdown or a stalled application. The policy for deciding when to print remains open.
 
 ## Physical arrangement
 
@@ -49,7 +49,7 @@ Assume a PC DB-25 in forward-only SPP/Centronics compatibility mode. Confirm the
 
 Use a hardware interlock with a normally closed host path, break-before-make switching and external defaults that disable the Mega drivers during boot, reset and brownout. Require actual host isolation feedback for grant. Gate driver enable with grant, power-good and drive request in hardware. Inhibit reconnect until the drivers are off. Use powered-off tolerant buffers and defined idle levels during the break. Confirm reset sequencing on the bench. The table is a functional specification, not a construction schematic.
 
-### Future print sequence
+### Target print sequence for hardware
 
 1. Require Lost, the remaining operator-defined conditions, arming and no previous attempt for this incident. Inhibit during maintenance. Until policy is defined, authorization stays false.
 2. Check for a quiet host and inactive strobe. Block new PC transfers, let any in-flight handshake finish, then isolate host outputs. Abort on activity, stuck strobe, missing grant or deadline expiry. Recheck heartbeat and policy before committing. Cancel if valid heartbeats resume before the first byte.
@@ -80,4 +80,4 @@ Run from the repository root on Linux with Bash, host GCC/G++ and UBSan, Arduino
 AVR_CORE=/absolute/path/to/avr firmware/tests/check.sh /tmp/lastwill-build
 ```
 
-The script compiles this self-contained sketch directly with the Mega variant and Arduino core. It compares the application HEX bytes with the linked ELF, then runs the ELF on a 16 MHz simulated ATmega2560. The harness injects bytes at the USART1 peripheral and samples PB7 (D13). This bypasses the physical serial link. The HEX excludes the bootloader. No printer interface is exercised.
+The script compiles this self-contained sketch directly with the Mega variant and Arduino core. It compares the application HEX bytes with the linked ELF, then runs the ELF on a 16 MHz simulated ATmega2560. The harness injects bytes at the USART1 peripheral and samples PB7 (D13). This bypasses the physical serial link. The HEX excludes the bootloader. A second build runs the virtual parallel printer tests described in [SIMULATION.md](SIMULATION.md).

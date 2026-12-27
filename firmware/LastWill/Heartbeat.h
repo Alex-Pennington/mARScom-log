@@ -11,6 +11,7 @@ public:
   static constexpr uint8_t required = 3;
 
   State state() const { return mode; }
+  bool missing() const { return mode == Lost && count == 0; }
 
   void tick(uint32_t now) {
     if (pos && now - started >= frameMs) discard = true;
