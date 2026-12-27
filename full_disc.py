@@ -37,21 +37,21 @@ def traffic(profile):
         day += 1
 
 
-def windows(profile):
+def windows(profile, policy=POLICY):
     # Jump straight to each possible trigger and let checkpoint.drain validate it.
     pending = []
     count = 0
     for t, k in traffic(profile):
-        if pending and t > pending[0][0] + POLICY["max_seconds"]:
-            yield pending[0][0] + POLICY["max_seconds"], pending
+        if pending and t > pending[0][0] + policy["max_seconds"]:
+            yield pending[0][0] + policy["max_seconds"], pending
             pending = []
             count = 0
         pending.append((t, k))
         count += k == 0
         if (
-            count == POLICY["critical_messages"]
-            or len(pending) * j.WIDTH >= POLICY["max_payload_bytes"]
-            or t == pending[0][0] + POLICY["max_seconds"]
+            count == policy["critical_messages"]
+            or len(pending) * j.WIDTH >= policy["max_payload_bytes"]
+            or t == pending[0][0] + policy["max_seconds"]
         ):
             yield t, pending
             pending = []
@@ -151,7 +151,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--iso", action="store_true", help="Use xorriso multisession instead of the packet model"
     )
+    parser.add_argument("--n", type=int, default=50, help="Critical messages per checkpoint")
     args = parser.parse_args()
+    if args.n < 1:
+        parser.error("N must be positive")
+    POLICY["critical_messages"] = args.n
     with TemporaryDirectory() as directory:
         result = simulate(Path(directory), "iso" if args.iso else "pkt")
         print(json.dumps(result, indent=2))

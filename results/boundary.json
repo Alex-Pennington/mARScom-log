@@ -1,0 +1,122 @@
+{
+  "32": {
+    "profile": [
+      [
+        8,
+        12,
+        60
+      ],
+      [
+        15,
+        120,
+        120
+      ],
+      [
+        1,
+        600,
+        360
+      ]
+    ],
+    "policy": {
+      "critical_messages": 32,
+      "max_seconds": 3600,
+      "max_payload_bytes": 32768,
+      "telemetry": [
+        "ION",
+        "SEI",
+        "TEL"
+      ],
+      "immediate": [
+        "CONFIG",
+        "CFG",
+        "SHUTDOWN",
+        "FAULT"
+      ]
+    },
+    "rows": 1839349,
+    "tags": {
+      "RX": 297903,
+      "ION": 315214,
+      "SEI": 315214,
+      "TEL": 315214,
+      "TX": 297902,
+      "ACK": 297902
+    },
+    "triggers": {
+      "age": 2693,
+      "critical": 26851
+    },
+    "model": "pkt",
+    "sessions_on_disc_one": 1,
+    "checkpoints": 29544,
+    "remaining": 7,
+    "last_checkpoint_seconds": 30961260,
+    "rotation_seconds": 30962220,
+    "rotation_days": 358.3590277777778,
+    "second_disc_first_rows": 64,
+    "source_sha256": "2b2ff2fcb2f74d3a951d8156bf69da5f81c38bc43975965d95f1fb206572dee9",
+    "recovered_sha256": "2b2ff2fcb2f74d3a951d8156bf69da5f81c38bc43975965d95f1fb206572dee9",
+    "chain_verified": true,
+    "model_bytes": 713596928
+  },
+  "33": {
+    "profile": [
+      [
+        8,
+        12,
+        60
+      ],
+      [
+        15,
+        120,
+        120
+      ],
+      [
+        1,
+        600,
+        360
+      ]
+    ],
+    "policy": {
+      "critical_messages": 33,
+      "max_seconds": 3600,
+      "max_payload_bytes": 32768,
+      "telemetry": [
+        "ION",
+        "SEI",
+        "TEL"
+      ],
+      "immediate": [
+        "CONFIG",
+        "CFG",
+        "SHUTDOWN",
+        "FAULT"
+      ]
+    },
+    "rows": 1893875,
+    "tags": {
+      "RX": 306750,
+      "ION": 324542,
+      "SEI": 324542,
+      "TEL": 324541,
+      "TX": 306750,
+      "ACK": 306750
+    },
+    "triggers": {
+      "age": 2952,
+      "critical": 26545
+    },
+    "model": "pkt",
+    "sessions_on_disc_one": 1,
+    "checkpoints": 29497,
+    "remaining": 6,
+    "last_checkpoint_seconds": 31872750,
+    "rotation_seconds": 31873740,
+    "rotation_days": 368.9090277777778,
+    "second_disc_first_rows": 66,
+    "source_sha256": "a8da2f0e27ded46f027a4a48b8c715ab2796947c93ef6847e1792bcf830d23b8",
+    "recovered_sha256": "a8da2f0e27ded46f027a4a48b8c715ab2796947c93ef6847e1792bcf830d23b8",
+    "chain_verified": true,
+    "model_bytes": 713598976
+  }
+}

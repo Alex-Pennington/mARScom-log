@@ -6,6 +6,7 @@ from itertools import islice
 
 import full_disc as run
 import sensitivity
+import annual
 
 
 class Lifetime(unittest.TestCase):
@@ -28,3 +29,27 @@ class Lifetime(unittest.TestCase):
             self.assertTrue(actual["chain_verified"])
             for key in ("rows", "triggers", "remaining", "checkpoints", "rotation_seconds"):
                 self.assertEqual(cost[key], actual[key])
+
+    def test_annual_cutoff(self):
+        below = annual.project(32)
+        above = annual.project(33)
+        self.assertLess(below["rotation_seconds"], annual.YEAR)
+        self.assertFalse(below["fits_year"])
+        self.assertGreater(above["rotation_seconds"], annual.YEAR)
+        self.assertGreater(above["free_after_year_end_flush"], 0)
+        self.assertTrue(above["fits_year"])
+        self.assertEqual(run.POLICY["critical_messages"], 50)
+
+    def test_flush_before_next_year(self):
+        # Use a short synthetic year and a small
+        # fixture to exercise a final packet crossing into the next year.
+        windows = [(1, [(0, 0)]), (5, [(2, 0), (3, 1), (5, 0)])]
+        with (
+            patch.object(annual, "windows", return_value=iter(windows)),
+            patch.object(annual, "YEAR", 5),
+            patch.object(annual, "YEAR_ROWS", 3),
+            patch.object(run.j, "CAPACITY", 11415),
+        ):
+            result = annual.project(1)
+            self.assertEqual(result["free_after_year_end_flush"], -1)
+            self.assertFalse(result["fits_year"])
