@@ -280,7 +280,7 @@ After checking the TOC, run once.
 ```bash
 set -e
 sha256sum -c original.sha256
-dd if=/dev/sr0 of=attempt/readback.iso bs=2048 count="$(cat sectors)" iflag=fullblock oflag=excl 2>attempt/read.log
+dd if=/dev/sr0 of=attempt/readback.iso bs=2048 count="$(cat sectors)" iflag=fullblock conv=excl 2>attempt/read.log
 sha256sum disc3.iso attempt/readback.iso
 cmp disc3.iso attempt/readback.iso
 ```
