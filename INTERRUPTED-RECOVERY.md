@@ -1,6 +1,8 @@
 # Recovering week 25 after an interrupted week 26
 
-**Proposed experiment for review. No results yet.** Can a recovery host use an independently recorded starting logical block address (LBA) to recover the exact week 25 SQLite snapshot after the week 26 writer stops halfway through its commit?
+**Completed on Munin.** [Results](experiments/interrupted-recovery/REPORT.md) · [Evidence and reproduction](experiments/interrupted-recovery/README.md)
+
+ Can a recovery host use an independently recorded starting logical block address (LBA) to recover the exact week 25 SQLite snapshot after the week 26 writer stops halfway through its commit?
 
 ## Entry conditions
 

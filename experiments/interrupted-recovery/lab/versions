@@ -1,0 +1,25 @@
+Linux 7.0.0-56-generic x86_64 GNU/Linux
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso 1.5.6
+ISO 9660 Rock Ridge filesystem manipulator and CD/DVD/BD burn program
+Copyright (C) 2023, Thomas Schmitt <scdbackup@gmx.net>, libburnia project.
+xorriso version   :  1.5.6
+Version timestamp :  2023.06.07.180001
+Build timestamp   :  -none-given-
+libisofs   in use :  1.5.6  (min. 1.5.6)
+libburn    in use :  1.5.6  (min. 1.5.6)
+libburn OS adapter:  internal GNU/Linux SG_IO adapter sg-linux
+libisoburn in use :  1.5.6  (min. 1.5.6)
+Provided under GNU GPL version 3 or later, due to libreadline license.
+There is NO WARRANTY, to the extent permitted by law.
+3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)
+*** Zstandard CLI (64-bit) v1.5.5, by Yann Collet ***
+sha256sum (GNU coreutils) 9.4
+Python 3.12.3
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+bubblewrap 0.9.0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+ext2/ext3
+a58d7a36662294d989a922deb00848a27c0c84b744d9ddab385d88b09c279106  mARScom-backup
+a7fd0342ce002bb4dcaaa4240e792cb51f6634f5fa0d8e0b666860977400a13f  mARScom-restore

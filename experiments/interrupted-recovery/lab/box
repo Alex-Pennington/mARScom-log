@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+image=$1
+folder=$2
+shift 2
+mkdir -p "$folder/tmp"
+exec sudo -n bwrap --unshare-net --unshare-pid --unshare-ipc --unshare-uts --die-with-parent --new-session --clearenv --setenv PATH /tools:/usr/bin --setenv LC_ALL C --setenv TMPDIR /work/tmp --setenv HOME /work --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin --dir /tools --chmod 0755 /tools --dev /dev --proc /proc --ro-bind "$PWD/lab/usr/bin/sqlite3" /tools/sqlite3 --ro-bind "$PWD/mARScom-restore" /tools/mARScom-restore --ro-bind "$image" /case.iso --bind "$folder" /work --chdir /work /usr/bin/setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups --no-new-privs "$@"
