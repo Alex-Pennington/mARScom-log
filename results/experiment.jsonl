@@ -1,0 +1,2 @@
+{"model": "pkt", "threshold": 50, "verified_rows": 2500, "checkpoints": 50, "volumes": 1, "charged_sectors": 11950, "remaining_queue": 0}
+{"model": "iso", "threshold": 50, "verified_rows": 2500, "checkpoints": 50, "volumes": 2, "charged_sectors": 369200, "remaining_queue": 0}

@@ -1,0 +1,39 @@
+test_01_single_full_line (test_cdr.TestCDR.test_01_single_full_line) ... ok
+test_02_thousand (test_cdr.TestCDR.test_02_thousand) ... ok
+test_03_historical_sessions (test_cdr.TestCDR.test_03_historical_sessions) ... ok
+test_04_interrupted_commit (test_cdr.TestCDR.test_04_interrupted_commit) ... ok
+test_05_final_damage (test_cdr.TestCDR.test_05_final_damage) ... ok
+test_06_intermediate_damage (test_cdr.TestCDR.test_06_intermediate_damage) ... ok
+test_07_gap (test_cdr.TestCDR.test_07_gap) ... ok
+test_08_budget (test_cdr.TestCDR.test_08_budget) ... ok
+test_09_rotation (test_cdr.TestCDR.test_09_rotation) ... ok
+test_10_replay (test_cdr.TestCDR.test_10_replay) ... ok
+test_11_telemetry_and_printer (test_cdr.TestCDR.test_11_telemetry_and_printer) ... ok
+test_12_host_loss (test_cdr.TestCDR.test_12_host_loss) ... ok
+test_13_malformed_input (test_cdr.TestCDR.test_13_malformed_input) ... ok
+test_14_wrong_media (test_cdr.TestCDR.test_14_wrong_media) ... ok
+test_15_probe (test_cdr.TestCDR.test_15_probe) ... ok
+test_16_truncated_iso (test_cdr.TestCDR.test_16_truncated_iso) ... ok
+test_17_batch_boundaries (test_cdr.TestCDR.test_17_batch_boundaries) ... ok
+test_18_resume (test_cdr.TestCDR.test_18_resume) ... ok
+test_19_directory_loss (test_cdr.TestCDR.test_19_directory_loss) ... ok
+test_20_persistent_queue_after_kill (test_cdr.TestCDR.test_20_persistent_queue_after_kill) ... ok
+test_21_background_recorder (test_cdr.TestCDR.test_21_background_recorder) ... ok
+test_22_mock_drive_guards (test_cdr.TestCDR.test_22_mock_drive_guards) ... ok
+test_bad_config (test_checkpoint.Adaptive.test_bad_config) ... ok
+test_boundary_and_telemetry (test_checkpoint.Adaptive.test_boundary_and_telemetry) ... ok
+test_cloud_only (test_checkpoint.Adaptive.test_cloud_only) ... ok
+test_custom_and_forced (test_checkpoint.Adaptive.test_custom_and_forced) ... ok
+test_damage_blocks_later_writes (test_checkpoint.Adaptive.test_damage_blocks_later_writes) ... ok
+test_failure_and_receipt_interruption (test_checkpoint.Adaptive.test_failure_and_receipt_interruption) ... ok
+test_fault_record_only (test_checkpoint.Adaptive.test_fault_record_only) ... ok
+test_over_49_checkpoints (test_checkpoint.Adaptive.test_over_49_checkpoints) ... ok
+test_rollover_and_restore (test_checkpoint.Adaptive.test_rollover_and_restore) ... ok
+test_size_configuration_and_shutdown (test_checkpoint.Adaptive.test_size_configuration_and_shutdown) ... ok
+test_timeout_on_idle (test_checkpoint.Adaptive.test_timeout_on_idle) ... ok
+test_two_media_same_events (test_checkpoint.Adaptive.test_two_media_same_events) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 25.041s
+
+OK
