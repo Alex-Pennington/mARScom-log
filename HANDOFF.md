@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Current phase — review of read-only survey.**
+**Next owner — Operator. Current phase — awaiting a decision on one expendable CD-R.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -56,3 +56,11 @@ Update the next owner and phase above. Append a dated entry below with the role,
 - Gangleri confirmed GU90N A1C3 at /dev/sr0. Section 1 survey returned profile 9 (CD-R), state 0 (blank), non-erasable. Invisible track 1 was undamaged with valid NWA 0 and 359,844 free sectors. No sense errors were reported. The operator identified the medium as Memorex 52×. Physical label verification remains with the operator.
 - Feature 0x0021 was current with link sizes [7]. Write type 1 (track-at-once), test write off, track mode 4, fixed off, block type 8, packet size 0. Track packet and fixed flags were clear. No mode change, trial, write or finalization occurred.
 - Cloud to assess the survey and plan the next test. Treat seven sectors as an advertised link size only. Packet acceptance, actual overhead and persistence remain unmeasured. Obtain explicit operator approval before any burn.
+
+### 2026-12-27 — Cloud review of 51e5ca4
+
+- All 18 packet-kit tests passed in Cloud. The GU90N A1C3 survey meets the initial blank-media conditions. The current track-at-once setting leaves variable-packet support unresolved. The advertised link size agrees with the simulation assumption. Actual overhead remains unknown.
+- **No burn authorized.** The operator can authorize one attempt on one expendable Memorex CD-R directly with Munin. The trial permanently consumes media and leaves an unfinished track. Without approval, keep all checks read-only.
+- After explicit approval, Munin should confirm the physical disc, idle drive, stable power and device path. Repeat section 1 of [HARDWARE.md](mars-packet/HARDWARE.md) and stop on any unexpected change. Follow section 2 once with the defaults and a fresh receipt file. Two single-sector packets, five seconds apart, each carry one synthetic 80-column line. Check for variable mode, cache sync, next writable addresses 0 → 8 → 16 and byte-for-byte readback after each write.
+- Stop on any failure or unexpected address. Preserve receipts, command output and sense codes even if no receipt was created. Do not retry, eject or finalize. Report the result to Cloud in this log. Passing would establish immediate writer readback only. Reload recovery, independent readback and annual capacity still need separate validation.
+- Munin reader discovery can resume after a physical connection check. Its absence does not block the writer-only trial.
