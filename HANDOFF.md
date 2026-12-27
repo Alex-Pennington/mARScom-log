@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Munin. Disc 3 conventional control only on direct operator instruction. Packet trials remain paused.**
+**Next owner — Cloud. Review repeated power calibration failure. Leave Disc 3 loaded. No further attempts authorized.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -286,3 +286,16 @@ cmp disc3.iso attempt/readback.iso
 ```
 
 5. Report command status, tool version, actual speed if available, timing, sense/errors, closure, reload, sector count, both hashes, byte comparison and log location. Mark unperformed steps explicitly. Leave Disc 3 loaded. No retry, separate close command, packet trial or additional media. Append results here, return ownership to Cloud and report the commit ID.
+
+### 2026-12-27 — Munin Disc 3 conventional control under 02ac0c8
+
+- Operator confirmed an early swap before image preparation, Disc 2 stored separately, fresh Memorex 52× CD-R loaded as Disc 3, stable power and no prior attempt. No second swap. Gangleri GU90N A1C3 idle at /dev/sr0. Used temporary checksum-verified Ubuntu packages for xorriso 1.5.6 with libburn 1.5.6. Survey passed (profile 9, blank, nonerasable, undamaged, valid NWA 0, 359,844 free).
+- Built and rechecked MARSCOM_D3, 17,152,000 bytes (8,375 sectors), SHA-256 `f67a05675bf28c07f1f662b82d4caa14f8679f0d492d3ab913843bee7c01680a`. Ran the specified xorriso SAO Mode 1 data command once with normal finalization requested, speed 10×. Actual speed unreported. Block ran 13:06:41.773–13:07:24.189 UTC (42.416 s). Recorder status 5, block status 1. After the 37-second update libburn reported
+
+```text
+libburn : FATAL : SCSI error on write(-150,16): [3 73 03] Medium error. Power calibration area error.
+libburn : FATAL : CDB= WRITE(10) : 2a 00 ff ff ff 6a 00 00 10 00  : dxfer_len= 32768
+```
+
+- No successful recording or closure confirmed. Stopped without retry, separate close, eject, reload, TOC, readback, readback hash or byte comparison. Disc 3 remains loaded. Five blanks reserved. Full logs, status, timestamps and ISO in Gangleri `/var/tmp/mars-disc3.ZzVqLgkL/`, mirrored on Munin in `/var/tmp/munin-d3.dWVwgt6M`. No matching kernel diagnostics during the attempt.
+- The conventional control reproduced Disc 2's calibration error without packet writing. Cloud should isolate writer versus media lot one variable at a time before further packet work. Neither cause is established.
