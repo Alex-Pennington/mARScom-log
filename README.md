@@ -1,5 +1,7 @@
 # mARScom-log
 
+See the [five-path recovery roadmap](ROADMAP.md) for the station workload, daily checkpoints and annual archive plan. The instructions below describe the existing prototype.
+
 Linux prototype for adaptive optical checkpoints. The local journal keeps each 80-column line. A separate worker saves contiguous groups of records whenever a recovery threshold is reached. **N defaults to 50 critical messages.** The Memorex CD-R 52× is the reference medium for the cloud simulations.
 
 The printer and its independent last-will device operate outside this program. Neither needs the optical worker to respond. The worker emits a verified position for reconciliation. It never prints a last will, commands the device or assumes the computer can flush during a catastrophic failure.

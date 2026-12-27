@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Operator. Cloud reviewed M-DISC DVD support. GU90N A1C3 remains unconfirmed. No hardware actions pending.**
+**Next milestone — Cloud. Define journal events and a reproducible daily recovery simulation. Hardware purchases and physical tests are deferred.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -379,3 +379,7 @@ PY
 ```
 
 The path above is Gangleri's saved copy. A mirror can be read by substituting its local file path. Profile 0x11 means DVD-R sequential and 0x1b means DVD+R. Neither establishes M-DISC support. Do not rerun the burn to regenerate a log. Qualification still requires explicit writer support, available 4.7 GB media and successful cross-drive recovery. No disc operations or purchases authorized.
+
+### 2026-12-27 — Five-path recovery roadmap
+
+[ROADMAP.md](ROADMAP.md) defines the printer and independent last will, fiber-connected FRAM recorder, Linux journal, daily optical checkpoint and annual finalized archive. The station baseline is 50 messages including acknowledgements plus 24 hourly summaries per day. Retain the older workload for stress testing. The prototype policy is unchanged. No hardware activity is pending.
