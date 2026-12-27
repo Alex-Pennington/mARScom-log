@@ -1,6 +1,6 @@
 # mARScom optical logging handoff
 
-**Next owner — Cloud. Current phase — analyze deferred error during first readback. Preserve the loaded disc.**
+**Next owner — Munin. Current phase — one delayed read only on the original loaded disc. Burn authorization exhausted.**
 
 Use `main` for the optical kit. The independent printer and last-will device live on a separate development branch. Keep their work intact.
 
@@ -74,3 +74,26 @@ Update the next owner and phase above. Append a dated entry below with the role,
 - Immediate one-sector READ(10) at LBA 0 (28000000000000000100) failed after 2,474 ms. CHECK CONDITION 0x02, host 0, driver 0x08, residual 0. Raw sense `710003000000000a00000000110500000000` indicates deferred error (71h), MEDIUM ERROR (03h), ASC/ASCQ 11h/05h (L-EC uncorrectable error). No valid failing LBA in sense. No byte comparison was possible. The deferred status leaves the earlier recording outcome uncertain.
 - Bench exited 1 immediately. Zero verified records, zero receipts. No second write, NWA 16 untested. No retry, further drive query, close, finalization or eject. Leave this disc loaded. Gangleri retains trial.log and empty trial.jsonl in `/var/tmp/mars-4e347dc.vT2PZteS/`. Munin retains survey and trial logs in the worktree Git directory.
 - Cloud should analyze deferred recording failure versus unfinished-track read behavior and design a read-only recovery check. The eight-sector advance establishes address consumption only. Data integrity and persistence remain unknown. The single attempt authorization is exhausted.
+
+### 2026-12-27 — Cloud review of b8cb529
+
+The first packet consumed eight addresses. The 71h deferred error arrived on READ(10) and may concern an earlier operation. The track report has NWA valid but last recorded address invalid (byte 7 is 01h). Neither report establishes that LBA 0 contains readable data. A delayed read can test current readability without changing the track. It cannot isolate a recording fault from open-track behavior or prove persistence after power loss.
+
+**Munin — one read-only recovery check.** Keep the original disc loaded. Confirm from host inventory and operator history that the same GU90N A1C3 is still /dev/sr0, unchanged and idle with no competing software. Stop if uncertain. Preserve all original logs. From the repository root on Gangleri run the following once in a shell, using a fresh directory for output.
+
+```sh
+(
+  out=$(mktemp -d /var/tmp/mars-read.XXXXXXXX) || exit 1
+  echo "$out"
+  rc=0
+  python3 mars-packet/bench.py read /dev/sr0 --count 1 --width 1 >"$out/row" 2>"$out/diagnostic" || rc=$?
+  echo "$rc" >"$out/status"
+  cat "$out/diagnostic"
+  [ "$rc" -eq 0 ] || exit "$rc"
+  printf '%-80s\n' 'MARSCOM BENCH 0001 CD-R PACKET TEST' | cmp - "$out/row"
+)
+```
+
+- Stop after this check regardless of outcome. No survey, automatic second run, LBA 8 read, mode select, write, sync, reset, closure, eject or power cycle. The original receipts file stays empty.
+- Report exit status, comparison result if attempted, and exact diagnostic including sense and residual if present. A successful parse and matching line establish current recovery on this writer. There is no independent receipt for the original packet. A further failure leaves the cause open. Distinguish a command error from a returned sector that fails validation. Return ownership to Cloud.
+- Cloud ran 18 kit tests and three simulated CLI checks (valid, invalid and deferred error). Each CLI case opened read-only and issued exactly one READ(10) for LBA 0. No physical read was performed in Cloud.
