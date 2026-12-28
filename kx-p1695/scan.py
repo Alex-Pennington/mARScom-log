@@ -71,14 +71,26 @@ def read_tile(tile):
     return None
 
 
+# Each rectified module spans six pixels. Search up to half a module per
+# axis, nearest first, excluding the center already tried by read_grid.
+OFFSETS = sorted(((dx, dy) for dx in range(-3, 4) for dy in range(-3, 4) if dx or dy),
+                 key=lambda pair: pair[0]**2 + pair[1]**2)
+
+
+def sample(gray, matrix, cell, dx=0, dy=0):
+    x, y, size = cell
+    unit = size / 324
+    tile_map = matrix @ np.array([[unit, 0, x + (dx + .5)*unit],
+                                  [0, unit, y + (dy + .5)*unit], [0, 0, 1]])
+    tile = cv2.warpPerspective(gray, tile_map, (324, 324),
+                               flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    return read_tile(np.pad(tile, 12, constant_values=255))
+
+
 def read_grid(gray, density, matrix):
     key, blocks = None, {}
-    for pos, (x, y, size) in enumerate(layout(density)):
-        unit = size / 324
-        tile_map = matrix @ np.array([[unit, 0, x+unit/2], [0, unit, y+unit/2], [0, 0, 1]])
-        tile = cv2.warpPerspective(gray, tile_map, (324, 324),
-                                   flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
-        record = read_tile(np.pad(tile, 12, constant_values=255))
+    for pos, cell in enumerate(layout(density)):
+        record = sample(gray, matrix, cell)
         if record is None:
             continue
         meta, index, block = record
@@ -97,6 +109,7 @@ def read_page(gray, density, report=None):
     try:
         matrix = transform(gray)
     except ValueError as exc:
+        matrix = None
         report["registration_error"] = str(exc)
         key, blocks = None, {}
     else:
@@ -124,8 +137,25 @@ def read_page(gray, density, report=None):
             blocks[index] = block
         if len(blocks) == count(density):
             break
+    if matrix is not None and len(blocks) < count(density):
+        report["method"] += "+adaptive"
+        report["adjustments"] = []
+        for pos, cell in enumerate(layout(density)):
+            if pos in blocks:
+                continue
+            for dx, dy in OFFSETS:
+                record = sample(gray, matrix, cell, dx, dy)
+                if record is None:
+                    continue
+                meta, index, block = record
+                if meta[0] != density or (key is not None and key != meta) or index != pos:
+                    raise ValueError("mixed page or wrong position during adaptive sampling")
+                key = meta
+                blocks[pos] = block
+                report["adjustments"].append(dict(index=pos, dx=dx, dy=dy))
+                break
     if not blocks:
-        raise ValueError("no valid symbols after automatic detection")
+        raise ValueError("no valid symbols after detection")
     return key, blocks
 
 

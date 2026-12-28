@@ -49,9 +49,9 @@ The first pass requires every symbol, including the two parity symbols, to decod
 
 ### Automatic recovery when marks are clipped
 
-The scanner tries the registered grid first. If registration fails or any tile is unreadable, it searches the whole scan for Data Matrix symbols, first with a white border in memory and then, if needed, without it. The input stays unchanged. It uses CRC-checked headers to place blocks by index. Mixed page identities, wrong densities and conflicting blocks fail recovery. Both detection paths use the same parity and stream integrity checks.
+The scanner tries the registered grid first. If registration fails or any tile is unreadable, it searches the whole scan for Data Matrix symbols, first with a white border in memory and then, if needed, without it. The input stays unchanged. It uses CRC-checked headers to place blocks by index. Mixed page identities, wrong densities and conflicting blocks fail recovery. If a registered grid still has gaps, adaptive sampling retries only the missing positions in the original pixels. It tests up to 48 offsets nearest first, spanning half a module in each direction. A retry must pass the symbol CRC and match the page identity, density and expected position. Without a usable registration transform only automatic detection is available. All paths use the same parity and stream integrity checks.
 
-The JSON field `method` identifies `grid`, `automatic` or `grid+automatic`. For fallback attempts, `grid_decoded` counts symbols read before automatic detection, and `registration_error` records a failed registration. The flag `--no-parity` still permits automatic detection and requires every symbol.
+The JSON field `method` identifies the stages attempted in order, e.g. `grid+automatic+adaptive`. Each successful adaptive retry adds an entry to `adjustments` with its zero-based index and horizontal and vertical offsets (`dx`, `dy`) in sixths of a module, positive right and down. For fallback attempts, `grid_decoded` counts symbols read before automatic detection, and `registration_error` records a failed registration. The flag `--no-parity` still permits automatic detection and requires every symbol.
 
 Replay Munin's first placement with the original physical scans from this directory:
 
@@ -62,6 +62,21 @@ cmp first-placement.txt brother/results/recovered.txt
 ```
 
 The initial 300 dpi scan of page 1 had clipped marks. On this fixture automatic detection recovered all 30 positions, including both parity symbols. Pages 2 and 3 used the regular grid. The original [Brother report](brother/results/REPORT.md) documents the earlier scanner version.
+
+### Replay the Brother 72 modules/in trial
+
+The [original report](brother/results-72mpi/REPORT.md) predates adaptive sampling. On those same three sheets, the updated reader decoded 390/390 symbols at both scan resolutions with page parity disabled. At 300 dpi adaptive sampling recovered four previously missed positions across the three sheets. At 600 dpi it recovered three. Each output matched the 21,216-byte reference. These scans informed the offset search, so validate on fresh sheets before drawing conclusions about reliability.
+
+```sh
+out=$(mktemp -d)
+for dpi in 300dpi 600dpi; do
+    base=brother/results-72mpi
+    python scan.py 72 "$out/$dpi.txt" "$base/scans/$dpi"/page-*.png --no-parity &&
+        cmp "$out/$dpi.txt" "$base/recovered/$dpi/parity.txt" || exit 1
+done
+```
+
+### Acceptance criteria
 
 For each density and normal scan mode require **at least 99% independent symbol recovery**, **100% complete jobs after parity** and **zero incorrect outputs**. Round the required direct count up (36/36, 90/90 and 387/390). Require full recovery with one and two deliberately lost symbols separately. Track rescans, seconds per sheet, original bytes per sheet and print/scan/decode times. Repeat a passing setting with worn ribbons and longer jobs before operational use.
 
