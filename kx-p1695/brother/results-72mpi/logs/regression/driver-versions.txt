@@ -1,0 +1,6 @@
+cups-daemon	2.4.7-1.2ubuntu7.17
+cups-filters	2.0.0-0ubuntu4.1
+libsane1:amd64	1.2.1-7build4
+printer-driver-brlaser	6-3build2
+sane-airscan	0.99.29-0ubuntu4
+sane-utils	1.2.1-7build4

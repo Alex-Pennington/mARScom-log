@@ -1,0 +1,4 @@
+{"file": "scans/300dpi/page-1.png", "expected": 130, "decoded": 129, "method": "grid+automatic", "grid_decoded": 129, "page": 1, "missing": [129], "seconds": 0.504}
+{"file": "scans/300dpi/page-2.png", "expected": 130, "decoded": 128, "method": "grid+automatic", "grid_decoded": 128, "page": 2, "missing": [119, 129], "seconds": 0.504}
+{"file": "scans/300dpi/page-3.png", "expected": 130, "decoded": 129, "method": "grid+automatic", "grid_decoded": 129, "page": 3, "missing": [129], "seconds": 0.447}
+{"bytes": 21216, "sha256": "25fa8b0d5d65f25abe84f6bf2d14f96aaae7a1f8541f91a32b7911e2984e59cc"}

@@ -1,0 +1,1 @@
+lp -d Brother_HL_L2480DW -n 1 -o media=Letter -o orientation-requested=3 -o sides=one-sided -o print-scaling=none -o fit-to-page=false -o number-up=1 -o print-color-mode=monochrome -o ColorModel=Gray -o print-quality=5 -o cupsPrintQuality=High -o printer-resolution=1200dpi -o TonerSave=Off -o toner-save=false -o job-sheets=none,none pages-7-9.pdf

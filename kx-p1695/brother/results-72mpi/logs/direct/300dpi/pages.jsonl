@@ -1,0 +1,3 @@
+{"file": "scans/300dpi/page-1.png", "expected": 130, "decoded": 129, "method": "grid+automatic", "grid_decoded": 129, "page": 1, "missing": [129], "error": "missing symbols with parity disabled", "seconds": 0.514}
+{"file": "scans/300dpi/page-2.png", "expected": 130, "decoded": 128, "method": "grid+automatic", "grid_decoded": 128, "page": 2, "missing": [119, 129], "error": "missing symbols with parity disabled", "seconds": 0.488}
+{"file": "scans/300dpi/page-3.png", "expected": 130, "decoded": 129, "method": "grid+automatic", "grid_decoded": 129, "page": 3, "missing": [129], "error": "missing symbols with parity disabled", "seconds": 0.457}

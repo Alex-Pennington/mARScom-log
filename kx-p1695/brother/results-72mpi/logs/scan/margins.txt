@@ -1,0 +1,19 @@
+Counts of grayscale pixels below 128 outside grid, margin strips 0.5 to 4 mm from grid. Rows 1-11 combined, then 12,13.
+300dpi page-1.png
+left [0, 0, 0]
+right [0, 158, 78]
+300dpi page-2.png
+left [66, 0, 0]
+right [0, 41, 88]
+300dpi page-3.png
+left [0, 0, 0]
+right [0, 455, 176]
+600dpi page-1.png
+left [0, 0, 0]
+right [0, 658, 433]
+600dpi page-2.png
+left [0, 0, 0]
+right [0, 255, 417]
+600dpi page-3.png
+left [0, 0, 0]
+right [0, 1936, 832]
