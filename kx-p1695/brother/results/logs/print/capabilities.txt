@@ -1,0 +1,10 @@
+        print-quality-supported (1setOf enum) = normal,high,draft
+        printer-resolution-supported (1setOf resolution) = 600dpi,300dpi,1200dpi
+        sides-supported (1setOf keyword) = one-sided,two-sided-long-edge,two-sided-short-edge
+        print-color-mode-supported (1setOf keyword) = monochrome,auto,auto-monochrome
+        print-scaling-supported (1setOf keyword) = auto,auto-fit,fill,fit,none
+        printer-make-and-model (textWithoutLanguage) = Brother HL-L2480DW
+        media-ready (keyword) = na_letter_8.5x11in
+        media-col-ready (collection) = {media-size={x-dimension=21590 y-dimension=27940} media-bottom-margin=423 media-left-margin=423 media-right-margin=423 media-top-margin=423 media-source=main media-auto-dimension=false media-source-properties={media-source-feed-direction=short-edge-first media-source-feed-orientation=3}}
+        urf-supported (1setOf keyword) = W8,CP1,IS4-1,MT1-3-4-5-8,OB10,PQ3-4-5,RS300-600-1200,V1.5,DM1
+        pwg-raster-document-resolution-supported (resolution) = 600dpi

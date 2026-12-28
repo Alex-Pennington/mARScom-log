@@ -1,0 +1,11 @@
+test_all_pairs_small_and_extremes_large (test_kit.TestKit.test_all_pairs_small_and_extremes_large) ... ok
+test_erased_png (test_kit.TestKit.test_erased_png) ... ok
+test_full_month (test_kit.TestKit.test_full_month) ... ok
+test_printer_and_independent_scan (test_kit.TestKit.test_printer_and_independent_scan) ... ok
+test_tampering (test_kit.TestKit.test_tampering) ... ok
+test_traffic (test_kit.TestKit.test_traffic) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 9.947s
+
+OK

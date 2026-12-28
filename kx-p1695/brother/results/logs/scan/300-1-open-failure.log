@@ -1,0 +1,2 @@
+scanimage: open of device airscan:e0:Brother HL-L2480DW failed: Invalid argument
+scan exit 1, 1.636 seconds
