@@ -71,8 +71,7 @@ def read_tile(tile):
     return None
 
 
-def read_page(gray, density):
-    matrix = transform(gray)
+def read_grid(gray, density, matrix):
     key, blocks = None, {}
     for pos, (x, y, size) in enumerate(layout(density)):
         unit = size / 324
@@ -87,8 +86,46 @@ def read_page(gray, density):
             raise ValueError("mixed page or wrong position, check orientation and density")
         key = meta
         blocks[index] = block
+    return key, blocks
+
+
+def read_page(gray, density, report=None):
+    """Prefer the registered grid. Fill any gaps using CRC-checked symbol IDs."""
+    if report is None:
+        report = {}
+    report["method"] = "grid"
+    try:
+        matrix = transform(gray)
+    except ValueError as exc:
+        report["registration_error"] = str(exc)
+        key, blocks = None, {}
+    else:
+        # Do not suppress page, position or density conflicts.
+        key, blocks = read_grid(gray, density, matrix)
+        if len(blocks) == count(density):
+            return key, blocks
+
+    report.update(method="grid+automatic" if blocks else "automatic", grid_decoded=len(blocks))
+    # Give edge symbols a quiet background without altering the source scan.
+    for margin in (40, 0):
+        image = np.pad(gray, margin, constant_values=255) if margin else gray
+        for result in zxingcpp.read_barcodes(image, formats=zxingcpp.DataMatrix):
+            if not result.valid:
+                continue
+            try:
+                meta, index, block = parse(result.bytes)
+            except ValueError:
+                continue  # Unrelated symbols or bad CRCs cannot supply a block.
+            if meta[0] != density or (key is not None and meta != key):
+                raise ValueError("mixed page or incorrect density in automatic detection")
+            if index in blocks and blocks[index] != block:
+                raise ValueError("conflicting blocks for the same symbol index")
+            key = meta
+            blocks[index] = block
+        if len(blocks) == count(density):
+            break
     if not blocks:
-        raise ValueError("no valid symbols")
+        raise ValueError("no valid symbols after automatic detection")
     return key, blocks
 
 
@@ -103,7 +140,7 @@ def recover(paths, density, no_parity=False):
                 if getattr(source, "n_frames", 1) != 1:
                     raise ValueError("export each sheet as a separate image")
                 gray = np.asarray(ImageOps.exif_transpose(source).convert("L"))
-            key, blocks = read_page(gray, density)
+            key, blocks = read_page(gray, density, report)
             missing = sorted(set(range(count(density))) - blocks.keys())
             report.update(page=key[2], decoded=len(blocks), missing=missing)
             if key in pages:

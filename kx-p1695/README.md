@@ -45,7 +45,23 @@ python scan.py 36 recovered.txt ../../screen/36/*.png > corrected.jsonl
 sha256sum recovered.txt
 ```
 
-The first pass requires every symbol, including the two parity symbols, to decode independently. Native ECC200 correction is always active. The second allows two erased positions per sheet. The JSON lines record expected and decoded symbols, missing indices, errors and elapsed decode time. An unreadable page has zero usable symbols. Exit status zero means the reconstructed stream passed verification. Compare its digest with the printed value and the independently retained manifest. Record failures too. Output is opened exclusively only after verification. For multiple attempts use fresh filenames. The scanner expects an upright portrait sheet with a visible square in each corner. Rotate upside-down inputs before decoding.
+The first pass requires every symbol, including the two parity symbols, to decode independently. Native ECC200 correction is always active. The second allows two erased positions per sheet. The JSON lines record expected and decoded symbols, missing indices, errors and elapsed decode time. An unreadable page has zero usable symbols. Exit status zero means the reconstructed stream passed verification. Compare its digest with the printed value and the independently retained manifest. Record failures too. Output is opened exclusively only after verification. For multiple attempts use fresh filenames. Use upright portrait scans and preserve all four marks whenever possible.
+
+### Automatic recovery when marks are clipped
+
+The scanner tries the registered grid first. If registration fails or any tile is unreadable, it searches the whole scan for Data Matrix symbols, first with a white border in memory and then, if needed, without it. The input stays unchanged. It uses CRC-checked headers to place blocks by index. Mixed page identities, wrong densities and conflicting blocks fail recovery. Both detection paths use the same parity and stream integrity checks.
+
+The JSON field `method` identifies `grid`, `automatic` or `grid+automatic`. For fallback attempts, `grid_decoded` counts symbols read before automatic detection, and `registration_error` records a failed registration. The flag `--no-parity` still permits automatic detection and requires every symbol.
+
+Replay Munin's first placement with the original physical scans from this directory:
+
+```sh
+d=brother/results/scans/300dpi
+python scan.py 36 first-placement.txt --no-parity "$d/first-placement/page-1.png" "$d/page-2.png" "$d/page-3.png"
+cmp first-placement.txt brother/results/recovered.txt
+```
+
+The initial 300 dpi scan of page 1 had clipped marks. On this fixture automatic detection recovered all 30 positions, including both parity symbols. Pages 2 and 3 used the regular grid. The original [Brother report](brother/results/REPORT.md) documents the earlier scanner version.
 
 For each density and normal scan mode require **at least 99% independent symbol recovery**, **100% complete jobs after parity** and **zero incorrect outputs**. Round the required direct count up (36/36, 90/90 and 387/390). Require full recovery with one and two deliberately lost symbols separately. Track rescans, seconds per sheet, original bytes per sheet and print/scan/decode times. Repeat a passing setting with worn ribbons and longer jobs before operational use.
 

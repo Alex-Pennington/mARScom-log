@@ -19,7 +19,7 @@ lpstat -p -d
 scanimage -L
 ```
 
-Use Python 3.12 if available. Stop before printing if the six tests fail. Identify the actual Brother queue and scanner. Inspect supported options with `lpoptions -p "$queue" -l` and `scanimage -d "$device" --help` after setting the two variables. If ambiguous, ask the operator which device to use.
+Use Python 3.12 if available. Stop before printing if any regression test fails. Identify the actual Brother queue and scanner. Inspect supported options with `lpoptions -p "$queue" -l` and `scanimage -d "$device" --help` after setting the two variables. If ambiguous, ask the operator which device to use.
 
 ## Print and scan
 
