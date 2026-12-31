@@ -86,3 +86,41 @@ For each density and normal scan mode require **at least 99% independent symbol 
 - Each sheet holds 12, 30 or 130 ECC200 symbols. Data blocks have 186 bytes. Two extra blocks are Reed-Solomon parity over each byte column using reedsolo's default GF(256) field. A missing sheet cannot be reconstructed.
 - Each 202-byte Base 256 segment contains a 12-byte big-endian header (`K1`, one-byte density and index, first four digest bytes, two-byte page and total), CRC32 of header plus block, then the block. CRC failures become erasures. Neither CRC nor SHA provides authentication. Each 52 × 52 symbol includes two interleaved ECC200 blocks with 102 data and 42 check codewords each. Add one white module on every edge.
 - The 9-pin printer uses its upper eight pins with ESC * mode 7. Each band has 1,152 columns, MSB at the top, and feeds 8/72 inch between bands. The job sets 11-inch forms and unidirectional mode. Every sheet ends with CR and FF. See Panasonic's [graphics commands](https://www.manua.ls/panasonic/kx-p1695/manual?p=109), [line spacing](https://www.manua.ls/panasonic/kx-p1695/manual?p=111), [form length](https://www.manua.ls/panasonic/kx-p1695/manual?p=115) and [direction and carriage return](https://www.manua.ls/panasonic/kx-p1695/manual?p=124).
+
+### Panasonic 24 MPI replay
+
+After grid, automatic and adaptive sampling, the 24 MPI reader retries
+unread cells with [impact.py](impact.py). If registration failed, it can
+estimate the centers of partially clipped bottom squares from their width
+and visible top edge. The JSON report records this as
+`estimated_bottom_marks` and lists the recovered positions in `impact_indices`.
+
+The sampler averages pin streaks and tracks vertical drift separately for
+each symbol. It selects an ordered path through the module rows using
+contrast, agreement with the ECC200 borders and a penalty for feed jumps.
+It redraws only the fixed edges of the four regions. All 2,304 interior
+bits come from scan measurements. ZXing and the existing CRC, header,
+position, page parity and stream checks still apply. No reference data
+enters the decoder.
+
+From this directory, verify Thirdi's original files and run the regression:
+
+```sh
+(cd panasonic/results-24mpi && sha256sum --quiet -c SHA256SUMS)
+python -m unittest -v test_impact
+```
+
+All three [600 dpi attempts](panasonic/results-24mpi/REPORT.md) improved
+from 0/12 to **12/12 without page parity**. The test compares each decoded
+block with the generated reference after reading the physical scan.
+These are three copies of page 1 used during development. Supplying them
+together to scan.py correctly fails as duplicate pages. A fresh three-page
+physical trial at 24 MPI is still required.
+
+Additional cloud checks on those scans:
+
+- Pairing each physical first page separately with generated previews of
+  pages 2 and 3 recovered the expected 21,216 bytes and SHA-256 without
+  page parity. This checks integration only.
+- Masking positions 0, then 0–1, then 0–2 on copies of attempt 3 recovered
+  the exact page with one or two erasures and rejected three.

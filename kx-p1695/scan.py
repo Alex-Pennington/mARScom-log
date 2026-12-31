@@ -11,10 +11,11 @@ from PIL import Image, ImageOps
 import zxingcpp
 
 from codec import GRIDS, count, parse, recover_page, unpack
+from impact import read_impact
 from printer import MARKS, layout
 
 
-def transform(gray):
+def transform(gray, allow_clipped=False):
     """Locate four isolated square marks on a portrait page, allowing margins."""
     height, width = gray.shape
     if height <= width:
@@ -35,12 +36,17 @@ def transform(gray):
         candidates = []
         for contour in contours:
             x, y, a, b = cv2.boundingRect(contour)
-            if not (w*.010 < a < w*.035 and .65 < a/b < 1.55):
+            # A scan can clip the lower edge of a square at the perforation.
+            clipped = (allow_clipped and bottom and h - (y0+y+b) < .01*h
+                       and .015*w < a < .027*w and .35*a <= b < .8*a)
+            if not clipped and not (w*.010 < a < w*.035 and .65 < a/b < 1.55):
                 continue
             if cv2.contourArea(contour) < .65*a*b:
                 continue
             m = cv2.moments(contour)
             u, v = x0 + m["m10"]/m["m00"], y0 + m["m01"]/m["m00"]
+            if clipped:
+                v = y0 + y + (a-1)/2
             candidates.append(((u-w*right)**2+(v-h*bottom)**2, (u+.5)*width/w-.5,
                                (v+.5)*height/h-.5))
         if not candidates:
@@ -154,6 +160,28 @@ def read_page(gray, density, report=None):
                 blocks[pos] = block
                 report["adjustments"].append(dict(index=pos, dx=dx, dy=dy))
                 break
+    if density == 24 and len(blocks) < count(density):
+        if matrix is None:
+            try:
+                matrix = transform(gray, allow_clipped=True)
+                report["estimated_bottom_marks"] = True
+            except ValueError:
+                pass
+        if matrix is not None:
+            report["method"] += "+impact"
+            report["impact_indices"] = []
+            for pos, cell in enumerate(layout(density)):
+                if pos in blocks:
+                    continue
+                record = read_impact(gray, matrix, cell)
+                if record is None:
+                    continue
+                meta, index, block = record
+                if meta[0] != density or (key is not None and key != meta) or index != pos:
+                    raise ValueError("mixed page or wrong position during impact sampling")
+                key = meta
+                blocks[pos] = block
+                report["impact_indices"].append(pos)
     if not blocks:
         raise ValueError("no valid symbols after detection")
     return key, blocks
