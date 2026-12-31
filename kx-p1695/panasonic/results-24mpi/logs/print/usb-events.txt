@@ -1,0 +1,67 @@
+Dec 31 09:29:06.705530 thridi kernel: usb 1-5.1: new full-speed USB device number 69 using xhci_hcd
+Dec 31 10:12:06.000477 thridi kernel: usb 1-5.1: USB disconnect, device number 69
+Dec 31 10:12:08.738532 thridi kernel: usb 1-5.1: new full-speed USB device number 70 using xhci_hcd
+Dec 31 10:12:10.608615 thridi kernel: usb 1-5.1: USB disconnect, device number 70
+Dec 31 10:12:13.346491 thridi kernel: usb 1-5.1: new full-speed USB device number 71 using xhci_hcd
+Dec 31 10:12:15.472621 thridi kernel: usb 1-5.1: USB disconnect, device number 71
+Dec 31 10:12:18.213538 thridi kernel: usb 1-5.1: new full-speed USB device number 72 using xhci_hcd
+Dec 31 10:12:20.080503 thridi kernel: usb 1-5.1: USB disconnect, device number 72
+Dec 31 10:12:23.075599 thridi kernel: usb 1-5.1: new full-speed USB device number 73 using xhci_hcd
+Dec 31 10:12:24.944557 thridi kernel: usb 1-5.1: USB disconnect, device number 73
+Dec 31 10:12:27.687557 thridi kernel: usb 1-5.1: new full-speed USB device number 74 using xhci_hcd
+Dec 31 10:12:29.808724 thridi kernel: usb 1-5.1: USB disconnect, device number 74
+Dec 31 10:12:32.547491 thridi kernel: usb 1-5.1: new full-speed USB device number 75 using xhci_hcd
+Dec 31 10:12:34.672751 thridi kernel: usb 1-5.1: USB disconnect, device number 75
+Dec 31 10:12:37.411490 thridi kernel: usb 1-5.1: new full-speed USB device number 76 using xhci_hcd
+Dec 31 10:12:40.560530 thridi kernel: usb 1-5.1: USB disconnect, device number 76
+Dec 31 10:12:43.298488 thridi kernel: usb 1-5.1: new full-speed USB device number 77 using xhci_hcd
+Dec 31 10:12:45.168505 thridi kernel: usb 1-5.1: USB disconnect, device number 77
+Dec 31 10:12:48.162534 thridi kernel: usb 1-5.1: new full-speed USB device number 78 using xhci_hcd
+Dec 31 10:12:50.032509 thridi kernel: usb 1-5.1: USB disconnect, device number 78
+Dec 31 10:12:52.769514 thridi kernel: usb 1-5.1: new full-speed USB device number 79 using xhci_hcd
+Dec 31 10:12:54.897821 thridi kernel: usb 1-5.1: USB disconnect, device number 79
+Dec 31 10:12:57.635570 thridi kernel: usb 1-5.1: new full-speed USB device number 80 using xhci_hcd
+Dec 31 10:12:59.505602 thridi kernel: usb 1-5.1: USB disconnect, device number 80
+Dec 31 10:13:02.243491 thridi kernel: usb 1-5.1: new full-speed USB device number 81 using xhci_hcd
+Dec 31 10:13:04.368705 thridi kernel: usb 1-5.1: USB disconnect, device number 81
+Dec 31 10:13:07.113512 thridi kernel: usb 1-5.1: new full-speed USB device number 82 using xhci_hcd
+Dec 31 10:13:09.232500 thridi kernel: usb 1-5.1: USB disconnect, device number 82
+Dec 31 10:13:11.971750 thridi kernel: usb 1-5.1: new full-speed USB device number 83 using xhci_hcd
+Dec 31 10:13:13.841641 thridi kernel: usb 1-5.1: USB disconnect, device number 83
+Dec 31 10:13:16.581506 thridi kernel: usb 1-5.1: new full-speed USB device number 84 using xhci_hcd
+Dec 31 10:13:18.705594 thridi kernel: usb 1-5.1: USB disconnect, device number 84
+Dec 31 10:13:21.446525 thridi kernel: usb 1-5.1: new full-speed USB device number 85 using xhci_hcd
+Dec 31 10:13:23.313501 thridi kernel: usb 1-5.1: USB disconnect, device number 85
+Dec 31 10:13:26.307569 thridi kernel: usb 1-5.1: new full-speed USB device number 86 using xhci_hcd
+Dec 31 10:13:28.177475 thridi kernel: usb 1-5.1: USB disconnect, device number 86
+Dec 31 10:13:30.914501 thridi kernel: usb 1-5.1: new full-speed USB device number 87 using xhci_hcd
+Dec 31 10:13:33.042566 thridi kernel: usb 1-5.1: USB disconnect, device number 87
+Dec 31 10:13:35.782515 thridi kernel: usb 1-5.1: new full-speed USB device number 88 using xhci_hcd
+Dec 31 10:13:37.649535 thridi kernel: usb 1-5.1: USB disconnect, device number 88
+Dec 31 10:13:40.386543 thridi kernel: usb 1-5.1: new full-speed USB device number 89 using xhci_hcd
+Dec 31 10:13:42.513531 thridi kernel: usb 1-5.1: USB disconnect, device number 89
+Dec 31 10:13:45.252517 thridi kernel: usb 1-5.1: new full-speed USB device number 90 using xhci_hcd
+Dec 31 10:13:47.377550 thridi kernel: usb 1-5.1: USB disconnect, device number 90
+Dec 31 10:13:50.115500 thridi kernel: usb 1-5.1: new full-speed USB device number 91 using xhci_hcd
+Dec 31 10:13:51.985575 thridi kernel: usb 1-5.1: USB disconnect, device number 91
+Dec 31 10:13:54.722565 thridi kernel: usb 1-5.1: new full-speed USB device number 92 using xhci_hcd
+Dec 31 10:13:56.849583 thridi kernel: usb 1-5.1: USB disconnect, device number 92
+Dec 31 10:13:59.588511 thridi kernel: usb 1-5.1: new full-speed USB device number 93 using xhci_hcd
+Dec 31 10:16:38.898507 thridi kernel: usb 1-5.1: USB disconnect, device number 93
+Dec 31 10:16:41.635567 thridi kernel: usb 1-5.1: new full-speed USB device number 94 using xhci_hcd
+Dec 31 10:16:43.506525 thridi kernel: usb 1-5.1: USB disconnect, device number 94
+Dec 31 10:16:46.243497 thridi kernel: usb 1-5.1: new full-speed USB device number 95 using xhci_hcd
+Dec 31 10:16:48.370563 thridi kernel: usb 1-5.1: USB disconnect, device number 95
+Dec 31 10:16:51.107497 thridi kernel: usb 1-5.1: new full-speed USB device number 96 using xhci_hcd
+Dec 31 10:16:53.234497 thridi kernel: usb 1-5.1: USB disconnect, device number 96
+Dec 31 10:16:55.972571 thridi kernel: usb 1-5.1: new full-speed USB device number 97 using xhci_hcd
+Dec 31 10:16:57.842511 thridi kernel: usb 1-5.1: USB disconnect, device number 97
+Dec 31 10:17:00.580553 thridi kernel: usb 1-5.1: new full-speed USB device number 98 using xhci_hcd
+Dec 31 10:17:02.707512 thridi kernel: usb 1-5.1: USB disconnect, device number 98
+Dec 31 10:17:05.447535 thridi kernel: usb 1-5.1: new full-speed USB device number 99 using xhci_hcd
+Dec 31 10:17:07.314500 thridi kernel: usb 1-5.1: USB disconnect, device number 99
+Dec 31 10:17:10.308535 thridi kernel: usb 1-5.1: new full-speed USB device number 100 using xhci_hcd
+Dec 31 10:17:12.178609 thridi kernel: usb 1-5.1: USB disconnect, device number 100
+Dec 31 10:17:14.920518 thridi kernel: usb 1-5.1: new full-speed USB device number 101 using xhci_hcd
+Dec 31 10:17:17.042538 thridi kernel: usb 1-5.1: USB disconnect, device number 101
+Dec 31 10:17:26.691913 thridi kernel: usb 1-5.1: new full-speed USB device number 102 using xhci_hcd

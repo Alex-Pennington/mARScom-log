@@ -1,0 +1,18 @@
+test_adaptive_only_retries_unread_positions (test_fallback.TestFallback.test_adaptive_only_retries_unread_positions) ... ok
+test_adaptive_rejects_wrong_position_and_page (test_fallback.TestFallback.test_adaptive_rejects_wrong_position_and_page) ... ok
+test_munin_72mpi_without_page_parity (test_fallback.TestFallback.test_munin_72mpi_without_page_parity) ... ok
+test_original_munin_scan (test_fallback.TestFallback.test_original_munin_scan) ... ok
+test_partial_grid_and_invalid_symbols (test_fallback.TestFallback.test_partial_grid_and_invalid_symbols) ... ok
+test_reject_conflicting_index (test_fallback.TestFallback.test_reject_conflicting_index) ... ok
+test_reject_inconsistent_symbols (test_fallback.TestFallback.test_reject_inconsistent_symbols) ... ok
+test_all_pairs_small_and_extremes_large (test_kit.TestKit.test_all_pairs_small_and_extremes_large) ... ok
+test_erased_png (test_kit.TestKit.test_erased_png) ... ok
+test_full_month (test_kit.TestKit.test_full_month) ... ok
+test_printer_and_independent_scan (test_kit.TestKit.test_printer_and_independent_scan) ... ok
+test_tampering (test_kit.TestKit.test_tampering) ... ok
+test_traffic (test_kit.TestKit.test_traffic) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 28.037s
+
+OK

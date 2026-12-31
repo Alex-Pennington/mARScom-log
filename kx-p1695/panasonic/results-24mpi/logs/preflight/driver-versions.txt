@@ -1,0 +1,3 @@
+libsane1 1.2.1-7build4
+sane-airscan 0.99.29-0ubuntu4
+sane-utils 1.2.1-7build4

@@ -1,0 +1,15 @@
+Thu Dec 31 10:33:47 AM EST 2026
+Dec 31 10:17:17 thridi kernel: usb 1-5.1: USB disconnect, device number 101
+Dec 31 10:17:26 thridi kernel: usb 1-5.1: new full-speed USB device number 102 using xhci_hcd
+link up 984s
+status before 0x18
+start 10:33:50
+10:33:51 16384
+10:34:01 32768
+10:34:16 49152
+10:34:30 65536
+10:34:45 81920
+10:35:00 98304
+sent 110117/110117 bytes in 82.10 s; status after 0x18
+exit 0
+Thu Dec 31 10:35:12 AM EST 2026

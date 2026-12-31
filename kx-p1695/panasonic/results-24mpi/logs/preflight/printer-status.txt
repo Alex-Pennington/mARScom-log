@@ -1,0 +1,20 @@
+status 0x00 selected=False paper_out=False no_error=False
+device id: (empty)
+status 0x00 selected=False paper_out=False no_error=False
+device id: (empty)
+Traceback (most recent call last):
+  File "lpstatus.py", line 3, in <module>
+    fd = os.open("/dev/usb/lp7", os.O_RDWR | os.O_NONBLOCK)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/dev/usb/lp7'
+Traceback (most recent call last):
+  File "lpstatus.py", line 3, in <module>
+    fd = os.open("/dev/usb/lp7", os.O_RDWR | os.O_NONBLOCK)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/dev/usb/lp7'
+Thu Dec 31 10:17:51 AM EST 2026
+status 0x18 selected=True paper_out=False no_error=True
+device id: (empty)
+Thu Dec 31 10:18:36 AM EST 2026
+Dec 31 10:17:17 thridi kernel: usb 1-5.1: USB disconnect, device number 101
+Dec 31 10:17:26 thridi kernel: usb 1-5.1: new full-speed USB device number 102 using xhci_hcd

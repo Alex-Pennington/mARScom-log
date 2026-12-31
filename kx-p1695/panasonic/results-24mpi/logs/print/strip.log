@@ -1,0 +1,15 @@
+Thu Dec 31 10:16:11 AM EST 2026
+Dec 31 10:13:59 thridi kernel: usb 1-5.1: new full-speed USB device number 93 using xhci_hcd
+link up 136s
+status before 0x00
+NOT SENT: printer does not report ready
+exit 2
+no USB events during send
+Thu Dec 31 10:19:23 AM EST 2026
+link up 118s
+status before 0x18
+start 10:19:24
+sent 5807/5807 bytes in 0.32 s; status after 0x18
+exit 0
+Thu Dec 31 10:19:39 AM EST 2026
+no USB events

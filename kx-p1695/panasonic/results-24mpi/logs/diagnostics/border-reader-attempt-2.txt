@@ -1,0 +1,4 @@
+global  read 3/12  wrong modules of 2916 per symbol: [1433, 1430, 1411, 1399, 32, 6, 129, 1318, 1334, 1346, 1394, 32]
+local   read 3/12  wrong modules of 2916 per symbol: [1431, 1419, 1425, 1402, 83, 64, 190, 1283, 1312, 1342, 1407, 71]
+track   read 0/12  wrong modules of 2916 per symbol: [1343, 1191, 392, 1376, 431, 419, 261, 443, 459, 1147, 1297, 1236]
+offset search: read 9/12 missing [0, 3, 10] wrong modules [None, 92, 38, None, 32, 6, 112, 124, 124, 15, None, 32]
