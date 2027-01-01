@@ -1,0 +1,30 @@
+mARScom   MEMBER STA12   SYNTHETIC REVIEW   80 COLUMNS   UTC
+
+Same message, two choices for the operator. Count M1201 only once.
+
+A   One line
+00004 2026-12-31 01:43:05Z RX       STA03 M1201 ROUTINE
+
+B   Full text
+00004 2026-12-31 01:43:05Z RX       STA03 M1201 ROUTINE
+      M1201  The footbridge at Mill Creek is closed for repairs.
+      M1201  Use the east gate until 16:00 UTC. Please confirm receipt.
+
+Reading the member day
+  M1202 has a LINK ACK from the next hop and a separate transport QSL.
+  M1204 has a LINK ACK only. No QSL was seen by the time shown.
+  Neither event proves the recipient read the message.
+  Count 23 received messages, 9 sent messages and 18 QSLs (10 sent, 8 in).
+  Link events and queue transitions do not add messages. The 24 hourly
+  summaries are separate. Outgoing QSLs show QUEUE and SENT only.
+
+Fault examples on a different day, excluded from the daily totals
+2027-01-01 06:10:00Z RESTART             Printer logger resumed
+2027-01-01 06:10:01Z POSSIBLE DUPLICATE  Event 810 replayed, output uncertain
+2027-01-01 07:15:00Z GAP                 Events 811-818 unavailable, next 819
+2027-01-01 07:15:01Z FAILED     STA17 M1301  Retry limit reached
+2027-01-01 07:17:00Z EXPIRED    STA08 M1302  Deadline passed in queue
+
+Send one line, then the next. Never wait for a page to fill.
+"Accepted" means the output device took the data. It never means "printed".
+After a restart, set the top of the form by hand before resuming output.
