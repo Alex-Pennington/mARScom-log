@@ -39,3 +39,17 @@ proves printing. Set top of form by hand after a real printer restart.
 
 This is a synthetic exercise only. Station replay semantics await
 [mARScom-contracts #30](https://github.com/Alex-Pennington/mARScom-contracts/issues/30).
+
+## Sample comparison and unreadable records
+
+The day.jsonl fixture contains the 116 synthetic events from the chosen
+member day. The sample_pages test adapter adds the four fixed heading
+lines for byte comparison with samples/mARScom-member-day.txt. Normal
+output streams the events without those headings. HOURLY and STATION
+allow a dash for the absent peer.
+
+A numbered event with invalid fields produces a content-free UNREADABLE
+EVENT line and follows the usual pending/accepted recovery path. Bad JSON,
+invalid encoding and missing, invalid or out-of-order numbers produce an
+input-line diagnostic without advancing the event position. These diagnostics
+may repeat on replay. A later valid number can still reveal a gap.

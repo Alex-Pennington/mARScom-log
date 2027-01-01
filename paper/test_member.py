@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from paper.member import run, simulate
+from paper.member import run, simulate, sample_pages
 
 
 class PaperTest(unittest.TestCase):
@@ -76,6 +76,31 @@ class PaperTest(unittest.TestCase):
                            ("event", "BODY"), ("utc", "yesterday")):
             record = json.loads(self.events[0])
             record[key] = value
-            with self.assertRaises(ValueError):
-                run([json.dumps(record)], self.root / key,
-                    self.fail)
+            out = []
+            run([json.dumps(record), self.events[1]], self.root / key, out.append)
+            self.assertIn(b"UNREADABLE EVENT", out[0])
+            self.assertIn(b"LINK ACK", out[-1])
+            self.assertNotIn(b"PRIVATE", b"".join(out))
+
+    def test_sample_day(self):
+        out = []
+        fixture = Path(__file__).with_name("day.jsonl")
+        with fixture.open("rb") as source:
+            run(source, self.state, sample_pages(out.append))
+        expected = fixture.parents[1] / "samples/mARScom-member-day.txt"
+        self.assertEqual(len(out), 120)
+        self.assertEqual(b"".join(out), expected.read_bytes())
+
+    def test_bad_input_does_not_block_replay(self):
+        bad = '{"number":2,"body":"SECRET"}'
+        source = [self.events[0], bad, b"\xffSECRET", "{SECRET", self.events[2]]
+        out = []
+        run(source, self.state, out.append)
+        self.assertIn(b"UNREADABLE EVENT 00002", out[1])
+        self.assertEqual(len(out), 5)
+        self.assertIn(b"QSL", out[-1])
+        run(source, self.state, out.append)
+        for data in (b"".join(out), self.state.read_bytes()):
+            self.assertNotIn(b"SECRET", data)
+        self.assertEqual(b"".join(out).count(b"UNREADABLE EVENT 00002"), 1)
+        self.assertIn(b"RESTART LAST ACCEPTED 3", out[5])

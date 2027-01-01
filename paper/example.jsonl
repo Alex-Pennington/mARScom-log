@@ -1,0 +1,5 @@
+{"number":1,"utc":"2026-12-31 01:43:05Z","event":"RX","station":"STA03","ref":"M1201","detail":"ROUTINE","body":"PRIVATE TEST TEXT"}
+{"number":2,"utc":"2026-12-31 05:46:55Z","event":"LINK ACK","station":"STA17","ref":"M1202","detail":"NEXT HOP"}
+{"number":3,"utc":"2026-12-31 05:46:59Z","event":"QSL","station":"STA17","ref":"M1202","detail":"TRANSPORT QSL RECEIVED"}
+{"number":6,"utc":"2026-12-31 06:00:00Z","event":"FAILED","station":"STA08","ref":"M1204","detail":"RETRY LIMIT"}
+{"number":7,"utc":"2026-12-31 06:10:00Z","event":"EXPIRED","station":"STA03","ref":"M1206","detail":"DEADLINE"}
