@@ -1,14 +1,11 @@
 mARScom   MEMBER STA12   SYNTHETIC REVIEW   80 COLUMNS   UTC
 
-Same message, two choices for the operator. Count M1201 only once.
-
-A   One line
+A   Chosen layout for member stations
+    One line per event with UTC time, station and message reference.
+    Use a dash when the event has no peer or message reference.
 00004 2026-12-31 01:43:05Z RX       STA03 M1201 ROUTINE
 
-B   Full text
-00004 2026-12-31 01:43:05Z RX       STA03 M1201 ROUTINE
-      M1201  The footbridge at Mill Creek is closed for repairs.
-      M1201  Use the east gate until 16:00 UTC. Please confirm receipt.
+B   Full text (not chosen). Never print message bodies.
 
 Reading the member day
   M1202 has a LINK ACK from the next hop and a separate transport QSL.
