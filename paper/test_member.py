@@ -1,9 +1,10 @@
 import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
-from paper.member import run, simulate, sample_pages
+from paper.member import PrinterOffline, run, simulate, sample_pages
 
 
 class PaperTest(unittest.TestCase):
@@ -40,15 +41,17 @@ class PaperTest(unittest.TestCase):
             yield self.events[0]
             self.paper.rename(self.root / "offline")
             yield self.events[1]
-            self.fail("read past outage")
+            self.assertTrue(self.paper.exists())
+            yield from self.events[2:]
 
-        with self.assertRaises(FileNotFoundError):
-            simulate(source(), self.root)
-        (self.root / "offline").rename(self.paper)
-        simulate(self.events, self.root)
+        def reconnect(seconds):
+            self.assertEqual(seconds, 1)
+            (self.root / "offline").rename(self.paper)
+
+        simulate(source(), self.root, wait=reconnect)
         data = self.paper.read_text()
-        self.assertIn("RESTART LAST ACCEPTED 1", data)
-        self.assertIn("POSSIBLE DUPLICATE EVENT 00002", data)
+        self.assertNotIn("RESTART", data)
+        self.assertNotIn("DUPLICATE", data)
         self.assertEqual(data.count("M1201"), 1)
         self.assertEqual(data.count("LINK ACK"), 1)
         self.assertTrue(data.endswith("DEADLINE\n"))
@@ -89,7 +92,83 @@ class PaperTest(unittest.TestCase):
             run(source, self.state, sample_pages(out.append))
         expected = fixture.parents[1] / "samples/mARScom-member-day.txt"
         self.assertEqual(len(out), 120)
-        self.assertEqual(b"".join(out), expected.read_bytes())
+        self.assertEqual(b"".join(out).replace(b"\r\f", b"\r\n"), expected.read_bytes())
+        self.assert_feeds(out)
+
+    def assert_feeds(self, out):
+        for i, row in enumerate(out, 1):
+            self.assertTrue(row.endswith(b"\r\f" if i % 60 == 0 else b"\r\n"), i)
+
+    def test_cover_and_backlog(self):
+        day = Path(__file__).with_name("day.jsonl").read_bytes().splitlines()
+        expected = Path(__file__).parents[1] / "samples/mARScom-member-day.txt"
+        for stop in (2, 30, 60, 61, 62, 120):
+            with self.subTest(row=stop):
+                out, waits = [], []
+                backlog = day[:max(1, stop-2)]
+
+                def ready():
+                    return len(out) != stop-1 or len(waits) == 3
+
+                def wait(seconds):
+                    self.assertEqual(len(out), stop-1)
+                    waits.append(seconds)
+                    if len(waits) == 1:
+                        backlog.extend(day[len(backlog):])
+
+                run(iter(backlog), self.root / str(stop), sample_pages(out.append),
+                    ready=ready, wait=wait)
+                self.assertEqual(waits, [1, 1, 1])
+                self.assert_feeds(out)
+                self.assertEqual(b"".join(out).replace(b"\r\f", b"\r\n"),
+                                 expected.read_bytes())
+
+    def test_restart_during_offline_wait(self):
+        day = Path(__file__).with_name("day.jsonl").read_bytes().splitlines()
+        for stop in (2, 30, 60, 61, 62):
+            with self.subTest(row=stop):
+                state = self.root / str(stop)
+                out = []
+
+                def reject(data):
+                    if len(out) == stop-1:
+                        raise PrinterOffline
+                    out.append(data)
+
+                def shutdown(seconds):
+                    raise InterruptedError
+
+                with self.assertRaises(InterruptedError):
+                    run(day, state, sample_pages(reject), wait=shutdown)
+                run(day, state, sample_pages(out.append))
+                self.assertIn(b"RESTART", out[stop-1])
+                self.assert_feeds(out)
+                del out[stop-1]
+                expected = Path(__file__).parents[1] / "samples/mARScom-member-day.txt"
+                self.assertEqual(b"".join(out).replace(b"\r\f", b"\r\n"),
+                                 expected.read_bytes())
+
+    def test_plain_restart_and_gap_count_toward_form(self):
+        day = Path(__file__).with_name("day.jsonl").read_bytes().splitlines()
+        out = []
+        run(day[:31], self.state, out.append)
+        run(day[:58] + day[59:], self.state, out.append)
+        self.assertIn(b"RESTART LAST ACCEPTED 31", out[31])
+        self.assertIn(b"GAP EVENTS 59-59", out[59])
+        self.assertTrue(out[60].startswith(b"00060 "))
+        self.assertEqual(len(out), 117)
+        self.assert_feeds(out)
+
+    def test_legacy_state(self):
+        db = sqlite3.connect(self.state)
+        db.execute("CREATE TABLE position(id INTEGER PRIMARY KEY, last INTEGER, pending TEXT)")
+        db.execute("INSERT INTO position VALUES(1,1,NULL)")
+        db.commit()
+        db.close()
+        out = []
+        run(self.events, self.state, out.append)
+        self.assertIn(b"RESTART LAST ACCEPTED 1", out[0])
+        self.assertIn(b"LINK ACK", out[1])
 
     def test_bad_input_does_not_block_replay(self):
         bad = '{"number":2,"body":"SECRET"}'
