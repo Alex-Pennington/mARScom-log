@@ -1,0 +1,116 @@
+{"number": 1, "utc": "2026-12-31 00:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 2, "utc": "2026-12-31 00:17:17Z", "event": "RX", "station": "NET01", "ref": "G501", "detail": "GENADMIN  BROADCAST"}
+{"number": 3, "utc": "2026-12-31 01:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 4, "utc": "2026-12-31 01:43:05Z", "event": "RX", "station": "STA03", "ref": "M1201", "detail": "ROUTINE"}
+{"number": 5, "utc": "2026-12-31 01:43:11Z", "event": "QUEUE", "station": "STA03", "ref": "M1201", "detail": "QSL"}
+{"number": 6, "utc": "2026-12-31 01:43:28Z", "event": "SENT", "station": "STA03", "ref": "M1201", "detail": "QSL"}
+{"number": 7, "utc": "2026-12-31 02:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 8, "utc": "2026-12-31 02:23:18Z", "event": "RX", "station": "NET01", "ref": "G502", "detail": "GENADMIN  BROADCAST"}
+{"number": 9, "utc": "2026-12-31 03:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 10, "utc": "2026-12-31 04:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 11, "utc": "2026-12-31 04:51:19Z", "event": "RX", "station": "NET01", "ref": "G503", "detail": "GENADMIN  BROADCAST"}
+{"number": 12, "utc": "2026-12-31 05:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 13, "utc": "2026-12-31 05:46:07Z", "event": "QUEUE", "station": "STA17", "ref": "M1202", "detail": "ROUTINE"}
+{"number": 14, "utc": "2026-12-31 05:46:13Z", "event": "TRY", "station": "STA17", "ref": "M1202", "detail": "ROUTINE  #1"}
+{"number": 15, "utc": "2026-12-31 05:46:25Z", "event": "SENT", "station": "STA17", "ref": "M1202", "detail": "ROUTINE"}
+{"number": 16, "utc": "2026-12-31 05:46:55Z", "event": "LINK ACK", "station": "STA17", "ref": "M1202", "detail": "NEXT HOP"}
+{"number": 17, "utc": "2026-12-31 05:46:59Z", "event": "QSL", "station": "STA17", "ref": "M1202", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 18, "utc": "2026-12-31 06:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 19, "utc": "2026-12-31 06:18:20Z", "event": "RX", "station": "NET01", "ref": "G504", "detail": "GENADMIN  BROADCAST"}
+{"number": 20, "utc": "2026-12-31 07:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 21, "utc": "2026-12-31 07:24:00Z", "event": "STATION", "station": "-", "ref": "-", "detail": "ON DUTY"}
+{"number": 22, "utc": "2026-12-31 07:29:09Z", "event": "RX", "station": "NET01", "ref": "M1203", "detail": "COMSPOT"}
+{"number": 23, "utc": "2026-12-31 07:29:15Z", "event": "QUEUE", "station": "NET01", "ref": "M1203", "detail": "QSL"}
+{"number": 24, "utc": "2026-12-31 07:29:34Z", "event": "SENT", "station": "NET01", "ref": "M1203", "detail": "QSL"}
+{"number": 25, "utc": "2026-12-31 07:51:21Z", "event": "RX", "station": "NET01", "ref": "G505", "detail": "GENADMIN  BROADCAST"}
+{"number": 26, "utc": "2026-12-31 07:58:11Z", "event": "QUEUE", "station": "STA08", "ref": "M1204", "detail": "ROUTINE"}
+{"number": 27, "utc": "2026-12-31 07:58:19Z", "event": "TRY", "station": "STA08", "ref": "M1204", "detail": "ROUTINE  #1"}
+{"number": 28, "utc": "2026-12-31 07:58:31Z", "event": "SENT", "station": "STA08", "ref": "M1204", "detail": "ROUTINE"}
+{"number": 29, "utc": "2026-12-31 07:59:05Z", "event": "LINK ACK", "station": "STA08", "ref": "M1204", "detail": "NEXT HOP"}
+{"number": 30, "utc": "2026-12-31 08:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 31, "utc": "2026-12-31 08:04:00Z", "event": "STATUS", "station": "STA08", "ref": "M1204", "detail": "NO QSL OBSERVED BY 08:04Z"}
+{"number": 32, "utc": "2026-12-31 08:10:00Z", "event": "STATION", "station": "-", "ref": "-", "detail": "NET CHECK-IN"}
+{"number": 33, "utc": "2026-12-31 08:17:13Z", "event": "RX", "station": "STA21", "ref": "M1205", "detail": "EXERCISE ROUTINE"}
+{"number": 34, "utc": "2026-12-31 08:17:19Z", "event": "QUEUE", "station": "STA21", "ref": "M1205", "detail": "EXERCISE QSL"}
+{"number": 35, "utc": "2026-12-31 08:17:40Z", "event": "SENT", "station": "STA21", "ref": "M1205", "detail": "EXERCISE QSL"}
+{"number": 36, "utc": "2026-12-31 08:33:22Z", "event": "RX", "station": "NET01", "ref": "G506", "detail": "GENADMIN  BROADCAST"}
+{"number": 37, "utc": "2026-12-31 08:41:15Z", "event": "QUEUE", "station": "STA03", "ref": "M1206", "detail": "ROUTINE"}
+{"number": 38, "utc": "2026-12-31 08:41:25Z", "event": "TRY", "station": "STA03", "ref": "M1206", "detail": "ROUTINE  #1"}
+{"number": 39, "utc": "2026-12-31 08:41:37Z", "event": "SENT", "station": "STA03", "ref": "M1206", "detail": "ROUTINE"}
+{"number": 40, "utc": "2026-12-31 08:42:15Z", "event": "LINK ACK", "station": "STA03", "ref": "M1206", "detail": "NEXT HOP"}
+{"number": 41, "utc": "2026-12-31 08:42:59Z", "event": "QSL", "station": "STA03", "ref": "M1206", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 42, "utc": "2026-12-31 09:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 43, "utc": "2026-12-31 09:08:17Z", "event": "RX", "station": "STA17", "ref": "M1207", "detail": "ROUTINE"}
+{"number": 44, "utc": "2026-12-31 09:08:23Z", "event": "QUEUE", "station": "STA17", "ref": "M1207", "detail": "QSL"}
+{"number": 45, "utc": "2026-12-31 09:08:46Z", "event": "SENT", "station": "STA17", "ref": "M1207", "detail": "QSL"}
+{"number": 46, "utc": "2026-12-31 09:15:00Z", "event": "STATION", "station": "-", "ref": "-", "detail": "NET CHECK-OUT"}
+{"number": 47, "utc": "2026-12-31 09:48:19Z", "event": "QUEUE", "station": "NET01", "ref": "M1208", "detail": "COMSPOT"}
+{"number": 48, "utc": "2026-12-31 09:48:31Z", "event": "TRY", "station": "NET01", "ref": "M1208", "detail": "COMSPOT  #1"}
+{"number": 49, "utc": "2026-12-31 09:48:43Z", "event": "SENT", "station": "NET01", "ref": "M1208", "detail": "COMSPOT"}
+{"number": 50, "utc": "2026-12-31 09:49:25Z", "event": "LINK ACK", "station": "NET01", "ref": "M1208", "detail": "NEXT HOP"}
+{"number": 51, "utc": "2026-12-31 09:49:59Z", "event": "QSL", "station": "NET01", "ref": "M1208", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 52, "utc": "2026-12-31 10:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 53, "utc": "2026-12-31 10:16:23Z", "event": "RX", "station": "NET01", "ref": "G507", "detail": "GENADMIN  BROADCAST"}
+{"number": 54, "utc": "2026-12-31 11:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 55, "utc": "2026-12-31 11:06:21Z", "event": "RX", "station": "STA08", "ref": "M1209", "detail": "ROUTINE"}
+{"number": 56, "utc": "2026-12-31 11:06:27Z", "event": "QUEUE", "station": "STA08", "ref": "M1209", "detail": "QSL"}
+{"number": 57, "utc": "2026-12-31 11:06:52Z", "event": "SENT", "station": "STA08", "ref": "M1209", "detail": "QSL"}
+{"number": 58, "utc": "2026-12-31 12:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 59, "utc": "2026-12-31 12:07:24Z", "event": "RX", "station": "NET01", "ref": "G508", "detail": "GENADMIN  BROADCAST"}
+{"number": 60, "utc": "2026-12-31 12:35:23Z", "event": "QUEUE", "station": "STA21", "ref": "M1210", "detail": "EXERCISE ROUTINE"}
+{"number": 61, "utc": "2026-12-31 12:35:37Z", "event": "TRY", "station": "STA21", "ref": "M1210", "detail": "EXERCISE ROUTINE  #1"}
+{"number": 62, "utc": "2026-12-31 12:35:49Z", "event": "SENT", "station": "STA21", "ref": "M1210", "detail": "EXERCISE ROUTINE"}
+{"number": 63, "utc": "2026-12-31 12:36:35Z", "event": "LINK ACK", "station": "STA21", "ref": "M1210", "detail": "NEXT HOP"}
+{"number": 64, "utc": "2026-12-31 12:36:59Z", "event": "QSL", "station": "STA21", "ref": "M1210", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 65, "utc": "2026-12-31 13:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 66, "utc": "2026-12-31 13:18:25Z", "event": "RX", "station": "STA03", "ref": "M1211", "detail": "ROUTINE"}
+{"number": 67, "utc": "2026-12-31 13:18:31Z", "event": "QUEUE", "station": "STA03", "ref": "M1211", "detail": "QSL"}
+{"number": 68, "utc": "2026-12-31 13:18:58Z", "event": "SENT", "station": "STA03", "ref": "M1211", "detail": "QSL"}
+{"number": 69, "utc": "2026-12-31 14:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 70, "utc": "2026-12-31 14:20:27Z", "event": "QUEUE", "station": "STA17", "ref": "M1212", "detail": "ROUTINE"}
+{"number": 71, "utc": "2026-12-31 14:20:43Z", "event": "TRY", "station": "STA17", "ref": "M1212", "detail": "ROUTINE  #1"}
+{"number": 72, "utc": "2026-12-31 14:20:55Z", "event": "SENT", "station": "STA17", "ref": "M1212", "detail": "ROUTINE"}
+{"number": 73, "utc": "2026-12-31 14:21:45Z", "event": "LINK ACK", "station": "STA17", "ref": "M1212", "detail": "NEXT HOP"}
+{"number": 74, "utc": "2026-12-31 14:21:59Z", "event": "QSL", "station": "STA17", "ref": "M1212", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 75, "utc": "2026-12-31 14:56:25Z", "event": "RX", "station": "NET01", "ref": "G509", "detail": "GENADMIN  BROADCAST"}
+{"number": 76, "utc": "2026-12-31 15:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 77, "utc": "2026-12-31 15:42:29Z", "event": "RX", "station": "NET01", "ref": "M1213", "detail": "COMSPOT"}
+{"number": 78, "utc": "2026-12-31 15:42:35Z", "event": "QUEUE", "station": "NET01", "ref": "M1213", "detail": "QSL"}
+{"number": 79, "utc": "2026-12-31 15:43:04Z", "event": "SENT", "station": "NET01", "ref": "M1213", "detail": "QSL"}
+{"number": 80, "utc": "2026-12-31 16:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 81, "utc": "2026-12-31 16:24:31Z", "event": "QUEUE", "station": "STA08", "ref": "M1214", "detail": "ROUTINE"}
+{"number": 82, "utc": "2026-12-31 16:24:49Z", "event": "TRY", "station": "STA08", "ref": "M1214", "detail": "ROUTINE  #1"}
+{"number": 83, "utc": "2026-12-31 16:25:01Z", "event": "SENT", "station": "STA08", "ref": "M1214", "detail": "ROUTINE"}
+{"number": 84, "utc": "2026-12-31 16:25:55Z", "event": "LINK ACK", "station": "STA08", "ref": "M1214", "detail": "NEXT HOP"}
+{"number": 85, "utc": "2026-12-31 16:25:59Z", "event": "QSL", "station": "STA08", "ref": "M1214", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 86, "utc": "2026-12-31 17:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 87, "utc": "2026-12-31 17:22:26Z", "event": "RX", "station": "NET01", "ref": "G510", "detail": "GENADMIN  BROADCAST"}
+{"number": 88, "utc": "2026-12-31 17:54:33Z", "event": "RX", "station": "STA21", "ref": "M1215", "detail": "EXERCISE ROUTINE"}
+{"number": 89, "utc": "2026-12-31 17:54:39Z", "event": "QUEUE", "station": "STA21", "ref": "M1215", "detail": "EXERCISE QSL"}
+{"number": 90, "utc": "2026-12-31 17:55:10Z", "event": "SENT", "station": "STA21", "ref": "M1215", "detail": "EXERCISE QSL"}
+{"number": 91, "utc": "2026-12-31 18:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 92, "utc": "2026-12-31 18:09:35Z", "event": "QUEUE", "station": "STA03", "ref": "M1216", "detail": "ROUTINE"}
+{"number": 93, "utc": "2026-12-31 18:09:55Z", "event": "TRY", "station": "STA03", "ref": "M1216", "detail": "ROUTINE  #1"}
+{"number": 94, "utc": "2026-12-31 18:10:07Z", "event": "SENT", "station": "STA03", "ref": "M1216", "detail": "ROUTINE"}
+{"number": 95, "utc": "2026-12-31 18:11:05Z", "event": "LINK ACK", "station": "STA03", "ref": "M1216", "detail": "NEXT HOP"}
+{"number": 96, "utc": "2026-12-31 18:11:59Z", "event": "QSL", "station": "STA03", "ref": "M1216", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 97, "utc": "2026-12-31 19:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 98, "utc": "2026-12-31 19:16:37Z", "event": "RX", "station": "STA17", "ref": "M1217", "detail": "ROUTINE"}
+{"number": 99, "utc": "2026-12-31 19:16:43Z", "event": "QUEUE", "station": "STA17", "ref": "M1217", "detail": "QSL"}
+{"number": 100, "utc": "2026-12-31 19:17:16Z", "event": "SENT", "station": "STA17", "ref": "M1217", "detail": "QSL"}
+{"number": 101, "utc": "2026-12-31 19:33:27Z", "event": "RX", "station": "NET01", "ref": "G511", "detail": "GENADMIN  BROADCAST"}
+{"number": 102, "utc": "2026-12-31 20:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 103, "utc": "2026-12-31 20:33:39Z", "event": "QUEUE", "station": "NET01", "ref": "M1218", "detail": "COMSPOT"}
+{"number": 104, "utc": "2026-12-31 20:34:01Z", "event": "TRY", "station": "NET01", "ref": "M1218", "detail": "COMSPOT  #1"}
+{"number": 105, "utc": "2026-12-31 20:34:13Z", "event": "SENT", "station": "NET01", "ref": "M1218", "detail": "COMSPOT"}
+{"number": 106, "utc": "2026-12-31 20:35:15Z", "event": "LINK ACK", "station": "NET01", "ref": "M1218", "detail": "NEXT HOP"}
+{"number": 107, "utc": "2026-12-31 20:35:59Z", "event": "QSL", "station": "NET01", "ref": "M1218", "detail": "TRANSPORT QSL RECEIVED"}
+{"number": 108, "utc": "2026-12-31 21:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 109, "utc": "2026-12-31 21:20:00Z", "event": "STATION", "station": "-", "ref": "-", "detail": "OFF DUTY"}
+{"number": 110, "utc": "2026-12-31 21:57:41Z", "event": "RX", "station": "STA08", "ref": "M1219", "detail": "ROUTINE"}
+{"number": 111, "utc": "2026-12-31 21:57:47Z", "event": "QUEUE", "station": "STA08", "ref": "M1219", "detail": "QSL"}
+{"number": 112, "utc": "2026-12-31 21:58:22Z", "event": "SENT", "station": "STA08", "ref": "M1219", "detail": "QSL"}
+{"number": 113, "utc": "2026-12-31 22:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 114, "utc": "2026-12-31 22:42:28Z", "event": "RX", "station": "NET01", "ref": "G512", "detail": "GENADMIN  BROADCAST"}
+{"number": 115, "utc": "2026-12-31 23:00:00Z", "event": "HOURLY", "station": "-", "ref": "-", "detail": "MODEM OK STORE OK EMCON OFF Q0"}
+{"number": 116, "utc": "2026-12-31 23:26:11Z", "event": "RX", "station": "NET01", "ref": "G513", "detail": "GENADMIN  BROADCAST"}
