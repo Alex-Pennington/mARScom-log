@@ -6,6 +6,7 @@ import os
 import re
 import sqlite3
 import stat
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -50,28 +51,56 @@ def render(record):
     return n, line
 
 
+class PrinterOffline(Exception):
+    """Adapter guarantees no bytes were accepted. Safe to retry."""
+
+
+class SamplePages:
+    """Request the fixed headings for the synthetic day."""
+    def __init__(self, accept):
+        self.accept = accept
+
+
 def sample_pages(accept):
-    """Add the two static headings for the 116-event comparison only."""
-    count = 0
-
-    def write(data):
-        nonlocal count
-        if count in (0, 58):
-            title = ("mARScom   MEMBER STA12   31 DEC 2026 UTC   SYNTHETIC SAMPLE"
-                     f"        PAGE {count // 58 + 1} OF 2\r\n")
-            accept(title.encode("ascii"))
-            accept(b"LINE  UTC DATE   TIME      EVENT    PEER  REF   DETAIL\r\n")
-        accept(data)
-        count += 1
-
-    return write
+    return SamplePages(accept)
 
 
-def run(source, state, accept):
-    def emit(line):
+def run(source, state, accept, *, ready=lambda: True, wait=time.sleep):
+    sample = isinstance(accept, SamplePages)
+    if sample:
+        accept = accept.accept
+
+    def emit(line, *, event=None, heading=False):
+        nonlocal rows
         if not re.fullmatch("[ -~]{1,80}", line):
             raise ValueError("invalid paper line")
-        accept((line + "\r\n").encode("ascii"))
+        ending = b"\r\f" if (rows + 1) % 60 == 0 else b"\r\n"
+        data = line.encode("ascii") + ending
+        if event is not None:
+            with db:
+                db.execute("UPDATE position SET pending=?, attempted=0", (line,))
+        while True:
+            while not ready():
+                wait(1)
+            if event is not None:
+                with db:
+                    db.execute("UPDATE position SET attempted=1")
+            try:
+                accept(data)
+                break
+            except PrinterOffline:
+                if event is not None:
+                    with db:
+                        db.execute("UPDATE position SET attempted=0")
+                wait(1)
+        # Record the row and its event or heading in the same transaction.
+        with db:
+            db.execute("UPDATE position SET rows=rows+1, headings=headings+?",
+                       (int(heading),))
+            if event is not None:
+                db.execute("UPDATE position SET last=?, pending=NULL, attempted=0",
+                           (event,))
+        rows += 1
 
     def marker(kind, detail):
         emit(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%SZ} {kind} {detail}")
@@ -82,19 +111,27 @@ def run(source, state, accept):
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS position "
                    "(id INTEGER PRIMARY KEY CHECK(id=1), last INTEGER, pending TEXT)")
-        row = db.execute("SELECT last, pending FROM position WHERE id=1").fetchone()
+        columns = {r[1] for r in db.execute("PRAGMA table_info(position)")}
+        # Older checkpoints have no physical position. Begin on a fresh form.
+        for column, default in (("rows", 0), ("headings", 0), ("attempted", 1)):
+            if column not in columns:
+                db.execute(f"ALTER TABLE position ADD COLUMN {column} "
+                           f"INTEGER NOT NULL DEFAULT {default}")
+        row = db.execute("SELECT last, pending, rows, headings, attempted "
+                         "FROM position WHERE id=1").fetchone()
         if row is None:
-            db.execute("INSERT INTO position VALUES(1,0,NULL)")
-            last = 0
-        else:
-            last, pending = row
+            db.execute("INSERT INTO position(id,last) VALUES(1,0)")
+            last = rows = headings = 0
+        db.commit()
+        if row is not None:
+            last, pending, rows, headings, attempted = row
             marker("RESTART", f"LAST ACCEPTED {last}")
             if pending:
-                marker("POSSIBLE DUPLICATE", f"EVENT {pending.split()[0]}")
-                emit(pending)
-                last = int(pending.split()[0])
-                db.execute("UPDATE position SET last=?, pending=NULL", (last,))
-        db.commit()
+                number = pending.split()[0]
+                if attempted:
+                    marker("POSSIBLE DUPLICATE", f"EVENT {number}")
+                last = int(number)
+                emit(pending, event=last)
         previous = 0
         for index, raw in enumerate(source, 1):
             try:
@@ -116,42 +153,55 @@ def run(source, state, accept):
                 line = f"{n:05} UNREADABLE EVENT {n:05}"
             if n > last + 1:
                 marker("GAP", f"EVENTS {last+1}-{n-1} UNAVAILABLE")
-            with db:
-                db.execute("UPDATE position SET pending=?", (line,))
-            emit(line)
-            with db:
-                db.execute("UPDATE position SET last=?, pending=NULL", (n,))
+            if sample and n in (1, 59):
+                page = 1 if n == 1 else 2
+                titles = (f"mARScom   MEMBER STA12   31 DEC 2026 UTC   SYNTHETIC SAMPLE"
+                          f"        PAGE {page} OF 2",
+                          "LINE  UTC DATE   TIME      EVENT    PEER  REF   DETAIL")
+                for i, title in enumerate(titles, 2 * (page - 1)):
+                    if headings <= i:
+                        emit(title, heading=True)
+                        headings = i + 1
+            emit(line, event=n)
             last = n
     finally:
         db.close()
 
 
-def simulate(source, directory):
+def simulate(source, directory, *, sample=False, wait=time.sleep):
     directory.mkdir(mode=0o700, exist_ok=True)
     with (directory / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
         def accept(data):
-            # Reopen for every line so removing the file simulates an outage.
-            path = directory / "paper.txt"
-            if not stat.S_ISREG(path.lstat().st_mode):
-                raise OSError("expected a regular simulation file")
-            fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_NOFOLLOW)
+            try:
+                fd = open_paper()
+            except FileNotFoundError as exc:
+                raise PrinterOffline from exc
             with os.fdopen(fd, "ab", buffering=0) as paper:
                 if paper.write(data) != len(data):
                     raise OSError("short write")
                 os.fsync(fd)
 
-        run(source, directory / "position.db", accept)
+        def open_paper():
+            # Reopen for every line so removing the file simulates an outage.
+            path = directory / "paper.txt"
+            if not stat.S_ISREG(path.lstat().st_mode):
+                raise OSError("expected a regular simulation file")
+            return os.open(path, os.O_WRONLY | os.O_APPEND | os.O_NOFOLLOW)
+
+        run(source, directory / "position.db",
+            sample_pages(accept) if sample else accept, wait=wait)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("events", type=Path)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--sample", action="store_true", help="add day.jsonl headings")
     args = parser.parse_args()
     try:
         with args.events.open("rb") as source:
-            simulate(source, args.directory)
+            simulate(source, args.directory, sample=args.sample)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError):
         parser.exit(1, "Check synthetic input, state and paper.txt, then rerun.\n")
