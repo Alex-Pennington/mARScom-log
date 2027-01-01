@@ -34,3 +34,7 @@ None. No workers were dispatched. Session `tyr-marscom-log-orchestrator-1231-095
 
 ### Token figures
 Not recorded: `~/claude-doctor/tools/weekly-tokens.py` does not exist on thridi (`ls` exit 2).
+
+### Correction, same day
+- `gh` is now installed and logged in on thridi, so pushes go directly from there. The tracker has no open issues, so none is closed.
+- The 24 MPI results above are from the official reader at trial time. The later decoder change on this branch (`kx-p1695/impact.py`) reports 12/12 on all three 600 dpi scans of page 1. A fresh three-page physical trial is still required, see `kx-p1695/README.md`.
