@@ -21,13 +21,28 @@ Rename paper.txt away and back to simulate another outage during a run.
 
 ## Forms and restart
 
-Use **11-inch continuous forms**, 6 lines per inch and 10 characters per
-inch. Disable automatic line feed on CR and skip-over-perforation. With
-the printer offline, align a fresh sheet so its first printable line is
-at the print position. Use the tractor load/top-of-form control to register
-that position as line 1, then put the printer online. Verify that one
-manual form feed lands at the same position on the next sheet before
-starting a new stream. Do not advance the paper on a software restart.
+Set the KX-P1695 to **Epson mode**, 10 characters per inch, with automatic
+LF on CR disabled. Load 11-inch continuous forms. Use the load or form
+control to set the first printable line at the print position. Turning the
+platen knob loses the printer's line count. Leave the paper in place on a
+software restart. If output is too light, check the ribbon first, then the
+head gap lever. Steps 1 and 2 are for thin paper.
+
+The first adapter call for a new stream sends eight binary bytes, with no
+line ending. Forward the NUL unchanged. This call does not count as a row.
+
+| Epson bytes (hex) | Setting | KX-P1695 manual |
+| --- | --- | --- |
+| 1B 32 | 6 lines per inch | 6-25 |
+| 1B 43 00 0B | 11-inch form, current position becomes top of form | 6-29 |
+| 1B 4F | Skip over perforation off | 6-34 |
+
+The program leaves font, pitch and print quality alone. SQLite records
+setup acceptance before any row. An interruption before that checkpoint
+can repeat the setup while the paper is stationary. Inspect any partial
+write before restarting. Existing log databases skip setup to preserve
+their top of form. After a printer reset, restore settings and position
+manually before continuing an existing stream.
 
 Every accepted row counts, including headings and diagnostics. Rows 1–59
 end in CR LF and row 60 ends in CR FF. Send those bytes unchanged, without
@@ -35,6 +50,25 @@ an extra newline or form feed. SQLite retains the row count between runs.
 A RESTART notice takes a physical row, so a restarted sample may extend
 onto a third sheet. Its fixed headings label the original sample sections.
 A pre-pagination database starts at row zero and requires a fresh form.
+
+## Three-sheet alignment check
+
+Generate a binary test file in its own fresh directory.
+
+```sh
+forms=$(mktemp -d)
+touch "$forms/paper.txt"
+python3 paper/member.py --alignment "$forms"
+cat -v "$forms/paper.txt"
+```
+
+An adapter can call `run(ALIGNMENT, state, accept, ready=ready)` with
+`ALIGNMENT` from paper.member. This uses the log's setup, readiness checks
+and row endings. Each sheet has two labels with the sheet and line numbers.
+Lines 2–59 are blank. Compare each first label's distance from the top
+perforation and each last label's distance from the bottom perforation.
+The final feed advances to the next top of form. Use a fresh state for
+each check. Alignment and log states cannot be interchanged.
 
 ## Offline recovery
 
@@ -77,7 +111,7 @@ This is a synthetic exercise only. Station replay semantics await
 The day.jsonl fixture contains the 116 synthetic events from the chosen
 member day. The sample_pages test adapter adds the four fixed heading
 lines for comparison with samples/mARScom-member-day.txt after
-normalizing the two form feeds to line feeds. Normal
+removing the setup bytes and normalizing the two form feeds to line feeds. Normal
 output streams the events without those headings. HOURLY and STATION
 allow a dash for the absent peer.
 

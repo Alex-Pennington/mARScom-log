@@ -10,6 +10,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Epson ESC 2, ESC C NUL 11, ESC O. No reset or font selection.
+ALIGNMENT = object()
+FORM_SETUP = bytes.fromhex("1b 32 1b 43 00 0b 1b 4f")
+
 EVENTS = {"RX", "QUEUE", "TRY", "SENT", "LINK ACK", "QSL", "FAILED",
           "EXPIRED", "HOURLY", "STATION", "STATUS"}
 DETAILS = {"ROUTINE", "GENADMIN", "COMSPOT", "NEXT HOP", "TRANSPORT",
@@ -66,19 +70,16 @@ def sample_pages(accept):
 
 
 def run(source, state, accept, *, ready=lambda: True, wait=time.sleep):
+    """Pass ALIGNMENT instead of events for a three-sheet form check."""
+    alignment = source is ALIGNMENT
     sample = isinstance(accept, SamplePages)
     if sample:
         accept = accept.accept
 
-    def emit(line, *, event=None, heading=False):
-        nonlocal rows
-        if not re.fullmatch("[ -~]{1,80}", line):
-            raise ValueError("invalid paper line")
-        ending = b"\r\f" if (rows + 1) % 60 == 0 else b"\r\n"
-        data = line.encode("ascii") + ending
-        if event is not None:
-            with db:
-                db.execute("UPDATE position SET pending=?, attempted=0", (line,))
+    if alignment and sample:
+        raise ValueError("alignment cannot include sample headings")
+
+    def send(data, event=None):
         while True:
             while not ready():
                 wait(1)
@@ -93,6 +94,17 @@ def run(source, state, accept, *, ready=lambda: True, wait=time.sleep):
                     with db:
                         db.execute("UPDATE position SET attempted=0")
                 wait(1)
+
+    def emit(line, *, event=None, heading=False):
+        nonlocal rows
+        if not (alignment and line == "") and not re.fullmatch("[ -~]{1,80}", line):
+            raise ValueError("invalid paper line")
+        ending = b"\r\f" if (rows + 1) % 60 == 0 else b"\r\n"
+        data = line.encode("ascii") + ending
+        if event is not None:
+            with db:
+                db.execute("UPDATE position SET pending=?, attempted=0", (line,))
+        send(data, event)
         # Record the row and its event or heading in the same transaction.
         with db:
             db.execute("UPDATE position SET rows=rows+1, headings=headings+?",
@@ -113,18 +125,35 @@ def run(source, state, accept, *, ready=lambda: True, wait=time.sleep):
                    "(id INTEGER PRIMARY KEY CHECK(id=1), last INTEGER, pending TEXT)")
         columns = {r[1] for r in db.execute("PRAGMA table_info(position)")}
         # Older checkpoints have no physical position. Begin on a fresh form.
-        for column, default in (("rows", 0), ("headings", 0), ("attempted", 1)):
+        for column, default in (("rows", 0), ("headings", 0), ("attempted", 1),
+                                ("configured", 1), ("alignment", 0)):
             if column not in columns:
                 db.execute(f"ALTER TABLE position ADD COLUMN {column} "
                            f"INTEGER NOT NULL DEFAULT {default}")
-        row = db.execute("SELECT last, pending, rows, headings, attempted "
+        row = db.execute("SELECT last, pending, rows, headings, attempted, configured, alignment "
                          "FROM position WHERE id=1").fetchone()
         if row is None:
-            db.execute("INSERT INTO position(id,last) VALUES(1,0)")
+            # Migrated streams default to configured to preserve their top of form.
+            db.execute("INSERT INTO position(id,last,configured,alignment) "
+                       "VALUES(1,0,0,?)", (alignment,))
+            configured = False
             last = rows = headings = 0
+        else:
+            last, pending, rows, headings, attempted, configured, prior_alignment = row
+            if alignment or prior_alignment:
+                raise ValueError("use a fresh state for each alignment test")
         db.commit()
+        if not configured:
+            send(FORM_SETUP)
+            with db:
+                db.execute("UPDATE position SET configured=1")
+        if alignment:
+            for sheet in range(1, 4):
+                for number in range(1, 61):
+                    label = f"SHEET {sheet} LINE {number}" if number in (1, 60) else ""
+                    emit(label)
+            return
         if row is not None:
-            last, pending, rows, headings, attempted = row
             marker("RESTART", f"LAST ACCEPTED {last}")
             if pending:
                 number = pending.split()[0]
@@ -196,12 +225,20 @@ def simulate(source, directory, *, sample=False, wait=time.sleep):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("events", type=Path)
+    parser.add_argument("events", type=Path, nargs="?")
     parser.add_argument("directory", type=Path)
     parser.add_argument("--sample", action="store_true", help="add day.jsonl headings")
+    parser.add_argument("--alignment", action="store_true", help="mark rows 1 and 60 on three forms")
     args = parser.parse_args()
+    if args.alignment and (args.events or args.sample):
+        parser.error("--alignment takes only a fresh directory")
+    if not args.alignment and not args.events:
+        parser.error("provide an events file or --alignment")
     try:
-        with args.events.open("rb") as source:
-            simulate(source, args.directory, sample=args.sample)
+        if args.alignment:
+            simulate(ALIGNMENT, args.directory)
+        else:
+            with args.events.open("rb") as source:
+                simulate(source, args.directory, sample=args.sample)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError):
         parser.exit(1, "Check synthetic input, state and paper.txt, then rerun.\n")
